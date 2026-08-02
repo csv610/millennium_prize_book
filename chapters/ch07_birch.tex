@@ -1,11 +1,11 @@
-\chapter{The Birch and Swinnerton-Dyer Conjecture}
+\chapter{The Birch and Swinnerton-Dyer \cite{birch} Conjecture}
 \label{ch:birch}
 
-\medskip\noindent\textbf{Prerequisites.} This chapter assumes a solid grounding in abstract algebra---including groups, rings, and fields---as well as some basic number theory and familiarity with complex analysis. Readers who need a refresher on modular arithmetic or the structure of finite fields should consult the Mathematical Preliminaries appendix. The group law on elliptic curves is developed from scratch, so no prior knowledge of algebraic geometry is required.
+\medskip\noindent\textbf{Prerequisites.} This chapter assumes a solid grounding in abstract algebra---including groups, rings, and fields---as well as some basic number theory and familiarity with complex analysis. Readers who need a refresher on modular arithmetic or the structure of finite fields should consult the Mathematical Preliminaries appendix. The group law on elliptic curve\index{elliptic curve}s is developed from scratch, so no prior knowledge of algebraic geometry is required.
 
 \noindent\textbf{Key Ideas.}
 \begin{itemize}
-  \item An \emph{elliptic curve} $E: y^2 = x^3 + ax + b$ has a group structure on its rational points $E(\mathbb{Q})$.
+  \item An \emph{elliptic curve\index{elliptic curve}} $E: y^2 = x^3 + ax + b$ has a group structure on its rational points $E(\mathbb{Q})$.
   \item The \emph{rank} of $E(\mathbb{Q})$ measures how many independent rational points exist---it is the deepest arithmetic invariant.
   \item The BSD conjecture predicts the rank from the \emph{$L$-function} $L(E,s)$: $\operatorname{ord}_{s=1} L(E,s) = \operatorname{rank}(E(\mathbb{Q}))$.
   \item Known for analytic rank $\le 1$ (Gross--Zagier, Kolyvagin), but open in general.
@@ -16,25 +16,25 @@
 \section{Introduction}
 \label{sec:bsd-intro}
 
-The Birch and Swinnerton-Dyer conjecture (BSD) stands as one of the deepest and most consequential open problems in mathematics. At its heart lies a deceptively simple question: \emph{How many rational solutions does an elliptic curve have?} The conjecture asserts that the answer to this arithmetic question is encoded in an analytic object---an $L$-function---that one constructs from the curve's behavior modulo primes. The bridge between arithmetic and analysis that BSD proposes is so profound that it touches nearly every branch of modern number theory, from the Langlands program to the theory of modular forms, from arithmetic geometry to computational number theory.
+The Birch and Swinnerton-Dyer \cite{birch} conjecture (BSD) stands as one of the deepest and most consequential open problems in mathematics. At its heart lies a deceptively simple question: \emph{How many rational solutions does an elliptic curve\index{elliptic curve} have?} The conjecture asserts that the answer to this arithmetic question is encoded in an analytic object---an $L$-function---that one constructs from the curve's behavior modulo primes. The bridge between arithmetic and analysis that BSD proposes is so profound that it touches nearly every branch of modern number theory, from the Langlands program to the theory of modular forms, from arithmetic geometry to computational number theory.
 
-The story of BSD begins not with a theoretical insight, but with a computer. In the early 1960s, Bryan Birch and Peter Swinnerton-Dyer used the EDSAC machine at the University of Cambridge to compute the number of points on elliptic curves over finite fields. They plotted their data on logarithmic scales and observed a striking pattern: the slope of the resulting line appeared to equal the rank of the elliptic curve. This empirical observation, born from one of the earliest applications of electronic computers to pure mathematics, crystallized into a conjecture that has guided research for over half a century.
+The story of BSD begins not with a theoretical insight, but with a computer. In the early 1960s, Bryan Birch and Peter Swinnerton-Dyer used the EDSAC machine at the University of Cambridge to compute the number of points on elliptic curve\index{elliptic curve}s over finite fields. They plotted their data on logarithmic scales and observed a striking pattern: the slope of the resulting line appeared to equal the rank of the elliptic curve\index{elliptic curve}. This empirical observation, born from one of the earliest applications of electronic computers to pure mathematics, crystallized into a conjecture that has guided research for over half a century.
 
 The importance of BSD can hardly be overstated. It is one of only two Millennium Prize Problems (along with the Riemann hypothesis) whose resolution would immediately imply deep structural results in number theory. The full BSD conjecture implies the weak BSD conjecture, which in turn implies finiteness of the Tate--Shafarevich group---a statement that would revolutionize our understanding of rational points on algebraic varieties. Moreover, the tools developed in pursuit of BSD---Euler systems, Heegner points, the modularity theorem---have themselves transformed mathematics.
 
-The Birch and Swinnerton-Dyer conjecture remains open in full generality. The most we can prove are results for curves of analytic rank 0 and 1, thanks to the monumental work of Coates and Wiles, Gross and Zagier, and Kolyvagin. But the full conjecture, relating the order of vanishing of $L(E,s)$ at $s=1$ to the algebraic rank of $E(\mathbb{Q})$, and giving an exact formula for the leading coefficient, remains one of the great challenges of twenty-first-century mathematics.
+The Birch and Swinnerton-Dyer \cite{birch} conjecture remains open in full generality. The most we can prove are results for curves of analytic rank 0 and 1, thanks to the monumental work of Coates and Wiles, Gross and Zagier, and Kolyvagin. But the full conjecture, relating the order of vanishing of $L(E,s)$ at $s=1$ to the algebraic rank of $E(\mathbb{Q})$, and giving an exact formula for the leading coefficient, remains one of the great challenges of twenty-first-century mathematics.
 
-In this chapter, we develop the theory of elliptic curves, define their $L$-functions, state the BSD conjecture precisely, and survey the evidence and partial results. We begin with the geometric foundations: elliptic curves as algebraic curves, their group law, and the Mordell--Weil theorem. We then turn to the analytic side: reduction modulo primes, Hasse's theorem, and the $L$-function. The climax is the statement of BSD itself and the remarkable theorems that support it.
+In this chapter, we develop the theory of elliptic curve\index{elliptic curve}s, define their $L$-functions, state the BSD conjecture precisely, and survey the evidence and partial results. We begin with the geometric foundations: elliptic curve\index{elliptic curve}s as algebraic curves, their group law, and the Mordell-Weil theorem\index{Mordell-Weil theorem}. We then turn to the analytic side: reduction modulo primes, Hasse's theorem, and the $L$-function. The climax is the statement of BSD itself and the remarkable theorems that support it.
 
 \section{Elliptic Curves: Definitions and Examples}
 \label{sec:elliptic-curves}
 
 \subsection{Weierstrass Equations}
 
-An elliptic curve is a smooth projective algebraic curve of genus 1 with a specified rational point. Over a field $K$ of characteristic different from 2 or 3, every such curve can be written in \emph{short Weierstrass form}.
+An elliptic curve\index{elliptic curve} is a smooth projective algebraic curve of genus 1 with a specified rational point. Over a field $K$ of characteristic different from 2 or 3, every such curve can be written in \emph{short Weierstrass form}.
 
 \begin{definition}
-An \textit{elliptic curve} over a field $K$ is a smooth, projective, genus-1 curve $E$ over $K$ together with a distinguished $K$-rational point $\mathcal{O} \in E(K)$. In short Weierstrass form, $E$ is given by the affine equation
+An \textit{elliptic curve\index{elliptic curve}} over a field $K$ is a smooth, projective, genus-1 curve $E$ over $K$ together with a distinguished $K$-rational point $\mathcal{O} \in E(K)$. In short Weierstrass form, $E$ is given by the affine equation
 \[
 E:\; y^2 = x^3 + ax + b, \qquad a, b \in K,
 \]
@@ -44,21 +44,21 @@ together with the point at infinity $\mathcal{O}$. The \textit{discriminant} of 
 \]
 \end{definition}
 
-The condition $\Delta \neq 0$ is equivalent to the curve being smooth, meaning the polynomial $x^3 + ax + b$ has no repeated roots. When $\Delta = 0$, the curve has a singularity (a node or a cusp) and is not an elliptic curve in the strict sense.
+The condition $\Delta \neq 0$ is equivalent to the curve being smooth, meaning the polynomial $x^3 + ax + b$ has no repeated roots. When $\Delta = 0$, the curve has a singularity (a node or a cusp) and is not an elliptic curve\index{elliptic curve} in the strict sense.
 
 \begin{definition}
-The \textit{$j$-invariant} of an elliptic curve $E: y^2 = x^3 + ax + b$ is
+The \textit{$j$-invariant} of an elliptic curve\index{elliptic curve} $E: y^2 = x^3 + ax + b$ is
 \[
 j(E) = -1728 \cdot \frac{(4a)^3}{\Delta} = \frac{-6912\, a^3}{\Delta}.
 \]
-Two elliptic curves over an algebraically closed field are isomorphic if and only if they have the same $j$-invariant.
+Two elliptic curve\index{elliptic curve}s over an algebraically closed field are isomorphic if and only if they have the same $j$-invariant.
 \end{definition}
 
-The $j$-invariant classifies elliptic curves up to isomorphism over algebraically closed fields. Over a general field $K$, curves with the same $j$-invariant may not be isomorphic over $K$; they belong to the same \emph{isogeny class}.
+The $j$-invariant classifies elliptic curve\index{elliptic curve}s up to isomorphism over algebraically closed fields. Over a general field $K$, curves with the same $j$-invariant may not be isomorphic over $K$; they belong to the same \emph{isogeny class}.
 
 \subsection{The General Weierstrass Equation}
 
-In full generality, without assumptions on the characteristic, an elliptic curve is given by the \emph{general Weierstrass equation}:
+In full generality, without assumptions on the characteristic, an elliptic curve\index{elliptic curve} is given by the \emph{general Weierstrass equation}:
 \[
 y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6,
 \]
@@ -139,11 +139,11 @@ Hasse's bound gives $|8 - 6| \le 2\sqrt{5} \approx 4.47$. $\checkmark$
 \section{The Group Law}
 \label{sec:group-law}
 
-One of the most remarkable features of elliptic curves is that their rational points carry a natural group structure. This group law has a beautiful geometric description and makes the study of $E(K)$ a problem in group theory.
+One of the most remarkable features of elliptic curve\index{elliptic curve}s is that their rational points carry a natural group structure. This group law has a beautiful geometric description and makes the study of $E(K)$ a problem in group theory.
 
 \subsection{The Chord-Tangent Construction}
 
-Let $E$ be an elliptic curve over a field $K$, and let $P, Q \in E(K)$ be two rational points (possibly equal). The group law is defined as follows:
+Let $E$ be an elliptic curve\index{elliptic curve} over a field $K$, and let $P, Q \in E(K)$ be two rational points (possibly equal). The group law is defined as follows:
 
 \begin{enumerate}
 \item \textbf{Line through $P$ and $Q$:} Draw the line $\ell$ through $P$ and $Q$ (if $P = Q$, take the tangent line to $E$ at $P$).
@@ -254,7 +254,7 @@ The cleanest proof of associativity uses the \emph{divisor} formulation. A \emph
 For a rational function $f$ on $E$, define $\operatorname{div}(f) = \sum \operatorname{ord}_P(f) \cdot (P)$, the \emph{principal divisor} of $f$. Every divisor of degree 0 is principal. The key theorem is:
 
 \begin{theorem}[Riemann--Roch for genus 1]
-For an elliptic curve $E$, the map
+For an elliptic curve\index{elliptic curve} $E$, the map
 \[
 P \mapsto (P) - (\mathcal{O})
 \]
@@ -280,7 +280,7 @@ On $E: y^2 = x^3 + 1$, the point $P = (2,3)$ has order 6, as we computed above. 
 The structure of torsion subgroups over $\mathbb{Q}$ is completely understood, thanks to a celebrated theorem of Mazur:
 
 \begin{theorem}[Mazur, 1977]
-Let $E$ be an elliptic curve over $\mathbb{Q}$. Then $E(\mathbb{Q})_{\mathrm{tors}}$ is isomorphic to one of the following 15 groups:
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$. Then $E(\mathbb{Q})_{\mathrm{tors}}$ is isomorphic to one of the following 15 groups:
 \[
 \mathbb{Z}/n\mathbb{Z} \text{ for } n = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12,
 \]
@@ -291,17 +291,17 @@ or
 In particular, $|E(\mathbb{Q})_{\mathrm{tors}}| \le 16$.
 \end{theorem}
 
-This is a remarkable restriction. For instance, there is no elliptic curve over $\mathbb{Q}$ with a torsion point of order 11. Mazur's theorem was a precursor to his work on the Eisenstein ideal and modular curves.
+This is a remarkable restriction. For instance, there is no elliptic curve\index{elliptic curve} over $\mathbb{Q}$ with a torsion point of order 11. Mazur's theorem was a precursor to his work on the Eisenstein ideal and modular curves.
 
 \section{The Mordell--Weil Theorem}
 \label{sec:mordell-weil}
 
-The central arithmetic question about an elliptic curve $E/\mathbb{Q}$ is: \emph{What is the structure of $E(\mathbb{Q})$?} The answer is given by the Mordell--Weil theorem, one of the foundational results of arithmetic geometry.
+The central arithmetic question about an elliptic curve\index{elliptic curve} $E/\mathbb{Q}$ is: \emph{What is the structure of $E(\mathbb{Q})$?} The answer is given by the Mordell-Weil theorem\index{Mordell-Weil theorem}, one of the foundational results of arithmetic geometry.
 
 \subsection{Statement of the Theorem}
 
 \begin{theorem}[Mordell, 1922; Weil, 1928]
-Let $E$ be an elliptic curve over $\mathbb{Q}$. Then $E(\mathbb{Q})$ is a finitely generated abelian group:
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$. Then $E(\mathbb{Q})$ is a finitely generated abelian group:
 \[
 E(\mathbb{Q}) \cong \mathbb{Z}^r \oplus E(\mathbb{Q})_{\mathrm{tors}}
 \]
@@ -327,7 +327,7 @@ The rank $r$ measures the ``size'' of the group of rational points: a curve of r
 
 \subsection{The Height Function}
 
-The proof of the Mordell--Weil theorem relies on a \emph{height function}, which measures the ``arithmetic complexity'' of rational points.
+The proof of the Mordell-Weil theorem\index{Mordell-Weil theorem} relies on a \emph{height function}, which measures the ``arithmetic complexity'' of rational points.
 
 \begin{definition}
 For a point $P = (x, y) \in E(\mathbb{Q})$ in lowest terms $x = m/e^2$, $y = n/e^3$ (with $\gcd(m, e) = 1$), the \textit{naïve height} is
@@ -350,7 +350,7 @@ The height function has several key properties:
 The proof of finite generation proceeds in two stages.
 
 \begin{theorem}[Weak Mordell--Weil Theorem]
-For any integer $m \ge 2$, the quotient $E(\mathbb{Q})/mE(\mathbb{Q})$ is finite.
+For any integer $m \ge 2$, the quotient group of $E(\mathbb{Q})$ by $mE(\mathbb{Q})$ is finite.
 \end{theorem}
 
 The proof uses \emph{$m$-descent}: one shows that $E(\mathbb{Q})/mE(\mathbb{Q})$ injects into a certain cohomology group $H^1(\Gal(\overline{\mathbb{Q}}/\mathbb{Q}), E[m])$, which is itself finite. More concretely, one constructs a homomorphism
@@ -359,11 +359,11 @@ The proof uses \emph{$m$-descent}: one shows that $E(\mathbb{Q})/mE(\mathbb{Q})$
 \]
 by mapping $P \mapsto x(P) - e$ (for a suitable root $e$ of $x^3 + ax + b$), and shows that the image is contained in a finitely generated subgroup of $\mathbb{Q}^\times/(\mathbb{Q}^\times)^m$.
 
-Once the weak Mordell--Weil theorem is established, the full Mordell--Weil theorem follows by an application of the height function:
+Once the weak Mordell-Weil theorem\index{Mordell-Weil theorem} is established, the full Mordell-Weil theorem\index{Mordell-Weil theorem} follows by an application of the height function:
 
 \begin{proof}[Proof sketch of finite generation]
 \begin{enumerate}
-\item Fix $m = 2$ (or any prime). By the weak Mordell--Weil theorem, $E(\mathbb{Q})/2E(\mathbb{Q})$ is finite, say of order $N$.
+\item Fix $m = 2$ (or any prime). By the weak Mordell-Weil theorem\index{Mordell-Weil theorem}, $E(\mathbb{Q})/2E(\mathbb{Q})$ is finite, say of order $N$.
 \item Choose representatives $P_1, \ldots, P_k$ for the cosets. Then every $P \in E(\mathbb{Q})$ can be written as $P = P_{i_1} + 2Q_1$ for some $i_1$ and $Q_1 \in E(\mathbb{Q})$.
 \item Iterating, $P = P_{i_1} + 2P_{i_2} + 4P_{i_3} + \cdots + 2^{n-1} P_{i_n} + 2^n Q_n$.
 \item Since $h(2^n Q_n) \approx 4^n h(Q_n)$ grows, and $h(P)$ is fixed, eventually $Q_n$ must be bounded. The set of such $Q_n$ is finite.
@@ -373,39 +373,39 @@ Once the weak Mordell--Weil theorem is established, the full Mordell--Weil theor
 
 \subsection{Computing the Rank}
 
-Computing the rank of an elliptic curve is one of the central challenges of computational number theory. Several methods are available:
+Computing the rank of an elliptic curve\index{elliptic curve} is one of the central challenges of computational number theory. Several methods are available:
 
 \begin{itemize}
-\item \textbf{2-descent:} Compute the Selmer group ${}^{(\prime)}_2\text{Sel}(E/\mathbb{Q})$ and the Shafarevich--Tate group $\Sha(E/\mathbb{Q})[2]$. The rank satisfies
+\item \textbf{2-descent:} Compute the Selmer group $\operatorname{Sel}_2(E/{\allowbreak}\mathbb{Q})$ and the Shafarevich-Tate group\index{Shafarevich-Tate group} $\Sha(E/{\allowbreak}\mathbb{Q})[2]$. The rank satisfies
 \[
-r = \dim_{\mathbb{F}_2} E(\mathbb{Q})/2E(\mathbb{Q}) = \dim_{\mathbb{F}_2} {}^{(\prime)}_2\text{Sel}(E/\mathbb{Q}) - \dim_{\mathbb{F}_2} \Sha(E/\mathbb{Q})[2].
+r = \dim_{\mathbb{F}_2} E(\mathbb{Q})/{\allowbreak}2E(\mathbb{Q}) = \dim_{\mathbb{F}_2} \operatorname{Sel}_2(E/\mathbb{Q}) - \dim_{\mathbb{F}_2} \Sha(E/\mathbb{Q})[2].
 \]
-The Selmer group is computable; the Shafarevich--Tate group is harder, but its 2-part can sometimes be determined.
+The Selmer group is computable; the Shafarevich-Tate group\index{Shafarevich-Tate group} is harder, but its 2-part can sometimes be determined.
 \item \textbf{$m$-descent for $m = 3, 5, \ldots$:} Higher descents can resolve cases where 2-descent is insufficient.
 \item \textbf{Analytic methods:} Under the modularity theorem, the order of vanishing of $L(E, s)$ at $s = 1$ equals the rank (by BSD, which is a conjecture, but can be used heuristically). The analytic rank is computable by evaluating $L(E, s)$ and its derivatives numerically.
-\item \textbf{Bhargava's average results:} The average rank of elliptic curves over $\mathbb{Q}$, ordered by height, is known to be bounded (see Section~\ref{sec:evidence}).
+\item \textbf{Bhargava's average results:} The average rank of elliptic curve\index{elliptic curve}s over $\mathbb{Q}$, ordered by height, is known to be bounded (see Section~\ref{sec:evidence}).
 \end{itemize}
 
 \begin{example}
-For $E: y^2 = x^3 - x$, the 2-descent gives $E(\mathbb{Q})/2E(\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z}$, and $\Sha(E/\mathbb{Q})[2] = 0$. The rank is $r = 0$: the curve has torsion subgroup $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ and no points of infinite order.
+For $E: y^2 = x^3 - x$, the 2-descent gives $E(\mathbb{Q})/{\allowbreak}2E(\mathbb{Q}) \cong \mathbb{Z}/{\allowbreak}2\mathbb{Z}$, and $\Sha(E/{\allowbreak}\mathbb{Q})[2] = 0$. The rank is $r = 0$: the curve has torsion subgroup $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ and no points of infinite order.
 \end{example}
 
 \begin{remark}
-There is no known algorithm that provably computes the rank of every elliptic curve over $\mathbb{Q}$. The rank identification problem is, in general, algorithmically unsolvable (in the sense that no Turing machine can correctly compute the rank for all curves). However, in practice, descent methods work for the vast majority of curves encountered.
+There is no known algorithm that provably computes the rank of every elliptic curve\index{elliptic curve} over $\mathbb{Q}$. The rank identification problem is, in general, algorithmically unsolvable (in the sense that no Turing machine can correctly compute the rank for all curves). However, in practice, descent methods work for the vast majority of curves encountered.
 \end{remark}
 
-\section{Reduction Modulo $p$}
+\section{\texorpdfstring{Reduction Modulo $p$}{Reduction Modulo p}}
 \label{sec:reduction}
 
-The connection between elliptic curves and $L$-functions is forged through reduction modulo primes. This process converts the global arithmetic of $E$ into local data at each prime $p$.
+The connection between elliptic curve\index{elliptic curve}s and $L$-functions is forged through reduction modulo primes. This process converts the global arithmetic of $E$ into local data at each prime $p$.
 
 \subsection{Good and Bad Reduction}
 
-Let $E$ be an elliptic curve over $\mathbb{Q}$ given by a Weierstrass equation with integer coefficients, and let $\Delta$ be its discriminant. For each prime $p$, we reduce the equation modulo $p$ to obtain a curve $\widetilde{E}$ over $\mathbb{F}_p$.
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ given by a Weierstrass equation with integer coefficients, and let $\Delta$ be its discriminant. For each prime $p$, we reduce the equation modulo $p$ to obtain a curve $\widetilde{E}$ over $\mathbb{F}_p$.
 
 \begin{definition}
 \begin{itemize}
-\item $E$ has \textit{good reduction} at $p$ if $p \nmid \Delta$. The reduced curve $\widetilde{E}$ over $\mathbb{F}_p$ is a smooth elliptic curve.
+\item $E$ has \textit{good reduction} at $p$ if $p \nmid \Delta$. The reduced curve $\widetilde{E}$ over $\mathbb{F}_p$ is a smooth elliptic curve\index{elliptic curve}.
 \item $E$ has \textit{bad reduction} at $p$ if $p \mid \Delta$. The reduced curve is singular.
 \end{itemize}
 \end{definition}
@@ -430,7 +430,7 @@ For $E: y^2 = x^3 - x$, we have $\Delta = 64 = 2^6$ and $c_4 = 48 = 2^4 \cdot 3$
 \end{itemize}
 \end{example}
 
-\subsection{Counting Points Modulo $p$}
+\subsection{\texorpdfstring{Counting Points Modulo $p$}{Counting Points Modulo p}}
 
 For a prime $p$ of good reduction, the reduced curve $\widetilde{E}$ over $\mathbb{F}_p$ is a smooth projective curve, and $\widetilde{E}(\mathbb{F}_p)$ is a finite abelian group. Computing $|\widetilde{E}(\mathbb{F}_p)|$ is a concrete, algorithmic task:
 
@@ -457,7 +457,7 @@ The Legendre symbol $(a/p)$ equals $1$ if $a$ is a nonzero square, $-1$ if $a$ i
 The distribution of point counts is constrained by a fundamental bound:
 
 \begin{theorem}[Hasse, 1933]
-Let $\widetilde{E}$ be an elliptic curve over $\mathbb{F}_p$. Then
+Let $\widetilde{E}$ be an elliptic curve\index{elliptic curve} over $\mathbb{F}_p$. Then
 \[
 \left|\#\widetilde{E}(\mathbb{F}_p) - (p + 1)\right| \le 2\sqrt{p}.
 \]
@@ -482,7 +482,7 @@ The quantity $a_p = p + 1 - \#\widetilde{E}(\mathbb{F}_p)$ is called the \emph{t
 \begin{checkyou}
 \begin{enumerate}
 \item What does the bound $|a_p| \le 2\sqrt{p}$ tell us about the size of $\widetilde{E}(\mathbb{F}_p)$ relative to $p+1$?
-\item Can an elliptic curve over $\mathbb{F}_p$ have more than $p+1$ points? Fewer? Give an example of each.
+\item Can an elliptic curve\index{elliptic curve} over $\mathbb{F}_p$ have more than $p+1$ points? Fewer? Give an example of each.
 \end{enumerate}
 \end{checkyou}
 
@@ -506,15 +506,16 @@ Total affine points: $1+1+0+0+2+2+1 = 7$. Adding $\mathcal{O}$: $\#\widetilde{E}
 So $a_7 = 7+1-8 = 0$. Hasse: $|0| \le 2\sqrt{7} \approx 5.29$. $\checkmark$
 \end{example}
 
-\section{The $L$-Function of an Elliptic Curve}
+\section{\texorpdfstring{The $L$-Function of an Elliptic Curve}{The L-Function of an Elliptic Curve}}
 \label{sec:L-function}
+\index{L-function!of elliptic curve}
 
-The $L$-function of an elliptic curve $E/\mathbb{Q}$ is an analytic object that packages the local information $a_p$ for all primes $p$. It is the central object in the BSD conjecture.
+The $L$-function of an elliptic curve\index{elliptic curve} $E/\mathbb{Q}$ is an analytic object that packages the local information $a_p$ for all primes $p$. It is the central object in the BSD conjecture.
 
 \subsection{Definition via Euler Product}
 
 \begin{definition}
-The \textit{$L$-function} of an elliptic curve $E/\mathbb{Q}$ with conductor $N_E$ is defined by the Euler product
+The \textit{$L$-function} of an elliptic curve\index{elliptic curve} $E/\mathbb{Q}$ with conductor $N_E$ is defined by the Euler product
 \[
 L(E, s) = \prod_{p \nmid N_E} \left(1 - a_p p^{-s} + p^{1-2s}\right)^{-1} \cdot \prod_{p \mid N_E} \left(1 - a_p p^{-s}\right)^{-1},
 \]
@@ -548,7 +549,7 @@ The modularity theorem provides the analytic continuation and functional equatio
 
 \begin{theorem}[Modularity Theorem]
 \label{thm:modularity}
-Let $E$ be an elliptic curve over $\mathbb{Q}$ of conductor $N_E$. Then there exists a weight-2 newform $f \in S_2(\Gamma_0(N_E))$ (a cusp form on the modular group $\Gamma_0(N_E)$) such that
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ of conductor $N_E$. Then there exists a weight-2 newform $f \in S_2(\Gamma_0(N_E))$ (a cusp form on the modular group $\Gamma_0(N_E)$) such that
 \[
 L(E, s) = L(f, s) = \sum_{n=1}^{\infty} a_n n^{-s}.
 \]
@@ -557,14 +558,14 @@ In particular, $L(E, s)$ extends to a meromorphic function on all of $\mathbb{C}
 
 The modularity theorem was proved in stages:
 \begin{itemize}
-\item \textbf{Wiles (1995):} Proved the modularity of semistable elliptic curves (those with square-free conductor), building on the work of Ribet on Serre's conjecture.
-\item \textbf{Breuil, Conrad, Diamond, Taylor (2001):} Extended the result to all elliptic curves over $\mathbb{Q}$.
+\item \textbf{Wiles (1995):} Proved the modularity of semistable elliptic curve\index{elliptic curve}s (those with square-free conductor), building on the work of Ribet on Serre's conjecture.
+\item \textbf{Breuil, Conrad, Diamond, Taylor (2001):} Extended the result to all elliptic curve\index{elliptic curve}s over $\mathbb{Q}$.
 \end{itemize}
 
 The proof uses sophisticated machinery: Galois representations, deformation theory, Hecke algebras, and the theory of $p$-adic modular forms.
 
 \begin{remark}
-The modularity theorem was the key ingredient in the proof of Fermat's Last Theorem. If $a^p + b^p = c^p$ with $abc \neq 0$ and $p \ge 5$, the Frey curve $y^2 = x(x-a^p)(x+b^p)$ would be a non-modular elliptic curve, contradicting the modularity theorem.
+The modularity theorem was the key ingredient in the proof of Fermat's Last Theorem. If $a^p + b^p = c^p$ with $abc \neq 0$ and $p \ge 5$, the Frey curve $y^2 = x(x-a^p)(x+b^p)$ would be a non-modular elliptic curve\index{elliptic curve}, contradicting the modularity theorem.
 \end{remark}
 
 \subsection{The Functional Equation}
@@ -580,13 +581,13 @@ If $\epsilon_E = +1$, then $L(E, s)$ satisfies a symmetric functional equation, 
 \section{The BSD Conjecture}
 \label{sec:bsd-conjecture}
 
-We now arrive at the central statement of this chapter: the Birch and Swinnerton-Dyer conjecture. It connects the analytic behavior of $L(E, s)$ at $s = 1$ to the arithmetic of $E(\mathbb{Q})$.
+We now arrive at the central statement of this chapter: the Birch and Swinnerton-Dyer \cite{birch} conjecture. It connects the analytic behavior of $L(E, s)$ at $s = 1$ to the arithmetic of $E(\mathbb{Q})$.
 
 \subsection{The Weak BSD Conjecture}
 
 \begin{conjecture}[Weak BSD Conjecture]
 \label{conj:weak-bsd}
-Let $E$ be an elliptic curve over $\mathbb{Q}$. Then the order of vanishing of $L(E, s)$ at $s = 1$ equals the rank of $E(\mathbb{Q})$:
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$. Then the order of vanishing of $L(E, s)$ at $s = 1$ equals the rank of $E(\mathbb{Q})$:
 \[
 \operatorname{ord}_{s=1} L(E, s) = \rank(E(\mathbb{Q})).
 \]
@@ -599,7 +600,7 @@ In particular:
 \item If $L(E, 1) = L'(E, 1) = 0$ but $L''(E, 1) \neq 0$, then $\rank(E(\mathbb{Q})) = 2$.
 \end{itemize}
 
-The weak BSD conjecture is already extremely deep. Its proof would imply the finiteness of the Tate--Shafarevich group $\Sha(E/\mathbb{Q})$ for all elliptic curves (currently known only for analytic rank $\le 1$).
+The weak BSD conjecture is already extremely deep. Its proof would imply the finiteness of the Tate--Shafarevich group $\Sha(E/\mathbb{Q})$ for all elliptic curve\index{elliptic curve}s (currently known only for analytic rank $\le 1$).
 
 \subsection{The Full BSD Conjecture}
 
@@ -650,17 +651,17 @@ We now explain each term in this remarkable formula.
 \end{enumerate}
 \end{checkyou}
 
-\subsection{The Period $\Omega_E$}
+\subsection{\texorpdfstring{The Period $\Omega_E$}{The Period Omega\_E}}
 
 The real period $\Omega_E$ is the integral of the invariant differential $\omega = dx/(2y + a_1 x + a_3)$ over a generator of $E(\mathbb{R})/E(\mathbb{R})_0$ (the connected component of the identity). For a curve in short Weierstrass form $y^2 = x^3 + ax + b$:
 \[
 \Omega_E = \int_{e}^{\infty} \frac{dx}{\sqrt{x^3 + ax + b}},
 \]
-where $e$ is the largest real root of $x^3 + ax + b$ (or $-\infty$ if there is only one real root). This is an elliptic integral, the same type that arises in the arc length of an ellipse---hence the name ``elliptic curve.''
+where $e$ is the largest real root of $x^3 + ax + b$ (or $-\infty$ if there is only one real root). This is an elliptic integral, the same type that arises in the arc length of an ellipse---hence the name ``elliptic curve\index{elliptic curve}.''
 
 The period measures the ``size'' of the real locus of the curve. It is a transcendental number in general, and it appears naturally in the BSD formula as a normalization factor.
 
-\subsection{The Regulator $\operatorname{Reg}(E)$}
+\subsection{\texorpdfstring{The Regulator $\operatorname{Reg}(E)$}{The Regulator Reg(E)}}
 
 The regulator measures the distribution of the generators of $E(\mathbb{Q})$ modulo torsion. Let $P_1, \ldots, P_r$ be a basis for the free part of $E(\mathbb{Q})$ (so $r = \rank(E)$). The \emph{canonical height} $\hat{h}: E(\mathbb{Q}) \to \mathbb{R}_{\ge 0}$ is a quadratic form on the group $E(\mathbb{Q})$ that satisfies $\hat{h}(nP) = n^2 \hat{h}(P)$ and coincides with the naïve height up to bounded error. The regulator is the determinant of the height pairing matrix:
 \[
@@ -670,7 +671,7 @@ where $\langle P, Q \rangle = \frac{1}{2}(\hat{h}(P+Q) - \hat{h}(P) - \hat{h}(Q)
 
 If $r = 0$, we set $\operatorname{Reg}(E) = 1$. If $r = 1$ with generator $P$, then $\operatorname{Reg}(E) = \hat{h}(P)$.
 
-\subsection{Tamagawa Numbers $c_p$}
+\subsection{\texorpdfstring{Tamagawa Numbers $c_p$}{Tamagawa Numbers c\_p}}
 
 For each prime $p$ of bad reduction, the Tamagawa number $c_p$ is a local invariant. It measures the size of a certain group of components:
 \[
@@ -688,7 +689,7 @@ The product $\prod_p c_p$ is always finite, as only finitely many primes divide 
 For $E: y^2 = x^3 - x$, the only bad prime is $p = 2$. The curve has additive reduction at 2, and $c_2 = 2$.
 \end{example}
 
-\subsection{The Tate--Shafarevich Group $\Sha$}
+\subsection{\texorpdfstring{The Tate--Shafarevich Group $\Sha$}{The Tate-Shafarevich Group Sha}}
 
 The most mysterious term in the BSD formula is the \emph{Tate--Shafarevich group} (pronounced ``Sha''):
 \[
@@ -699,7 +700,7 @@ where the product is over all places $v$ of $\mathbb{Q}$ (all primes and the arc
 In more elementary terms, $\Sha$ classifies \emph{principal homogeneous spaces} for $E$---curves $C$ over $\mathbb{Q}$ that become isomorphic to $E$ over $\overline{\mathbb{Q}}$ and that are everywhere locally solvable (have points over every $\mathbb{Q}_v$) but may not have rational points. Elements of $\Sha$ represent ``fake'' solutions to Diophantine equations that look solvable locally but fail globally.
 
 \begin{conjecture}[Finiteness of $\Sha$]
-For any elliptic curve $E/\mathbb{Q}$, the group $\Sha(E/\mathbb{Q})$ is finite.
+For any elliptic curve\index{elliptic curve} $E/\mathbb{Q}$, the group $\Sha(E/\mathbb{Q})$ is finite.
 \end{conjecture}
 
 The full BSD conjecture implies finiteness of $\Sha$. Conversely, finiteness of $\Sha$ is needed to make sense of the BSD formula (since $|\Sha|$ appears as a factor). Currently, finiteness of $\Sha$ is known only when the analytic rank is 0 or 1 (by Kolyvagin's theorem).
@@ -714,7 +715,7 @@ The final term $|E(\mathbb{Q})_{\mathrm{tors}}|^2$ in the denominator is the squ
 
 \subsection{The Original Birch--Swinnerton-Dyer Experiments}
 
-The conjecture grew out of computations on the EDSAC computer at Cambridge in 1961--1962. Birch and Swinnerton-Dyer computed $\#\widetilde{E}(\mathbb{F}_p)$ for many primes $p$ and many elliptic curves. Their key observation involved the product
+The conjecture grew out of computations on the EDSAC computer at Cambridge in 1961--1962. Birch and Swinnerton-Dyer \cite{birch} computed $\#\widetilde{E}(\mathbb{F}_p)$ for many primes $p$ and many elliptic curve\index{elliptic curve}s. Their key observation involved the product
 \[
 P(X) = \prod_{p \le X} \frac{\#\widetilde{E}(\mathbb{F}_p)}{p}.
 \]
@@ -763,7 +764,7 @@ The BSD conjecture is supported by extensive evidence, from computational verifi
 The first major theoretical result supporting BSD was proved by Coates and Wiles in 1977.
 
 \begin{theorem}[Coates--Wiles, 1977]
-Let $E$ be an elliptic curve over $\mathbb{Q}$ with complex multiplication by the ring of integers of an imaginary quadratic field $K$. If $L(E, 1) \neq 0$ (analytic rank 0), then $E(\mathbb{Q})$ is finite (algebraic rank 0).
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ with complex multiplication by the ring of integers of an imaginary quadratic field $K$. If $L(E, 1) \neq 0$ (analytic rank 0), then $E(\mathbb{Q})$ is finite (algebraic rank 0).
 \end{theorem}
 
 This is the \emph{weak} form of BSD for CM curves. The hypothesis of complex multiplication is essential: it means $\End(E) \cong \mathcal{O}_K$, a ring of integers in an imaginary quadratic field. CM curves are special: they have extra endomorphisms, and their $L$-functions factor as products of Hecke $L$-functions, which are better understood.
@@ -775,7 +776,7 @@ The Coates--Wiles theorem uses Iwasawa theory: it compares the $L$-value $L(E, 1
 The Gross--Zagier theorem (1986) connects the derivative $L'(E, 1)$ to a specific rational point.
 
 \begin{theorem}[Gross--Zagier, 1986]
-Let $E$ be an elliptic curve over $\mathbb{Q}$ of conductor $N$. Suppose $L(E, 1) = 0$ and $L'(E, 1)$ is defined (which it is, by modularity). Then there exists a Heegner point $P \in E(\mathbb{Q})$ such that
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ of conductor $N$. Suppose $L(E, 1) = 0$ and $L'(E, 1)$ is defined (which it is, by modularity). Then there exists a Heegner point $P \in E(\mathbb{Q})$ such that
 \[
 \hat{h}(P) = \frac{|L'(E, 1)|}{\Omega_E},
 \]
@@ -791,7 +792,7 @@ In particular, if $L'(E, 1) \neq 0$, then $\hat{h}(P) > 0$, so $P$ has infinite 
 Kolyvagin's work (1989--1990) completed the picture for analytic rank 0 and 1.
 
 \begin{theorem}[Kolyvagin]
-Let $E$ be an elliptic curve over $\mathbb{Q}$. If $\operatorname{ord}_{s=1} L(E, s) \le 1$ (analytic rank 0 or 1), then:
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$. If $\operatorname{ord}_{s=1} L(E, s) \le 1$ (analytic rank 0 or 1), then:
 \begin{enumerate}
 \item $\rank(E(\mathbb{Q})) = \operatorname{ord}_{s=1} L(E, s)$ (BSD holds for $E$).
 \item $\Sha(E/\mathbb{Q})$ is finite.
@@ -804,7 +805,7 @@ Kolyvagin's proof introduces the method of \emph{Euler systems}: a sequence of c
 Combining Coates--Wiles, Gross--Zagier, and Kolyvagin:
 
 \begin{corollary}
-BSD is known for all elliptic curves $E/\mathbb{Q}$ with analytic rank 0 or 1.
+BSD is known for all elliptic curve\index{elliptic curve}s $E/\mathbb{Q}$ with analytic rank 0 or 1.
 \end{corollary}
 
 This is the current frontier of provable results. For analytic rank $\ge 2$, the conjecture remains entirely open.
@@ -826,14 +827,14 @@ This follows from BSD and from the functional equation (which constrains the par
 Manjul Bhargava and Arul Shankar proved striking results about the \emph{average} behavior of ranks.
 
 \begin{theorem}[Bhargava--Shankar, 2015]
-The average rank of elliptic curves over $\mathbb{Q}$, when ordered by the height of their Weierstrass equations, is bounded. In particular:
+The average rank of elliptic curve\index{elliptic curve}s over $\mathbb{Q}$, when ordered by the height of their Weierstrass equations, is bounded. In particular:
 \begin{enumerate}
-\item At least $100\%$ of elliptic curves have rank 0 or 1.
+\item At least $66\%$ of elliptic curve\index{elliptic curve}s have rank 0 or 1.
 \item The average rank is less than 1.
 \end{enumerate}
 \end{theorem}
 
-This means that ``most'' elliptic curves have small rank, consistent with BSD. The proof uses the geometry of numbers (counts of integer points in certain regions) combined with analytic number theory.
+This means that ``most'' elliptic curve\index{elliptic curve}s have small rank, consistent with BSD. The proof uses the geometry of numbers (counts of integer points in certain regions) combined with analytic number theory.
 
 Subsequent work by Bhargava, Shankar, and collaborators has shown:
 \begin{itemize}
@@ -878,7 +879,7 @@ Several other results provide evidence for BSD:
 \item \textbf{Sato--Tate conjecture} (proved by Taylor et al., 2011): For $E$ without CM, the normalized traces $a_p / (2\sqrt{p})$ follow a semicircular distribution. This is consistent with the BSD heuristic for the distribution of $L$-values.
 \item \textbf{Gross--Zagier formula for higher derivatives} (Zhang, 2014): Extensions of the Gross--Zagier formula to higher derivatives, connecting $L''(E, 1)$ to heights of Heegner points of higher depth.
 \item \textbf{Kolyvagin's theorem for CM curves} (Coates--Wiles, Rubin): For CM curves, BSD is known for all analytic ranks 0 and 1, and partial results are known for rank 2.
-\item \textbf{Goldfeld's conjecture}: The average rank of elliptic curves in a family is $1/2$, with half the curves having rank 0 and half having rank 1. This is consistent with Bhargava--Shankar.
+\item \textbf{Goldfeld's conjecture}: The average rank of elliptic curve\index{elliptic curve}s in a family is $1/2$, with half the curves having rank 0 and half having rank 1. This is consistent with Bhargava--Shankar.
 \end{itemize}
 
 \section{Exercises}
@@ -924,15 +925,15 @@ Let $E: y^2 = x^3 - x$ and $p = 3$. Show that $E$ has good reduction at 3 and co
 \end{exercise}
 
 \begin{exercise}
-\textbf{Coding project.} Write a program that, given an elliptic curve $E: y^2 = x^3 + ax + b$ over $\mathbb{Q}$ and a list of primes, computes $\#\widetilde{E}(\mathbb{F}_p)$ for each prime. Use your program to verify Hasse's bound for 50 primes for the curve $y^2 = x^3 - x$.
+\textbf{Coding project.} Write a program that, given an elliptic curve\index{elliptic curve} $E: y^2 = x^3 + ax + b$ over $\mathbb{Q}$ and a list of primes, computes $\#\widetilde{E}(\mathbb{F}_p)$ for each prime. Use your program to verify Hasse's bound for 50 primes for the curve $y^2 = x^3 - x$.
 \end{exercise}
 
 \begin{exercise}
-Explain why the point at infinity $\mathcal{O}$ is the identity element for the group law on an elliptic curve. (Hint: Consider the intersection of a line through a point $P$ with the line at infinity.)
+Explain why the point at infinity $\mathcal{O}$ is the identity element for the group law on an elliptic curve\index{elliptic curve}. (Hint: Consider the intersection of a line through a point $P$ with the line at infinity.)
 \end{exercise}
 
 \begin{exercise}
-Let $E$ be an elliptic curve over $\mathbb{Q}$ with $L(E, 1) \neq 0$. State what BSD predicts about $E(\mathbb{Q})$. What does Kolyvagin's theorem actually prove?
+Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ with $L(E, 1) \neq 0$. State what BSD predicts about $E(\mathbb{Q})$. What does Kolyvagin's theorem actually prove?
 \end{exercise}
 
 \begin{exercise}
@@ -944,23 +945,23 @@ for $E: y^2 = x^3 - x$ using the values $\#\widetilde{E}(\mathbb{F}_2)$, $\#\wid
 \end{exercise}
 
 \begin{exercise}
-\textbf{Research.} Read about the Tate--Shafarevich group $\Sha$. Find an example of an elliptic curve with $\Sha \neq 0$ and explain what it means for the arithmetic of the curve. (Hint: Look for curves with nontrivial 3-part of $\Sha$.)
+\textbf{Research.} Read about the Tate--Shafarevich group $\Sha$. Find an example of an elliptic curve\index{elliptic curve} with $\Sha \neq 0$ and explain what it means for the arithmetic of the curve. (Hint: Look for curves with nontrivial 3-part of $\Sha$.)
 \end{exercise}
 
 \begin{exercise}
-\textbf{Challenge.} The conductor $N_E$ of an elliptic curve controls which primes appear in the Euler product for $L(E, s)$. For the curve $E: y^2 + y = x^3 - x^2$ (Cremona label 11a1), compute the conductor and list the local factors of $L(E, s)$ for the first 10 primes.
+\textbf{Challenge.} The conductor $N_E$ of an elliptic curve\index{elliptic curve} controls which primes appear in the Euler product for $L(E, s)$. For the curve $E: y^2 + y = x^3 - x^2$ (Cremona label 11a1), compute the conductor and list the local factors of $L(E, s)$ for the first 10 primes.
 \end{exercise}
 
 \section{Further Reading}
 
 \begin{itemize}
-\item A. Wiles, ``The Birch and Swinnerton-Dyer conjecture,'' official Clay Mathematics Institute problem description.
-\item J. Silverman, \textit{The Arithmetic of Elliptic Curves}, Springer GTM 106, 2009.
-\item J. Silverman and J. Tate, \textit{Rational Points on Elliptic Curves}, Springer UTM, 1992.
+\item A. Wiles, ``The Birch and Swinnerton-Dyer \cite{birch} conjecture,'' official Clay Mathematics Institute problem description.
+\item J. Silverman \cite{silverman}, \textit{The Arithmetic of Elliptic Curves}, Springer GTM 106, 2009.
+\item J. Silverman \cite{silverman} and J. Tate, \textit{Rational Points on Elliptic Curves}, Springer UTM, 1992.
 \item J. S. Milne, \textit{Elliptic Curves}, course notes available at \texttt{www.jmilne.org/math/}.
-\item C. Breuil, B. Conrad, F. Diamond, and R. Taylor, ``On the modularity of elliptic curves over $\mathbb{Q}$,'' \textit{JAMS} \textbf{14} (2001), 843--939.
+\item C. Breuil, B. Conrad, F. Diamond, and R. Taylor, ``On the modularity of elliptic curve\index{elliptic curve}s over $\mathbb{Q}$,'' \textit{JAMS} \textbf{14} (2001), 843--939.
 \item K. Rubin, ``Euler systems,'' \textit{Annals of Mathematics Studies} \textbf{147}, Princeton University Press, 2001.
-\item M. Bhargava and A. Shankar, ``The average rank of elliptic curves I,'' \textit{Invent.\ Math.\ } \textbf{199} (2015), 155--204.
+\item M. Bhargava and A. Shankar, ``The average rank of elliptic curve\index{elliptic curve}s I,'' \textit{Invent.\ Math.\ } \textbf{199} (2015), 155--204.
 \item R. Cremona, \textit{Algorithms for Modular Elliptic Curves}, Cambridge University Press, 1997.
 \end{itemize}
 
@@ -968,7 +969,7 @@ for $E: y^2 = x^3 - x$ using the values $\#\widetilde{E}(\mathbb{F}_2)$, $\#\wid
 
 \noindent\textbf{What we learned:}
 \begin{itemize}
-  \item An \emph{elliptic curve} $E$ over $\mathbb{Q}$ has a group structure on its rational points $E(\mathbb{Q})$, which is finitely generated by the Mordell--Weil theorem: $E(\mathbb{Q}) \cong \mathbb{Z}^r \oplus E(\mathbb{Q})_{\mathrm{tors}}$.
+  \item An \emph{elliptic curve\index{elliptic curve}} $E$ over $\mathbb{Q}$ has a group structure on its rational points $E(\mathbb{Q})$, which is finitely generated by the Mordell-Weil theorem\index{Mordell-Weil theorem}: $E(\mathbb{Q}) \cong \mathbb{Z}^r \oplus E(\mathbb{Q})_{\mathrm{tors}}$.
   \item The \emph{$L$-function} $L(E,s)$ encodes local data ($\#E(\mathbb{F}_p)$ for all primes $p$) and extends to an entire function (by modularity).
   \item The \emph{BSD conjecture} predicts: $\operatorname{ord}_{s=1} L(E,s) = \operatorname{rank}(E(\mathbb{Q}))$ and gives an exact formula for the leading coefficient.
   \item The conjecture is known for \emph{analytic rank} $\le 1$: $L(E,1) \ne 0 \Rightarrow$ rank 0 (Kolyvagin); $L(E,1) = 0$, $L'(E,1) \ne 0 \Rightarrow$ rank 1 (Gross--Zagier + Kolyvagin).

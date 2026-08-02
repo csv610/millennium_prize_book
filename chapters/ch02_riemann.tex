@@ -5,7 +5,7 @@
 \begin{itemize}
   \item The \emph{Riemann zeta function} $\zeta(s) = \sum_{n=1}^{\infty} n^{-s}$ encodes the distribution of prime numbers.
   \item The \emph{Euler product} $\zeta(s) = \prod_p (1 - p^{-s})^{-1}$ connects the zeta function to primes.
-  \item The Riemann hypothesis asserts that all nontrivial zeros of $\zeta(s)$ lie on the \emph{critical line} $\Re(s) = \tfrac{1}{2}$.
+  \item The Riemann hypothesis asserts that all nontrivial zeros\index{zeros of zeta function!trivial} of $\zeta(s)$ lie on the \emph{critical line\index{critical line}} $\Re(s) = \tfrac{1}{2}$.
   \item This would give the best possible error term in the prime number theorem.
 \end{itemize}
 
@@ -13,9 +13,9 @@
 
 \section{Introduction}
 
-The Riemann hypothesis is, by almost universal consensus, the most important unsolved problem in pure mathematics. It concerns the distribution of prime numbers---the atoms of arithmetic---and encodes a profound symmetry in the behavior of the Riemann zeta function. Since its formulation by Bernhard Riemann in a landmark eight-page memoir in 1859, it has resisted all attempts at proof or disproof.
+The Riemann hypothesis is, by almost universal consensus, the most important unsolved problem in pure mathematics. It concerns the distribution of prime numbers---the atoms of arithmetic---and encodes a profound symmetry in the behavior of the Riemann zeta function. Since its formulation by Bernhard Riemann\index{Riemann, Bernhard} in a landmark eight-page memoir in 1859 \cite{riemann}, it has resisted all attempts at proof or disproof.
 
-The problem appears on both of the most prestigious lists of open mathematical questions. David Hilbert included it as the eighth problem on his famous list of 23 problems, presented at the International Congress of Mathematicians in Paris in 1900. In 2000, the Clay Mathematics Institute designated it one of seven Millennium Prize Problems, each carrying a prize of one million dollars. Of those seven, only the Poincar\'{e} conjecture has been solved (by Grigori Perelman, who declined the prize). The Riemann hypothesis remains wide open.
+The problem appears on both of the most prestigious lists of open mathematical questions. David Hilbert included it as the eighth problem on his famous list of 23 problems, presented at the International Congress of Mathematicians in Paris in 1900. In 2000, the Clay Mathematics Institute designated it one of seven Millennium Prize Problems, each carrying a prize of one million dollars. Of those seven, only the Poincar\'{e} conjecture has been solved (by Grigori Perelman, who declined the prize \cite{perelman1,perelman2,perelman3}). The Riemann hypothesis remains wide open. See \cite{conrey} for a survey of current progress.
 
 Why does this problem captivate mathematicians so completely? The answer lies in the extraordinary web of connections that radiate from it. The Riemann hypothesis is equivalent to---or has deep implications for---an astonishing range of mathematical statements:
 
@@ -76,7 +76,7 @@ Despite this apparent randomness, the primes exhibit remarkable statistical regu
 
 \subsection{The Prime Number Theorem}
 
-By the late eighteenth century, both Carl Friedrich Gauss and Adrien-Marie Legendre had independently conjectured that $\pi(x)$ is asymptotic to $x / \log x$:
+By the late eighteenth century, both Carl Friedrich Gauss and Adrien-Marie Legendre \cite{edwards} had independently conjectured that $\pi(x)$ is asymptotic to $x / \log x$:
 
 \begin{conjecture}[Gauss--Legendre, c.\ 1793]
 \label{conj:gauss}
@@ -95,14 +95,14 @@ Legendre published a slightly different version in 1798, claiming $\pi(x) \appro
 
 The conjecture stood for over a century before it was proved in 1896, independently and almost simultaneously by Jacques Hadamard and Charles Jean de la Vall\'{e}e Poussin:
 
-\begin{theorem}[Prime number theorem]
+\begin{theorem}[Prime number theorem\index{prime number theorem}]
 \label{thm:pnt}
 \[
 \lim_{x \to \infty} \frac{\pi(x)}{x / \log x} = 1
 \]
 \end{theorem}
 
-Both proofs used complex analysis---specifically, properties of the Riemann zeta function and the fact that $\zeta(s) \neq 0$ on the line $\mathbb{R}e(s) = 1$. This was the first indication of the profound connection between the zeros of $\zeta(s)$ and the distribution of primes.
+Both proofs used complex analysis---specifically, properties of the Riemann zeta function and the fact that $\zeta(s) \neq 0$ on the line $\mathbb{R}e(s) = 1$. This was the first indication of the profound connection between prime distribution and complex analysis \cite{edwards}. between the zeros of $\zeta(s)$ and the distribution of primes.
 
 A weaker form was proved earlier by Chebyshev (1852), who showed that there exist constants $0 < c < C$ such that:
 \[
@@ -400,7 +400,7 @@ where $C$ is a contour encircling the positive real axis. This representation co
 
 \begin{exercise}
 \label{ex:zeta_neg_even}
-Use the functional equation to show that $\zeta(-2n) = 0$ for all positive integers $n$. These are called the \textit{trivial zeros} of $\zeta(s)$.
+Use the functional equation to show that $\zeta(-2n) = 0$ for all positive integers $n$. These are called the \textit{trivial zeros\index{zeros of zeta function!trivial}} of $\zeta(s)$.
 \end{exercise}
 
 \begin{exercise}
@@ -418,14 +418,14 @@ The zeros of $\zeta(s)$ are central to the Riemann hypothesis. The functional eq
 The functional equation $\zeta(s) = 2^s \pi^{s-1} \sin(\pi s / 2) \, \Gamma(1-s) \, \zeta(1-s)$ contains the factor $\sin(\pi s / 2)$, which vanishes at $s = -2, -4, -6, \ldots$ At these points, $\Gamma(1-s)$ has poles (at $s = 0, -2, -4, \ldots$), but the poles of $\Gamma(1-s)$ at the negative even integers are canceled by the zeros of $\sin(\pi s / 2)$, and the resulting product yields zeros of $\zeta(s)$:
 
 \begin{theorem}
-The \textit{trivial zeros} of $\zeta(s)$ are exactly the negative even integers $s = -2, -4, -6, \ldots$ Each is a simple zero.
+The \textit{trivial zeros\index{zeros of zeta function!trivial}} of $\zeta(s)$ are exactly the negative even integers $s = -2$, $-4$, $-6, \ldots$ Each is a simple zero.
 \end{theorem}
 
 At these points, $\zeta(-2n) = 0$ for $n = 1, 2, 3, \ldots$
 
 \subsection{The Critical Strip and the Critical Line}
 
-All remaining zeros of $\zeta(s)$ lie in the \textit{critical strip} $0 < \mathbb{R}e(s) < 1$. This follows from the fact that $\zeta(s) \neq 0$ for $\mathbb{R}e(s) > 1$ (which can be proved from the Euler product) and from $\mathbb{R}e(s) < 0$ (where the only zeros are the trivial ones, via the functional equation). The zeros in the critical strip are called \textit{non-trivial zeros}.
+All remaining zeros of $\zeta(s)$ lie in the \textit{critical strip} $0 < \mathbb{R}e(s) < 1$. This follows from the fact that $\zeta(s) \neq 0$ for $\mathbb{R}e(s) > 1$ (which can be proved from the Euler product) and from $\mathbb{R}e(s) < 0$ (where the only zeros are the trivial ones, via the functional equation). The zeros in the critical strip are called \textit{non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial}}.
 
 \begin{checkyou}
 \begin{enumerate}
@@ -437,7 +437,7 @@ All remaining zeros of $\zeta(s)$ lie in the \textit{critical strip} $0 < \mathb
 By the functional equation $\xi(s) = \xi(1-s)$, if $\rho$ is a non-trivial zero, then $1 - \rho$ is also a non-trivial zero. The zeros are symmetric about the line $\mathbb{R}e(s) = 1/2$.
 
 \begin{definition}
-The \textit{critical line} is the line $\mathbb{R}e(s) = \frac{1}{2}$ in the complex plane.
+The \textit{critical line\index{critical line}} is the line $\mathbb{R}e(s) = \frac{1}{2}$ in the complex plane.
 \end{definition}
 
 \begin{figure}[htbp]
@@ -450,7 +450,7 @@ The \textit{critical line} is the line $\mathbb{R}e(s) = \frac{1}{2}$ in the com
   \fill[blue!8] (0,-4.5) rectangle (1,4.5);
   % Critical line
   \draw[blue,very thick,dashed] (0.5,-4.5) -- (0.5,4.5);
-  \node[blue,font=\small,rotate=90] at (0.8,3.2) {critical line $\Re(s)=\frac{1}{2}$};
+  \node[blue,font=\small,rotate=90] at (0.8,3.2) {critical line\index{critical line} $\Re(s)=\frac{1}{2}$};
   % Pole at s=1
   \fill[red] (1,0) circle (4pt);
   \node[below right,red] at (1,0) {\small pole at $s=1$};
@@ -461,8 +461,8 @@ The \textit{critical line} is the line $\mathbb{R}e(s) = \frac{1}{2}$ in the com
   \node[above,font=\scriptsize] at (-4,0) {$-4$};
   \fill[black] (-6,0) circle (3pt);
   \node[above,font=\scriptsize] at (-6,0.3) {$-6$};
-  \node[below,font=\scriptsize] at (-3,0) {trivial zeros};
-  % Non-trivial zeros on critical line
+  \node[below,font=\scriptsize] at (-3,0) {trivial zeros\index{zeros of zeta function!trivial}};
+  % Non-trivial zeros\index{zeros of zeta function!trivial} on critical line\index{critical line}
   \fill[green!60!black] (0.5,1.8) circle (3pt);
   \fill[green!60!black] (0.5,3.0) circle (3pt);
   \fill[green!60!black] (0.5,-1.8) circle (3pt);
@@ -473,13 +473,13 @@ The \textit{critical line} is the line $\mathbb{R}e(s) = \frac{1}{2}$ in the com
   \node[right,font=\scriptsize] at (0.65,-3.0) {$\frac{1}{2}-21.02\,i$};
   % Labels
   \node[font=\small] at (0.5,-5.3) {critical strip $0 < \Re(s) < 1$};
-  \node[font=\small] at (-3,-1.3) {trivial zeros at $s=-2,-4,-6,\ldots$};
+  \node[font=\small] at (-3,-1.3) {trivial zeros\index{zeros of zeta function!trivial} at $s=-2,-4,-6,\ldots$};
   % Re(s)=1 line
   \draw[gray,thin,dashed] (1,-4.5) -- (1,4.5);
   % Re(s)=0 line (imaginary axis)
   \draw[gray,thin,dashed] (0,-4.5) -- (0,4.5);
 \end{tikzpicture}
-\caption{The critical strip and critical line in the complex plane. The Riemann hypothesis asserts that all non-trivial zeros of $\zeta(s)$ lie on the dashed critical line $\Re(s) = \frac{1}{2}$. The trivial zeros lie at the negative even integers.}
+\caption{The critical strip and critical line\index{critical line} in the complex plane. The Riemann hypothesis asserts that all non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of $\zeta(s)$ lie on the dashed critical line\index{critical line} $\Re(s) = \frac{1}{2}$. The trivial zeros\index{zeros of zeta function!trivial} lie at the negative even integers.}
 \label{fig:critical_strip}
 \end{figure}
 
@@ -487,10 +487,10 @@ The Riemann hypothesis asserts:
 
 \begin{theorem}[Riemann hypothesis]
 \label{thm:rh}
-All non-trivial zeros of the Riemann zeta function have real part equal to $\frac{1}{2}$. That is, if $\zeta(\rho) = 0$ and $\rho$ is non-trivial, then $\mathbb{R}e(\rho) = \frac{1}{2}$.
+All non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of the Riemann zeta function have real part equal to $\frac{1}{2}$. That is, if $\zeta(\rho) = 0$ and $\rho$ is non-trivial, then $\mathbb{R}e(\rho) = \frac{1}{2}$.
 \end{theorem}
 
-In other words, every non-trivial zero lies on the critical line. Equivalently:
+In other words, every non-trivial zero lies on the critical line\index{critical line}. Equivalently:
 \[
 \text{If } \zeta(\rho) = 0 \text{ and } 0 < \mathbb{R}e(\rho) < 1, \text{ then } \rho = \frac{1}{2} + it \text{ for some } t \in \mathbb{R}.
 \]
@@ -528,12 +528,12 @@ The Dirichlet series $\zeta(s) = \sum_{n=1}^{\infty} n^{-s}$ converges only for 
 \end{example}
 
 \begin{remark}
-If a zero $\rho$ with $\mathbb{R}e(\rho) \neq 1/2$ existed, then by the functional equation, $1 - \overline{\rho}$ would also be a zero (since $\zeta(\overline{s}) = \overline{\zeta(s)}$ for real $s$, and this extends to all $s$). The point $1 - \overline{\rho}$ has real part $1 - \mathbb{R}e(\rho) \neq 1/2$ as well, so zeros off the critical line would come in quadruples (or pairs, if they lie on the real axis, which they do not in the critical strip).
+If a zero $\rho$ with $\mathbb{R}e(\rho) \neq 1/2$ existed, then by the functional equation, $1 - \overline{\rho}$ would also be a zero (since $\zeta(\overline{s}) = \overline{\zeta(s)}$ for real $s$, and this extends to all $s$). The point $1 - \overline{\rho}$ has real part $1 - \mathbb{R}e(\rho) \neq 1/2$ as well, so zeros off the critical line\index{critical line} would come in quadruples (or pairs, if they lie on the real axis, which they do not in the critical strip).
 \end{remark}
 
 \subsection{The Riemann--von Mangoldt Formula}
 
-The distribution of zeros is precisely counted by the Riemann--von Mangoldt formula. Let $N(T)$ denote the number of non-trivial zeros $\rho$ with $0 < \Im(\rho) \le T$:
+The distribution of zeros is precisely counted by the Riemann--von Mangoldt formula. Let $N(T)$ denote the number of non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} $\rho$ with $0 < \Im(\rho) \le T$:
 
 \begin{theorem}[Riemann--von Mangoldt formula]
 \label{thm:rvm}
@@ -553,11 +553,11 @@ The Riemann--von Mangoldt formula is proved by applying the argument principle t
 
 \subsection{Visual Description of the Zeros}
 
-The first few non-trivial zeros of $\zeta(s)$ are:
+The first few non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of $\zeta(s)$ are:
 \[
 \rho_1 = \frac{1}{2} + 14.134725\ldots i, \quad \rho_2 = \frac{1}{2} + 21.022040\ldots i, \quad \rho_3 = \frac{1}{2} + 25.010858\ldots i
 \]
-All computed zeros lie on the critical line. The imaginary parts of the first several zeros (up to $\Im(\rho) \approx 100$) are:
+All computed zeros lie on the critical line\index{critical line}. The imaginary parts of the first several zeros (up to $\Im(\rho) \approx 100$) are:
 \[
 14.13,\; 21.02,\; 25.01,\; 30.42,\; 32.94,\; 37.59,\; 40.92,\; 43.33,\; 48.01,\; 49.77, \ldots
 \]
@@ -573,7 +573,7 @@ Show that $\zeta(s)$ has no zeros with $\mathbb{R}e(s) > 1$. (Hint: use the Eule
 
 \begin{exercise}
 \label{ex:symmetry}
-Prove that if $\rho$ is a non-trivial zero of $\zeta(s)$, then so is $1 - \overline{\rho}$. Deduce that non-trivial zeros off the critical line come in quadruples $\rho, \overline{\rho}, 1-\rho, 1-\overline{\rho}$.
+Prove that if $\rho$ is a non-trivial zero of $\zeta(s)$, then so is $1 - \overline{\rho}$. Deduce that non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} off the critical line\index{critical line} come in quadruples $\rho, \overline{\rho}, 1-\rho, 1-\overline{\rho}$.
 \end{exercise}
 
 \section{The Prime Number Theorem and the Error Term}
@@ -630,7 +630,7 @@ The quality of the approximation $\pi(x) \approx \operatorname{Li}(x)$ depends d
 \pi(x) = \operatorname{Li}(x) - \sum_{\rho} \operatorname{Li}(x^{\rho}) + \text{(smaller terms)}
 \]
 
-where the sum is over all non-trivial zeros $\rho$ of $\zeta(s)$. If the Riemann hypothesis is true, every zero satisfies $\mathbb{R}e(\rho) = 1/2$, and each term $\operatorname{Li}(x^{\rho})$ contributes at most $O(\sqrt{x})$ to the error. This gives:
+where the sum is over all non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} $\rho$ of $\zeta(s)$. If the Riemann hypothesis is true, every zero satisfies $\mathbb{R}e(\rho) = 1/2$, and each term $\operatorname{Li}(x^{\rho})$ contributes at most $O(\sqrt{x})$ to the error. This gives:
 
 \begin{theorem}
 Assuming the Riemann hypothesis:
@@ -650,7 +650,7 @@ for some absolute constant $c > 0$.
 
 This is a significant improvement over $O(x / \log x)$ (which follows from Chebyshev-type bounds) but far weaker than what the Riemann hypothesis would give. The gap between the known error term and the conjectured error term is a measure of how much information about the zeros we are missing.
 
-\subsection{Li$(x)$ vs.\ $\pi(x)$}
+\subsection{\texorpdfstring{Li$(x)$ vs.\ $\pi(x)$}{Li(x) vs. pi(x)}}
 
 The logarithmic integral $\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$ is a better approximation to $\pi(x)$ than $x / \log x$. In fact, $\operatorname{Li}(x)$ differs from $x / \log x$ by a term of order $x / (\log x)^2$, which is smaller than the error term.
 
@@ -673,7 +673,7 @@ Show that the prime number theorem is equivalent to the statement $\psi(x) \sim 
 
 The computational verification of the Riemann hypothesis has a long and fascinating history.
 
-\textbf{Riemann (1859).} In his original paper, Riemann computed the locations of the first three zeros by hand, finding $\Im(\rho_1) \approx 14.13$, $\Im(\rho_2) \approx 21.02$, and $\Im(\rho_3) \approx 25.01$. All lay on the critical line.
+\textbf{Riemann (1859).} In his original paper, Riemann computed the locations of the first three zeros by hand, finding $\Im(\rho_1) \approx 14.13$, $\Im(\rho_2) \approx 21.02$, and $\Im(\rho_3) \approx 25.01$. All lay on the critical line\index{critical line}.
 
 \textbf{Gram (1903).} J.P.\ Gram developed methods for computing zeros using real integrals, computing the first 15 zeros correctly.
 
@@ -694,11 +694,11 @@ The computational verification of the Riemann hypothesis has a long and fascinat
   \item $10^{13}$ zeros: Gourdon (2004)
 \end{itemize}
 
-All computed zeros lie on the critical line. No counterexample has ever been found.
+All computed zeros lie on the critical line\index{critical line}. No counterexample has ever been found.
 
 \subsection{The Riemann--Siegel Formula}
 
-For computing $\zeta(s)$ on the critical line, the \textit{Riemann--Siegel formula} provides an asymptotic expansion:
+For computing $\zeta(s)$ on the critical line\index{critical line}, the \textit{Riemann--Siegel formula} provides an asymptotic expansion:
 \[
 \zeta\left(\frac{1}{2} + it\right) = 2 \sum_{n=1}^{N} \frac{1}{n^{1/2 + it}} \cos(\theta(t) - 2t \log n) + R
 \]
@@ -709,7 +709,7 @@ The Riemann--Siegel formula was rediscovered by Siegel in 1932, who found it in 
 \subsection{The Montgomery Pair Correlation Conjecture}
 \label{sec:montgomery}
 
-In 1972, Hugh Montgomery discovered a remarkable statistical property of the zeros of $\zeta(s)$. Let $\gamma_1 < \gamma_2 < \gamma_3 < \cdots$ be the imaginary parts of the non-trivial zeros (all positive, by convention). Define the \textit{pair correlation} of the normalized zeros $\hat{\gamma}_n = \frac{\gamma_n}{2\pi} \log\left(\frac{\gamma_n}{2\pi}\right)$ as the distribution function of the ratios $\frac{\hat{\gamma}_{n+1} - \hat{\gamma}_n}{\langle \text{average spacing}\rangle}$.
+In 1972, Hugh Montgomery discovered a remarkable statistical property of the zeros of $\zeta(s)$. Let $\gamma_1 < \gamma_2 < \gamma_3 < \cdots$ be the imaginary parts of the non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} (all positive, by convention). Define the \textit{pair correlation} of the normalized zeros $\hat{\gamma}_n = \frac{\gamma_n}{2\pi} \log\left(\frac{\gamma_n}{2\pi}\right)$ as the distribution function of the ratios $\frac{\hat{\gamma}_{n+1} - \hat{\gamma}_n}{\langle \text{average spacing}\rangle}$.
 
 \begin{conjecture}[Montgomery, 1973]
 \label{conj:montgomery}
@@ -748,7 +748,7 @@ The average spacing between zeros near height $T$ is approximately $\frac{2\pi}{
 \section{The Explicit Formula}
 \label{sec:explicit}
 
-\subsection{The Von Mangoldt Function and $\psi(x)$}
+\subsection{\texorpdfstring{The Von Mangoldt Function and $\psi(x)$}{The Von Mangoldt Function and psi(x)}}
 
 The central object connecting the zeros of $\zeta(s)$ to the primes is the Chebyshev function:
 \[
@@ -766,7 +766,7 @@ For $x > 1$ and $x$ not a prime power:
 \[
 \psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log(2\pi) - \frac{1}{2} \log(1 - x^{-2})
 \]
-where the sum is over all non-trivial zeros $\rho$ of $\zeta(s)$, ordered by increasing imaginary part.
+where the sum is over all non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} $\rho$ of $\zeta(s)$, ordered by increasing imaginary part.
 \end{theorem}
 
 \begin{checkyou}
@@ -835,7 +835,7 @@ Explain in your own words why the explicit formula shows that the Riemann hypoth
 \section{Generalizations}
 \label{sec:generalizations}
 
-\subsection{Dirichlet $L$-Functions}
+\subsection{\texorpdfstring{Dirichlet $L$-Functions}{Dirichlet L-Functions}}
 
 Riemann's zeta function is the simplest member of a vast family of $L$-functions. For a Dirichlet character $\chi: \mathbb{Z} \to \mathbb{C}$ (a completely multiplicative function with $\chi(n) = 0$ if $\gcd(n, q) > 1$, where $q$ is the \textit{modulus} of $\chi$), the \textit{Dirichlet $L$-function} is:
 \[
@@ -852,7 +852,7 @@ and functional equations analogous to that of $\zeta(s)$.
 \subsection{The Generalized Riemann Hypothesis}
 
 \begin{definition}
-The \textit{generalized Riemann hypothesis} (GRH) asserts that for every Dirichlet $L$-function $L(s, \chi)$, all non-trivial zeros lie on the critical line $\mathbb{R}e(s) = 1/2$.
+The \textit{generalized Riemann hypothesis} (GRH) asserts that for every Dirichlet $L$-function $L(s, \chi)$, all non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} lie on the critical line\index{critical line} $\mathbb{R}e(s) = 1/2$.
 \end{definition}
 
 GRH has far-reaching consequences:
@@ -874,7 +874,7 @@ where the sum is over nonzero ideals of $\mathcal{O}_K$ and $N(\mathfrak{a})$ is
 The Dedekind zeta function also satisfies a functional equation and has a natural generalization of the Riemann hypothesis:
 
 \begin{conjecture}
-All non-trivial zeros of $\zeta_K(s)$ lie on the critical line $\mathbb{R}e(s) = 1/2$.
+All non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of $\zeta_K(s)$ lie on the critical line\index{critical line} $\mathbb{R}e(s) = 1/2$.
 \end{conjecture}
 
 This is known for certain number fields (e.g., abelian extensions of $\mathbb{Q}$ by the work of Hecke, and for totally real fields by the work of Siegel and others) but is wide open in general.
@@ -917,41 +917,41 @@ Explain why the generalized Riemann hypothesis implies that the least prime in a
 
 \subsection{Hardy's Theorem}
 
-The first major result about zeros on the critical line was proved by G.H.\ Hardy in 1914:
+The first major result about zeros on the critical line\index{critical line} was proved by G.H.\ Hardy in 1914:
 
 \begin{theorem}[Hardy, 1914]
 \label{thm:hardy}
-There are infinitely many non-trivial zeros of $\zeta(s)$ on the critical line $\mathbb{R}e(s) = \frac{1}{2}$.
+There are infinitely many non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of $\zeta(s)$ on the critical line\index{critical line} $\mathbb{R}e(s) = \frac{1}{2}$.
 \end{theorem}
 
-Before Hardy's theorem, it was conceivable that only finitely many zeros lay on the critical line (with all but finitely many having $\mathbb{R}e(\rho) \neq 1/2$). Hardy's theorem ruled this out. The proof uses the Hardy $Z$-function:
+Before Hardy's theorem, it was conceivable that only finitely many zeros lay on the critical line\index{critical line} (with all but finitely many having $\mathbb{R}e(\rho) \neq 1/2$). Hardy's theorem ruled this out. The proof uses the Hardy $Z$-function:
 \[
 Z(t) = e^{i\theta(t)} \zeta\left(\frac{1}{2} + it\right)
 \]
-where $\theta(t)$ is the Riemann--Siegel theta function. The function $Z(t)$ is real-valued for real $t$ and satisfies $|Z(t)| = |\zeta(1/2 + it)|$. Thus $Z(t)$ has a zero whenever $\zeta(1/2 + it)$ has a zero on the critical line. Hardy showed that $Z(t)$ changes sign infinitely often, which implies infinitely many zeros.
+where $\theta(t)$ is the Riemann--Siegel theta function. The function $Z(t)$ is real-valued for real $t$ and satisfies $|Z(t)| = |\zeta(1/2 + it)|$. Thus $Z(t)$ has a zero whenever $\zeta(1/2 + it)$ has a zero on the critical line\index{critical line}. Hardy showed that $Z(t)$ changes sign infinitely often, which implies infinitely many zeros.
 
 \subsection{Selberg, Levinson, and Conrey}
 
-After Hardy, the proportion of zeros on the critical line was gradually improved:
+After Hardy, the proportion of zeros on the critical line\index{critical line} was gradually improved:
 
 \begin{theorem}[Selberg, 1942]
 \label{thm:selberg}
-A positive proportion of the non-trivial zeros lie on the critical line. (Selberg's method gives approximately $0.03\%$---a small but strictly positive fraction.)
+A positive proportion of the non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} lie on the critical line\index{critical line}. (Selberg's method gives approximately $0.03\%$---a small but strictly positive fraction.)
 \end{theorem}
 
 \begin{theorem}[Levinson, 1974]
 \label{thm:levinson}
-At least $\frac{1}{3}$ of the non-trivial zeros lie on the critical line.
+At least $\frac{1}{3}$ of the non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} lie on the critical line\index{critical line}.
 \end{theorem}
 
 \begin{theorem}[Conrey, 1989]
 \label{thm:conrey}
-At least $\frac{2}{5}$ (i.e., $40\%$) of the non-trivial zeros lie on the critical line.
+At least $\frac{2}{5}$ (i.e., $40\%$) of the non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} lie on the critical line\index{critical line}.
 \end{theorem}
 
-The current record, due to Bui, Conrey, and Young (2011), shows that at least $41\%$ of the zeros are on the critical line. The method in all these results is similar: one estimates the first and second moments of $Z(t)$ (or related functions) to show that $Z(t)$ must vanish often.
+The current record, due to Bui, Conrey, and Young (2011), shows that at least $41\%$ of the zeros are on the critical line\index{critical line}. The method in all these results is similar: one estimates the first and second moments of $Z(t)$ (or related functions) to show that $Z(t)$ must vanish often.
 
-While $41\%$ is impressive, it falls far short of $100\%$. It is conceivable (though almost universally disbelieved) that $59\%$ of the zeros could be off the critical line, distributed in an unknown pattern.
+While $41\%$ is impressive, it falls far short of $100\%$. It is conceivable (though almost universally disbelieved) that $59\%$ of the zeros could be off the critical line\index{critical line}, distributed in an unknown pattern.
 
 \subsection{The De Bruijn--Newman Constant}
 
@@ -988,17 +988,17 @@ Over 150 years, many mathematicians have claimed proofs or disproofs of the Riem
   \item \textbf{Various amateur claims:} Numerous claimed proofs posted on the arXiv and in amateur publications. None has passed peer review. The ``proofs'' typically contain errors in complex analysis, improper interchange of limits, or misuse of the Euler product.
 \end{itemize}
 
-The difficulty is that the zeros of $\zeta(s)$ are governed by \emph{global} properties of the function, not just local ones. Local arguments (like estimating $|\zeta(s)|$ in one region) cannot capture the global constraint that forces all zeros onto the critical line.
+The difficulty is that the zeros of $\zeta(s)$ are governed by \emph{global} properties of the function, not just local ones. Local arguments (like estimating $|\zeta(s)|$ in one region) cannot capture the global constraint that forces all zeros onto the critical line\index{critical line}.
 
 \subsection{The Barriers}
 
 There are known ``barriers'' that any proof technique must overcome:
 
 \begin{itemize}
-  \item \textbf{The density hypothesis:} Even without proving RH, one would like to show that the zeros are close to the critical line. The density hypothesis (still open) asserts that for zeros $\rho = \beta + i\gamma$ with $|\gamma| \le T$, the proportion with $|\beta - 1/2| > \delta$ is at most $O(T^{1-2\delta+\epsilon})$.
+  \item \textbf{The density hypothesis:} Even without proving RH, one would like to show that the zeros are close to the critical line\index{critical line}. The density hypothesis (still open) asserts that for zeros $\rho = \beta + i\gamma$ with $|\gamma| \le T$, the proportion with $|\beta - 1/2| > \delta$ is at most $O(T^{1-2\delta+\epsilon})$.
   \item \textbf{The pair correlation conjecture:} Montgomery's conjecture (Conjecture~\ref{conj:montgomery}) would follow from RH, but is also believed to be independent---it describes a \emph{stronger} regularity than RH alone.
   \item \textbf{The lack of a Hilbert--P\'{o}lya operator:} If one could find a self-adjoint operator whose eigenvalues are exactly the imaginary parts of the zeta zeros, RH would follow from the spectral theorem. Despite decades of effort, no such operator has been found.
-  \item \textbf{The large sieve and moment bounds:} Current analytic methods are limited by the difficulty of estimating moments of $L$-functions on the critical line. Breaking the ``barrier'' of the fourth moment of $\zeta(1/2+it)$ would be a major breakthrough.
+  \item \textbf{The large sieve and moment bounds:} Current analytic methods are limited by the difficulty of estimating moments of $L$-functions on the critical line\index{critical line}. Breaking the ``barrier'' of the fourth moment of $\zeta(1/2+it)$ would be a major breakthrough.
 \end{itemize}
 
 \begin{exercise}
@@ -1008,7 +1008,7 @@ Research the Hardy $Z$-function. Explain why $Z(t)$ is real-valued and why $Z(t)
 
 \begin{exercise}
 \label{ex:conrey40}
-Summarize the key idea behind Conrey's result that at least $40\%$ of zeros lie on the critical line. What is the role of the ``second moment'' in his argument?
+Summarize the key idea behind Conrey's result that at least $40\%$ of zeros lie on the critical line\index{critical line}. What is the role of the ``second moment'' in his argument?
 \end{exercise}
 
 \section{Consequences}
@@ -1099,9 +1099,9 @@ Research the Berry--Keating conjecture. Explain how the operator $H = xp$ (on th
 \begin{itemize}
   \item The \emph{Riemann zeta function} $\zeta(s)$ extends meromorphically to $\mathbb{C}$ with a simple pole at $s = 1$.
   \item The \emph{Euler product} connects $\zeta(s)$ to the primes: $\zeta(s) = \prod_p (1 - p^{-s})^{-1}$ for $\Re(s) > 1$.
-  \item The \emph{functional equation} relates $\zeta(s)$ to $\zeta(1-s)$, revealing symmetry about the critical line $\Re(s) = \tfrac{1}{2}$.
+  \item The \emph{functional equation} relates $\zeta(s)$ to $\zeta(1-s)$, revealing symmetry about the critical line\index{critical line} $\Re(s) = \tfrac{1}{2}$.
   \item The \emph{prime number theorem} ($\pi(x) \sim x/\ln x$) is equivalent to $\zeta(s) \neq 0$ on $\Re(s) = 1$.
-  \item The Riemann hypothesis---all nontrivial zeros on $\Re(s) = \tfrac{1}{2}$---would give the optimal error term $\pi(x) = \mathrm{Li}(x) + O(\sqrt{x} \ln x)$.
+  \item The Riemann hypothesis---all nontrivial zeros\index{zeros of zeta function!trivial} on $\Re(s) = \tfrac{1}{2}$---would give the optimal error term $\pi(x) = \mathrm{Li}(x) + O(\sqrt{x} \ln x)$.
 \end{itemize}
 
 \noindent\textbf{Key technique:} Complex analysis (analytic continuation, residue calculus, the argument principle) applied to the zeta function to extract information about primes.

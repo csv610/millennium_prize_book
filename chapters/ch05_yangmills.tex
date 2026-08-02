@@ -5,31 +5,31 @@
 
 \noindent\textbf{Key Ideas.}
 \begin{itemize}
-  \item \textbf{Yang--Mills theory} is the mathematical framework for the strong nuclear force (QCD).
-  \item The \emph{mass gap} means the lightest particle has positive mass---explaining why the strong force is short-range.
-  \item The Millennium Prize asks for a rigorous construction of quantum Yang--Mills theory in 4D with a proof of the mass gap.
-  \item Lattice gauge theory provides a computational approach, but the continuum limit remains uncontrolled.
+  \item \textbf{Yang-Mills theory \cite{yangmills}} is the mathematical framework for the strong nuclear force (QCD).
+  \item The \emph{mass gap\index{mass gap}} means the lightest particle has positive mass---explaining why the strong force is short-range.
+  \item The Millennium Prize asks for a rigorous construction of quantum Yang-Mills theory \cite{yangmills} in 4D with a proof of the mass gap\index{mass gap}.
+  \item Lattice gauge theory\index{gauge theory} provides a computational approach, but the continuum limit remains uncontrolled.
 \end{itemize}
 
 \bigskip
 
 \section{Introduction}
 
-Of the seven Millennium Prize Problems, the Yang--Mills existence and mass gap is the most deeply rooted in fundamental physics. It asks for two things: first, a rigorous mathematical construction of a quantum Yang--Mills theory on four-dimensional spacetime $\mathbb{R}^4$; second, a proof that the resulting theory exhibits a \textit{mass gap}---a strict positive lower bound on the energy of all excitations above the vacuum.
+Of the seven Millennium Prize Problems, the Yang--Mills existence and mass gap\index{mass gap} is the most deeply rooted in fundamental physics. It asks for two things: first, a rigorous mathematical construction of a quantum Yang-Mills theory \cite{yangmills} on four-dimensional spacetime $\mathbb{R}^4$; second, a proof that the resulting theory exhibits a \textit{mass gap\index{mass gap}}---a strict positive lower bound on the energy of all excitations above the vacuum.
 
-The physical motivation comes from quantum chromodynamics (QCD), the theory of the strong nuclear force. QCD is a Yang--Mills theory with gauge group $\mathrm{SU}(3)$, and it describes how quarks and gluons interact. Experimentally, quarks and gluons have never been observed as free particles: they are permanently bound inside protons, neutrons, and other hadrons. This phenomenon, called \textit{confinement}, implies that the lightest observable particle (the pion) has a mass of approximately $140~\mathrm{MeV}$, strictly above zero. The mass gap is the mathematical expression of this physical fact.
+The physical motivation comes from quantum chromodynamics (QCD), the theory of the strong nuclear force. QCD is a Yang-Mills theory \cite{yangmills} with gauge group $\mathrm{SU}(3)$, and it describes how quarks and gluons interact. Experimentally, quarks and gluons have never been observed as free particles: they are permanently bound inside protons, neutrons, and other hadrons. This phenomenon, called \textit{confinement\index{confinement (QCD)}}, implies that the lightest observable particle (the pion) has a mass of approximately $140~\mathrm{MeV}$, strictly above zero. The mass gap\index{mass gap} is the mathematical expression of this physical fact.
 
-Unlike the other Millennium Problems, the Yang--Mills mass gap is stated in the language of physics. The mathematical challenge is to put the physical concepts on rigorous footing. Gauge invariance, path integrals, renormalization, and confinement are all well-understood physically and experimentally, but they resist precise mathematical definition. The problem calls for the same level of rigor that, say, the axiomatic approach to quantum mechanics brought to the Schr\"{o}dinger equation.
+Unlike the other Millennium Problems, the Yang--Mills mass gap\index{mass gap} is stated in the language of physics. The mathematical challenge is to put the physical concepts on rigorous footing. Gauge invariance, path integrals, renormalization, and confinement\index{confinement (QCD)} are all well-understood physically and experimentally, but they resist precise mathematical definition. The problem calls for the same level of rigor that, say, the axiomatic approach to quantum mechanics brought to the Schr\"{o}dinger equation.
 
-The difficulty is not merely technical. Quantum Yang--Mills theory in four dimensions sits at a boundary: it is perturbatively renormalizable (as proved by 't Hooft and Veltman in 1971), but no one knows how to construct it non-perturbatively. The perturbative expansion is an asymptotic series---it cannot be summed to give a finite answer. One needs a completely different approach, one that defines the theory from the ground up.
+The difficulty is not merely technical. Quantum Yang-Mills theory \cite{yangmills} in four dimensions sits at a boundary: it is perturbatively renormalizable (as proved by 't Hooft and Veltman in 1971), but no one knows how to construct it non-perturbatively. The perturbative expansion is an asymptotic series---it cannot be summed to give a finite answer. One needs a completely different approach, one that defines the theory from the ground up.
 
-This chapter will develop the necessary mathematical and physical background, starting from classical electromagnetism and gauge theory, passing through the formalism of quantum field theory, and arriving at a precise statement of the Millennium Problem. We will survey what has been achieved in lower dimensions and on the lattice, and we will explain why four dimensions remain fundamentally more difficult.
+This chapter will develop the necessary mathematical and physical background, starting from classical electromagnetism and gauge theory\index{gauge theory}, passing through the formalism of quantum field theory\index{quantum field theory}, and arriving at a precise statement of the Millennium Problem. We will survey what has been achieved in lower dimensions and on the lattice, and we will explain why four dimensions remain fundamentally more difficult.
 
 \section{A Brief History of Gauge Theory}
 
 \subsection{Maxwell's Equations as a U(1) Gauge Theory}
 
-The story of gauge theory begins with James Clerk Maxwell. In the 1860s, Maxwell unified the laws of electricity and magnetism into a single set of equations. In modern notation:
+The story of gauge theory\index{gauge theory} begins with James Clerk Maxwell. In the 1860s, Maxwell unified the laws of electricity and magnetism into a single set of equations. In modern notation:
 
 \begin{align}
 \partial_\mu F^{\mu\nu} &= j^\nu, \label{eq:maxwell1} \\
@@ -91,13 +91,13 @@ The commutator term $ig[A_\mu, A_\nu]$ is entirely new. In the abelian $\mathrm{
 
 \subsection{Experimental Confirmation}
 
-The non-abelian gauge theory proposed by Yang and Mills in 1954 was, at the time, a purely theoretical construction with no direct experimental support. The intervening decades have transformed it into the foundation of our understanding of particle physics.
+The non-abelian gauge theory\index{gauge theory} proposed by Yang and Mills in 1954 was, at the time, a purely theoretical construction with no direct experimental support. The intervening decades have transformed it into the foundation of our understanding of particle physics.
 
-The first experimental triumph came with the discovery of the intermediate vector bosons $W^\pm$ and $Z^0$ at CERN in 1983, confirming the non-abelian gauge structure of the weak interaction. The $W$ boson (mass $\approx 80~\mathrm{GeV}$) and $Z$ boson (mass $\approx 91~\mathrm{GeV}$) are the gauge bosons of an $\mathrm{SU}(2)$ gauge theory, with the gauge symmetry spontaneously broken by the Higgs mechanism.
+The first experimental triumph came with the discovery of the intermediate vector bosons $W^\pm$ and $Z^0$ at CERN in 1983, confirming the non-abelian gauge structure of the weak interaction. The $W$ boson (mass $\approx 80~\mathrm{GeV}$) and $Z$ boson (mass $\approx 91~\mathrm{GeV}$) are the gauge bosons of an $\mathrm{SU}(2)$ gauge theory\index{gauge theory}, with the gauge symmetry spontaneously broken by the Higgs mechanism.
 
 The second triumph was the discovery of the gluon at the PETRA collider at DESY in 1979. Gluons are the gauge bosons of $\mathrm{SU}(3)$ color symmetry, and their self-interaction---a direct consequence of the non-abelian gauge structure---has been confirmed in countless experiments at high-energy colliders. Three-jet events (electron--positron annihilation producing a quark, an antiquark, and a gluon) are now routine observations.
 
-Today, the entire Standard Model of particle physics is built on the framework of non-abelian gauge theory. The gauge group is:
+Today, the entire Standard Model of particle physics is built on the framework of non-abelian gauge theory\index{gauge theory}. The gauge group is:
 \[
 \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y
 \]
@@ -107,7 +107,7 @@ where $\mathrm{SU}(3)_C$ is the color gauge group of QCD, $\mathrm{SU}(2)_L \tim
 
 \subsection{Lie Groups and Lie Algebras}
 
-To understand Yang--Mills theory, we need the language of Lie groups and Lie algebras.
+To understand Yang-Mills theory \cite{yangmills}, we need the language of Lie groups and Lie algebras.
 
 \begin{definition}
 A \textit{Lie group} $G$ is a group that is also a smooth manifold, such that the group operations (multiplication and inversion) are smooth maps.
@@ -164,7 +164,7 @@ The key distinction between abelian and non-abelian gauge theories is precisely 
 
 \subsection{Connections and Curvature}
 
-Yang--Mills theory is, at its core, a theory of connections on a principal bundle. Let us explain this in coordinate language.
+Yang-Mills theory \cite{yangmills} is, at its core, a theory of connections on a principal bundle. Let us explain this in coordinate language.
 
 Let $G$ be a compact Lie group. A \textit{gauge field} (or \textit{connection}) on $\mathbb{R}^4$ is a Lie-algebra-valued 1-form:
 \[
@@ -316,7 +316,7 @@ The physical interpretation is clear: gauge invariance is a redundancy of descri
 
 \subsection{Comparison with Maxwell's Theory}
 
-Yang--Mills theory is a direct generalization of Maxwell electromagnetism. The comparison is revealing:
+Yang-Mills theory \cite{yangmills} is a direct generalization of Maxwell electromagnetism. The comparison is revealing:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.5}
@@ -372,13 +372,13 @@ The most important qualitative difference is self-interaction. In Maxwell's theo
   \node[font=\footnotesize, draw, rounded corners, inner sep=3pt] at (6.5,-1.7)
     {$g \to g + g$};
 \end{tikzpicture}
-\caption{Comparison of U(1) gauge theory (QED) and SU(3) gauge theory (QCD). In QED, the photon is electrically neutral and does not interact with itself. In QCD, gluons carry color charge and interact via three-gluon and four-gluon vertices---a direct consequence of the non-abelian gauge structure.}
+\caption{Comparison of U(1) gauge theory\index{gauge theory} (QED) and SU(3) gauge theory\index{gauge theory} (QCD). In QED, the photon is electrically neutral and does not interact with itself. In QCD, gluons carry color charge and interact via three-gluon and four-gluon vertices---a direct consequence of the non-abelian gauge structure.}
 \label{fig:gauge-comparison}
 \end{figure}
 
 \begin{example}[Nonlinear commutator in $\mathrm{SU}(2)$ Yang--Mills]
 \label{ex:commutator}
-To see explicitly how the nonlinearity enters Yang--Mills theory, we compute the commutator $[A_\mu, A_\nu]$ for two specific gauge field components. Let the gauge field be
+To see explicitly how the nonlinearity enters Yang-Mills theory \cite{yangmills}, we compute the commutator $[A_\mu, A_\nu]$ for two specific gauge field components. Let the gauge field be
 \[
 A_\mu = A_\mu^a T^a
 \]
@@ -411,7 +411,7 @@ In component form, this gives a nonzero contribution to $F_{12}^3$:
 \]
 
 \textbf{Step 4: Compare with the abelian case.}
-If the gauge group were $\mathrm{U}(1)$, the ``commutator'' would be $[A_1, A_2] = A_1 A_2 - A_2 A_1 = 0$, because $\mathrm{U}(1)$ elements commute. There would be no contribution to the field strength from the product of two gauge fields. In the non-abelian $\mathrm{SU}(2)$ case, the commutator is \emph{proportional to the coupling constant $g$} and to the \emph{product} of two gauge field components. This product structure is the hallmark of nonlinearity: the equation of motion for $A_\mu$ contains terms quadratic in $A$, making the theory fundamentally nonlinear. It is precisely this nonlinearity that gives gluons their self-interaction and makes Yang--Mills theory qualitatively different from Maxwell electromagnetism.
+If the gauge group were $\mathrm{U}(1)$, the ``commutator'' would be $[A_1, A_2] = A_1 A_2 - A_2 A_1 = 0$, because $\mathrm{U}(1)$ elements commute. There would be no contribution to the field strength from the product of two gauge fields. In the non-abelian $\mathrm{SU}(2)$ case, the commutator is \emph{proportional to the coupling constant $g$} and to the \emph{product} of two gauge field components. This product structure is the hallmark of nonlinearity: the equation of motion for $A_\mu$ contains terms quadratic in $A$, making the theory fundamentally nonlinear. It is precisely this nonlinearity that gives gluons their self-interaction and makes Yang-Mills theory \cite{yangmills} qualitatively different from Maxwell electromagnetism.
 \end{example}
 
 \begin{checkyou}
@@ -425,9 +425,9 @@ If the gauge group were $\mathrm{U}(1)$, the ``commutator'' would be $[A_1, A_2]
 
 \subsection{The Path Integral Approach}
 
-Classical physics describes the evolution of a system along a single trajectory. Quantum physics allows all possible trajectories, weighted by the phase $e^{iS/\hbar}$. Feynman's path integral formulation of quantum field theory makes this precise.
+Classical physics describes the evolution of a system along a single trajectory. Quantum physics allows all possible trajectories, weighted by the phase $e^{iS/\hbar}$. Feynman's path integral formulation of quantum field theory\index{quantum field theory} makes this precise.
 
-The expectation value of an observable $\mathcal{O}$ in a quantum Yang--Mills theory is formally:
+The expectation value of an observable $\mathcal{O}$ in a quantum Yang-Mills theory \cite{yangmills} is formally:
 \[
 \langle \mathcal{O} \rangle = \frac{\int \mathcal{O}[A] \, e^{iS_{\mathrm{YM}}[A]} \, \mathcal{D}A}{\int e^{iS_{\mathrm{YM}}[A]} \, \mathcal{D}A}
 \]
@@ -474,7 +474,7 @@ and $\xi$ is the gauge-fixing parameter. The choice $\xi = 1$ (Feynman gauge) si
 
 \subsection{Feynman Rules}
 
-The Feynman rules for Yang--Mills theory can be derived from $S_{\mathrm{eff}}$. They describe the interactions of the gauge bosons (gluons in QCD) and the ghost fields:
+The Feynman rules for Yang-Mills theory \cite{yangmills} can be derived from $S_{\mathrm{eff}}$. They describe the interactions of the gauge bosons (gluons in QCD) and the ghost fields:
 
 \begin{enumerate}
   \item \textbf{Gluon propagator:} $\displaystyle\frac{-ig_{\mu\nu}\delta^{ab}}{k^2 + i\epsilon}$ (in Feynman gauge).
@@ -495,11 +495,11 @@ The Feynman rules for Yang--Mills theory can be derived from $S_{\mathrm{eff}}$.
   \item \textbf{Ghost--gluon vertex:} $-gf^{abc}p^\mu$ where $p$ is the outgoing ghost momentum.
 \end{enumerate}
 
-The three-gluon and four-gluon vertices are entirely absent in abelian gauge theory. They are the Feynman-diagram expression of gluon self-interaction, and they are responsible for the key qualitative features of QCD: asymptotic freedom and confinement.
+The three-gluon and four-gluon vertices are entirely absent in abelian gauge theory\index{gauge theory}. They are the Feynman-diagram expression of gluon self-interaction, and they are responsible for the key qualitative features of QCD: asymptotic freedom and confinement\index{confinement (QCD)}.
 
 \subsection{Perturbative Renormalization}
 
-In quantum field theory, loop diagrams---Feynman diagrams with internal momentum integrals---generically produce divergent integrals. For example, the one-loop gluon self-energy (polarization bubble) involves an integral:
+In quantum field theory\index{quantum field theory}, loop diagrams---Feynman diagrams with internal momentum integrals---generically produce divergent integrals. For example, the one-loop gluon self-energy (polarization bubble) involves an integral:
 \[
 \Pi^{\mu\nu}(k) \propto \int \frac{d^4q}{(2\pi)^4} \frac{N^{\mu\nu}(q, k)}{q^2(q-k)^2}
 \]
@@ -514,15 +514,15 @@ For Yang--Mills theories, the proof of renormalizability was given by Gerard 't 
   \item Ward identities (the quantum version of gauge invariance) relate different Green's functions and ensure cancellations.
 \end{enumerate}
 
-The result is that Yang--Mills theory with gauge group $\mathrm{SU}(N)$ is perturbatively renormalizable. This means that at any finite order in the perturbative expansion, all predictions are finite and well-defined (after renormalization). The theory is predictive: it makes definite predictions for scattering amplitudes that can be compared with experiment.
+The result is that Yang-Mills theory \cite{yangmills} with gauge group $\mathrm{SU}(N)$ is perturbatively renormalizable. This means that at any finite order in the perturbative expansion, all predictions are finite and well-defined (after renormalization). The theory is predictive: it makes definite predictions for scattering amplitudes that can be compared with experiment.
 
-However, renormalizability is a perturbative statement. The perturbative expansion of a quantum field theory is typically an \textit{asymptotic series}---it diverges after a certain number of terms. Summing an asymptotic series does not, in general, produce a well-defined function. The Millennium Problem asks for a non-perturbative construction---one that does not rely on perturbation theory at all.
+However, renormalizability is a perturbative statement. The perturbative expansion of a quantum field theory\index{quantum field theory} is typically an \textit{asymptotic series}---it diverges after a certain number of terms. Summing an asymptotic series does not, in general, produce a well-defined function. The Millennium Problem asks for a non-perturbative construction---one that does not rely on perturbation theory at all.
 
 \section{The Mass Gap}
 
 \subsection{What Is Mass in Quantum Field Theory?}
 
-In classical mechanics, mass is a parameter: $F = ma$. In quantum field theory, mass has a more subtle meaning. It is defined through the spectrum of the theory.
+In classical mechanics, mass is a parameter: $F = ma$. In quantum field theory\index{quantum field theory}, mass has a more subtle meaning. It is defined through the spectrum of the theory.
 
 A free scalar field $\phi$ satisfies the Klein--Gordon equation:
 \[
@@ -530,14 +530,14 @@ A free scalar field $\phi$ satisfies the Klein--Gordon equation:
 \]
 where $\Box = \partial_\mu \partial^\mu$. In momentum space, this gives $(-k^2 + m^2)\tilde{\phi} = 0$, so the field creates and destroys particles with energy--momentum relation $k^2 = m^2$ (i.e., $E^2 = |\mathbf{k}|^2 + m^2$). The mass is the value of $m$ at which the propagator $\langle\phi(x)\phi(y)\rangle$ has its first pole.
 
-More generally, the mass spectrum of a quantum field theory is determined by the poles of the two-point correlation function (the propagator).
+More generally, the mass spectrum of a quantum field theory\index{quantum field theory} is determined by the poles of the two-point correlation function (the propagator).
 
 \subsection{The K\"{a}ll\'{e}n--Lehmann Representation}
 
-The spectral content of a quantum field theory is encoded in the \textit{spectral representation} of the propagator.
+The spectral content of a quantum field theory\index{quantum field theory} is encoded in the \textit{spectral representation} of the propagator.
 
 \begin{theorem}[K\"{a}ll\'{e}n--Lehmann]
-The two-point function of a scalar field in a relativistic quantum field theory admits the representation:
+The two-point function of a scalar field in a relativistic quantum field theory\index{quantum field theory} admits the representation:
 \[
 \langle 0 | \phi(x) \phi(y) | 0 \rangle = \int_0^\infty \frac{d\mu^2}{2\pi} \, \rho(\mu^2) \, \Delta_F(x - y; \mu^2)
 \]
@@ -547,10 +547,10 @@ where $\Delta_F$ is the free-field propagator of mass $\mu$, and $\rho(\mu^2) \g
 The spectral density $\rho(\mu^2)$ is a sum of delta functions (for a theory with discrete spectrum) or a continuous function (for a theory with a continuum). The mass of the lightest particle is the location of the first nonzero contribution to $\rho$.
 
 \begin{definition}[Mass gap]
-A quantum field theory has a \textit{mass gap} $\Delta > 0$ if the spectral density satisfies $\rho(\mu^2) = 0$ for $0 < \mu^2 < \Delta^2$. Equivalently, the Hamiltonian $H$ has spectrum $\operatorname{Spec}(H) \subseteq \{0\} \cup [\Delta, \infty)$, where $0$ is the vacuum energy.
+A quantum field theory\index{quantum field theory} has a \textit{mass gap\index{mass gap}} $\Delta > 0$ if the spectral density satisfies $\rho(\mu^2) = 0$ for $0 < \mu^2 < \Delta^2$. Equivalently, the Hamiltonian $H$ has spectrum $\operatorname{Spec}(H) \subseteq \{0\} \cup [\Delta, \infty)$, where $0$ is the vacuum energy.
 \end{definition}
 
-A mass gap means that there is a finite energy cost to create the lightest excitation above the vacuum. This is the case in QCD: the lightest hadron (the pion) has mass $\approx 140~\mathrm{MeV}$, and no massless particles exist (gluons are confined).
+A mass gap\index{mass gap} means that there is a finite energy cost to create the lightest excitation above the vacuum. This is the case in QCD: the lightest hadron (the pion) has mass $\approx 140~\mathrm{MeV}$, and no massless particles exist (gluons are confined).
 
 \begin{figure}[htbp]
 \centering
@@ -566,7 +566,7 @@ A mass gap means that there is a finite energy cost to create the lightest excit
   % Mass gap region (shaded)
   \fill[red!8, pattern=north east lines, pattern color=red!20]
     (0.15,0) rectangle (3,2.5);
-  \node[font=\footnotesize, red!70!black, rotate=90] at (1.5,1.25) {mass gap $\Delta$};
+  \node[font=\footnotesize, red!70!black, rotate=90] at (1.5,1.25) {mass gap\index{mass gap} $\Delta$};
 
   % First particle (glueball / pion)
   \draw[thick, blue!70!black, fill=blue!15] (3,0) rectangle (3.4,2.2);
@@ -582,34 +582,34 @@ A mass gap means that there is a finite energy cost to create the lightest excit
   \draw[|<->|, thick, red!70!black] (0.15,-0.5) -- (3,-0.5);
   \node[font=\footnotesize, red!70!black, below] at (1.575,-0.5) {$\Delta > 0$};
 \end{tikzpicture}
-\caption{The mass gap in Yang--Mills theory. The spectral density $\rho(E^2)$ vanishes for $0 < E^2 < \Delta^2$: there are no excitations between the vacuum (energy~0) and the lightest particle (mass $\Delta$). This strict positive gap is what the Millennium Problem asks to prove rigorously.}
+\caption{The mass gap\index{mass gap} in Yang-Mills theory \cite{yangmills}. The spectral density $\rho(E^2)$ vanishes for $0 < E^2 < \Delta^2$: there are no excitations between the vacuum (energy~0) and the lightest particle (mass $\Delta$). This strict positive gap is what the Millennium Problem asks to prove rigorously.}
 \label{fig:mass-gap}
 \end{figure}
 
 \begin{checkyou}
 \begin{enumerate}
-\item QCD has a mass gap. Give an example of another quantum field theory that has a mass gap and one that does not (i.e., has massless particles).
+\item QCD has a mass gap\index{mass gap}. Give an example of another quantum field theory\index{quantum field theory} that has a mass gap\index{mass gap} and one that does not (i.e., has massless particles).
 \item Why does the photon remain massless in QED while gluons are confined in QCD, even though both arise from gauge symmetries?
 \end{enumerate}
 \end{checkyou}
 
 \subsection{Confinement in QCD}
 
-The mass gap in QCD is intimately related to \textit{confinement}---the phenomenon that isolated quarks and gluons are never observed.
+The mass gap\index{mass gap} in QCD is intimately related to \textit{confinement\index{confinement (QCD)}}---the phenomenon that isolated quarks and gluons are never observed.
 
 In QCD, the coupling constant $g$ runs (changes with energy scale). At high energies (short distances), $g$ becomes small: this is \textit{asymptotic freedom}, discovered by Gross, Wilczek, and Politzer in 1973 (Nobel Prize, 2004). At low energies (large distances), $g$ becomes large, and perturbation theory breaks down. The strong force becomes truly strong, binding quarks and gluons into colorless hadrons.
 
-The physical picture of confinement is that the potential between a quark and an antiquark grows linearly with distance:
+The physical picture of confinement\index{confinement (QCD)} is that the potential between a quark and an antiquark grows linearly with distance:
 \[
 V(r) \approx -\frac{4}{3}\frac{\alpha_s}{r} + \sigma r
 \]
 where $\sigma \approx 0.18~\mathrm{GeV}^2$ is the \textit{string tension}. The linear term dominates at large $r$, meaning that it takes infinite energy to separate a quark--antiquark pair to infinity. The ``string'' between them eventually breaks by creating new quark--antiquark pairs from the vacuum, producing new hadrons rather than isolated quarks.
 
-This linear potential, and hence confinement, is a non-perturbative phenomenon. It cannot be seen at any finite order of perturbation theory, because perturbation theory is an expansion in $g$, which is small only at high energies. The mass gap is the mathematical reflection of confinement: because all color-carrying particles are confined, the spectrum of observable (colorless) particles begins at a finite mass.
+This linear potential, and hence confinement\index{confinement (QCD)}, is a non-perturbative phenomenon. It cannot be seen at any finite order of perturbation theory, because perturbation theory is an expansion in $g$, which is small only at high energies. The mass gap\index{mass gap} is the mathematical reflection of confinement\index{confinement (QCD)}: because all color-carrying particles are confined, the spectrum of observable (colorless) particles begins at a finite mass.
 
 \subsection{Lattice QCD and the Mass Gap}
 
-The most direct evidence for the mass gap comes from lattice QCD---a non-perturbative, numerical approach.
+The most direct evidence for the mass gap\index{mass gap} comes from lattice QCD---a non-perturbative, numerical approach.
 
 Kenneth Wilson proposed in 1974 to discretize spacetime on a lattice with spacing $a$, replacing the continuum gauge field by \textit{link variables} $U_{ij} \in \mathrm{SU}(3)$ on the edges of the lattice. The Yang--Mills action becomes:
 \[
@@ -617,9 +617,9 @@ S_{\mathrm{lattice}} = \beta \sum_{\text{plaquettes}} \left(1 - \frac{1}{3}\oper
 \]
 where $U_{\square}$ is the product of link variables around a plaquette and $\beta = 6/g^2$.
 
-Lattice QCD simulations, performed by numerically evaluating the path integral using Monte Carlo methods, have provided striking evidence for the mass gap:
+Lattice QCD simulations, performed by numerically evaluating the path integral using Monte Carlo methods, have provided striking evidence for the mass gap\index{mass gap}:
 \begin{itemize}
-  \item The mass of the lightest glueball (a bound state of gluons) has been computed to be $m_{0^{++}} \approx 1.5\text{--}1.7~\mathrm{GeV}$ in pure $\mathrm{SU}(3)$ gauge theory.
+  \item The mass of the lightest glueball (a bound state of gluons) has been computed to be $m_{0^{++}} \approx 1.5\text{--}1.7~\mathrm{GeV}$ in pure $\mathrm{SU}(3)$ gauge theory\index{gauge theory}.
   \item The spectrum of low-lying hadrons (pions, kaons, nucleons) agrees with experiment to within a few percent.
   \item The string tension $\sigma$ has been measured numerically and agrees with the phenomenological value.
   \item The area law for Wilson loops (see below) has been confirmed.
@@ -629,14 +629,14 @@ However, lattice QCD is not a rigorous mathematical construction. It is a regula
 
 \begin{checkyou}
 \begin{enumerate}
-\item On a finite lattice, the path integral is a finite-dimensional integral that is well-defined. Why does taking the continuum limit $a \to 0$ introduce mathematical difficulties that don't exist on the lattice?
+\item On a finite lattice, the path integral is a finite\-di\-men\-sion\-al integral that is well-defined. Why does taking the continuum limit $a \to 0$ introduce mathematical difficulties that don't exist on the lattice?
 \item The lattice breaks Euclidean symmetry explicitly. How can the continuum theory emerge if the symmetry is broken by the regularization?
 \end{enumerate}
 \end{checkyou}
 
 \subsection{The Glueball Spectrum}
 
-In pure Yang--Mills theory (without matter fields), the spectrum consists entirely of \textit{glueballs}---bound states of gluons. Lattice simulations predict the lightest glueballs to have the following quantum numbers:
+In pure Yang-Mills theory \cite{yangmills} (without matter fields), the spectrum consists entirely of \textit{glueballs}---bound states of gluons. Lattice simulations predict the lightest glueballs to have the following quantum numbers:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
@@ -655,11 +655,11 @@ $2^{-+}$ & $\approx 5.8\text{--}6.5$ & Computed \\
 
 The lightest glueball ($J^{PC} = 0^{++}$) is expected to mix with ordinary $q\bar{q}$ mesons, making its experimental identification difficult. There is a candidate state at $\approx 1.7~\mathrm{GeV}$ observed in lattice simulations, and some experimental evidence from glue-rich processes (radiative $J/\psi$ decays), but no definitive discovery.
 
-The existence of a discrete, gapped spectrum for glueballs---with no massless particles---is the physical content of the mass gap. The Millennium Problem asks for a mathematical proof that this spectrum exists.
+The existence of a discrete, gapped spectrum for glueballs---with no massless particles---is the physical content of the mass gap\index{mass gap}. The Millennium Problem asks for a mathematical proof that this spectrum exists.
 
 \subsection{Experimental Evidence}
 
-The experimental evidence for the mass gap, while indirect, is overwhelming:
+The experimental evidence for the mass gap\index{mass gap}, while indirect, is overwhelming:
 
 \begin{enumerate}
   \item \textbf{No free quarks or gluons.} Despite decades of experiments at high-energy colliders, no isolated quark or gluon has ever been observed. All produced quarks and gluons immediately hadronize---they form bound states.
@@ -668,19 +668,19 @@ The experimental evidence for the mass gap, while indirect, is overwhelming:
 
   \item \textbf{Finite range of the strong force.} The strong nuclear force between nucleons has a range of approximately $1~\mathrm{fm}$ ($\approx 1/200~\mathrm{MeV}^{-1}$), consistent with exchange of massive pions. This is in contrast to electromagnetism, which has infinite range because the photon is massless.
 
-  \item \textbf{Lattice QCD.} Numerical simulations give a mass gap of $\Delta \approx 0.5~\mathrm{GeV}$ in pure $\mathrm{SU}(3)$ gauge theory, with the lightest glueball mass well above the lattice cutoff.
+  \item \textbf{Lattice QCD.} Numerical simulations give a mass gap\index{mass gap} of $\Delta \approx 0.5~\mathrm{GeV}$ in pure $\mathrm{SU}(3)$ gauge theory\index{gauge theory}, with the lightest glueball mass well above the lattice cutoff.
 \end{enumerate}
 
-The experimental evidence is not in doubt. The challenge is purely mathematical: to prove, from a rigorous axiomatic foundation, that the theory exhibits a mass gap.
+The experimental evidence is not in doubt. The challenge is purely mathematical: to prove, from a rigorous axiomatic foundation, that the theory exhibits a mass gap\index{mass gap}.
 
 \section{Mathematical Formulation}
 
 \subsection{The Wightman Axioms}
 
-In the 1950s and 1960s, Arthur Wightman and collaborators developed an axiomatic framework for quantum field theory. The Wightman axioms characterize the correlation functions (vacuum expectation values of products of field operators) as distributions satisfying certain properties.
+In the 1950s and 1960s, Arthur Wightman and collaborators developed an axiomatic framework for quantum field theory\index{quantum field theory}. The Wightman axioms characterize the correlation functions (vacuum expectation values of products of field operators) as distributions satisfying certain properties.
 
 \begin{definition}[Wightman axioms]
-A quantum field theory is specified by a Hilbert space $\mathcal{H}$, a vacuum vector $\Omega \in \mathcal{H}$, and a collection of operator-valued distributions $\phi_i(x)$ satisfying:
+A quantum field theory\index{quantum field theory} is specified by a Hilbert space $\mathcal{H}$, a vacuum vector $\Omega \in \mathcal{H}$, and a collection of operator-valued distributions $\phi_i(x)$ satisfying:
 \begin{enumerate}
   \item \textbf{Poincar\'{e} covariance:} There is a unitary representation $U(a, \Lambda)$ of the Poincar\'{e} group on $\mathcal{H}$ such that:
   \[
@@ -705,7 +705,7 @@ The Wightman axioms work perfectly for theories like scalar $\phi^4$ theory and 
 
 \subsection{The Osterwalder--Schrader Axioms}
 
-An alternative approach, more suited to the path integral formulation, uses Euclidean (imaginary-time) field theory. The Osterwalder--Schrader axioms characterize the Schwinger functions (Euclidean correlation functions) rather than the Wightman functions.
+An alternative approach, more suited to the path integral formulation, uses Euclidean (imag\-i\-nary-time) field theory. The Osterwalder--Schrader axioms characterize the Schwinger functions (Euclidean correlation functions) rather than the Wightman functions.
 
 \begin{definition}[Osterwalder--Schrader axioms]
 The Schwinger functions $S_n(x_1, \ldots, x_n)$ satisfy:
@@ -726,44 +726,44 @@ The Schwinger functions $S_n(x_1, \ldots, x_n)$ satisfy:
 \end{enumerate}
 \end{definition}
 
-The Osterwalder--Schrader axioms are the natural starting point for a constructive approach to Yang--Mills theory, because the path integral is naturally defined in Euclidean signature. If one can construct the Euclidean Schwinger functions and verify the Osterwalder--Schrader axioms, then reflection positivity allows one to reconstruct a quantum theory in Minkowski spacetime via the \textit{Osterwalder--Schrader reconstruction theorem}.
+The Osterwalder--Schrader axioms are the natural starting point for a constructive approach to Yang-Mills theory \cite{yangmills}, because the path integral is naturally defined in Euclidean signature. If one can construct the Euclidean Schwinger functions and verify the Osterwalder--Schrader axioms, then reflection positivity allows one to reconstruct a quantum theory in Minkowski spacetime via the \textit{Osterwalder--Schrader reconstruction theorem}.
 
 \begin{checkyou}
 \begin{enumerate}
-\item Why can't we simply define the quantum Yang--Mills theory by specifying its Hamiltonian and solving the Schr\"{o}dinger equation, as in non-relativistic quantum mechanics?
+\item Why can't we simply define the quantum Yang-Mills theory \cite{yangmills} by specifying its Hamiltonian and solving the Schr\"{o}dinger equation, as in non-relativistic quantum mechanics?
 \item What role does reflection positivity play, and what would go wrong if it failed?
 \end{enumerate}
 \end{checkyou}
 
 \subsection{Gauge Invariance Complications}
 
-The fundamental difficulty in axiomatizing Yang--Mills theory is gauge invariance. Unlike scalar field theory, where the field $\phi(x)$ is a well-defined operator, the gauge field $A_\mu^a(x)$ is not gauge-invariant and hence is not a physical observable.
+The fundamental difficulty in axiomatizing Yang-Mills theory \cite{yangmills} is gauge invariance. Unlike scalar field theory, where the field $\phi(x)$ is a well-defined operator, the gauge field $A_\mu^a(x)$ is not gauge-invariant and hence is not a physical observable.
 
-Physical observables in Yang--Mills theory are gauge-invariant:
+Physical observables in Yang-Mills theory \cite{yangmills} are gauge-invariant:
 \begin{itemize}
   \item \textbf{Wilson loops:} $W(C) = \operatorname{Tr} \mathcal{P} \exp\left(ig \oint_C A_\mu \, dx^\mu\right)$, where $\mathcal{P}$ denotes path ordering.
   \item \textbf{Field-strength observables:} $\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu})$, etc., but only at a single point (local gauge-invariant operators).
   \item \textbf{Polyakov loops:} Wilson loops that wrap around the compactified time direction, related to the free energy of a single quark.
 \end{itemize}
 
-The axiomatization must be built directly from these gauge-invariant quantities. The challenge is that Wilson loops are non-local objects---they depend on a closed curve $C$, not on a single point. Building a local quantum field theory from non-local observables is a deep mathematical problem.
+The axiomatization must be built directly from these gauge-invariant quantities. The challenge is that Wilson loops are non-local objects---they depend on a closed curve $C$, not on a single point. Building a local quantum field theory\index{quantum field theory} from non-local observables is a deep mathematical problem.
 
 One approach is to fix the gauge (e.g., Coulomb gauge or Landau gauge) and work with the gauge-fixed theory, hoping that the physical content is gauge-invariant. But proving that gauge-fixed theories satisfy the axioms---and that the results are independent of the gauge choice---has not been achieved in four dimensions.
 
 \subsection{The Clay Problem Statement}
 
-The precise statement of the Millennium Problem, as formulated by Arthur Jaffe and Edward Witten, is:
+The precise statement of the Millennium Problem, as formulated by Arthur Jaffe and Edward Witten \cite{jaffe}, is:
 
 \begin{quote}
-\textit{Show that for any compact simple gauge group $G$, a non-trivial quantum Yang--Mills theory exists on $\mathbb{R}^4$ and has a mass gap $\Delta > 0$.}
+\textit{Show that for any compact simple gauge group $G$, a non-trivial quantum Yang-Mills theory \cite{yangmills} exists on $\mathbb{R}^4$ and has a mass gap\index{mass gap} $\Delta > 0$.}
 \end{quote}
 
 More precisely, one must:
 \begin{enumerate}
   \item Construct a set of Euclidean Schwinger functions $S_n$ satisfying the Osterwalder--Schrader axioms.
   \item Verify that the theory is gauge-invariant (in the sense that the Schwinger functions correspond to gauge-invariant observables).
-  \item Prove that the theory has a mass gap $\Delta > 0$.
-  \item Verify that the constructed theory reduces to classical Yang--Mills theory in the classical limit, and to perturbative Yang--Mills theory at weak coupling.
+  \item Prove that the theory has a mass gap\index{mass gap} $\Delta > 0$.
+  \item Verify that the constructed theory reduces to classical Yang-Mills theory \cite{yangmills} in the classical limit, and to perturbative Yang-Mills theory \cite{yangmills} at weak coupling.
 \end{enumerate}
 
 The problem is stated for \textit{any} compact simple gauge group $G$. The physically most relevant case is $G = \mathrm{SU}(3)$ (QCD), but the mathematical problem is not restricted to this case. It would suffice to solve it for any single compact simple group, such as $\mathrm{SU}(2)$.
@@ -781,7 +781,7 @@ A complete solution to the Yang--Mills Millennium Problem would require:
 
   \item \textbf{Existence of the continuum limit.} One must show that the continuum limit exists and produces a well-defined quantum theory.
 
-  \item \textbf{The mass gap.} One must prove that the spectrum of the Hamiltonian has a gap above the vacuum.
+  \item \textbf{The mass gap\index{mass gap}.} One must prove that the spectrum of the Hamiltonian has a gap above the vacuum.
 \end{enumerate}
 
 Each of these steps presents enormous mathematical difficulties. The current state of the art does not achieve any of them rigorously in four dimensions.
@@ -790,29 +790,29 @@ Each of these steps presents enormous mathematical difficulties. The current sta
 
 \subsection{Two-Dimensional Yang--Mills Theory}
 
-In two spacetime dimensions, Yang--Mills theory is exactly solvable, and the mass gap can be proved.
+In two spacetime dimensions, Yang-Mills theory \cite{yangmills} is exactly solvable, and the mass gap\index{mass gap} can be proved.
 
 The reason is topological: in two dimensions, the field strength $F_{\mu\nu}$ has only one independent component (since $\mu, \nu \in \{0, 1\}$), and the Yang--Mills action can be evaluated exactly.
 
 \begin{theorem}[Makeenko--Migdal, Gross--Migdal]
-In two-dimensional Yang--Mills theory on a Riemann surface $\Sigma$ with gauge group $\mathrm{SU}(N)$, the expectation value of a Wilson loop depends only on the area enclosed by the loop:
+In two-dimensional Yang-Mills theory \cite{yangmills} on a Riemann surface $\Sigma$ with gauge group $\mathrm{SU}(N)$, the expectation value of a Wilson loop depends only on the area enclosed by the loop:
 \[
 \langle W(C) \rangle = \sum_R d_R \exp\left(-\frac{g^2 \cdot \mathrm{Area}(\Omega_C)}{2N} C_2(R)\right)
 \]
 where the sum is over irreducible representations $R$ of $\mathrm{SU}(N)$, $d_R$ is the dimension, and $C_2(R)$ is the quadratic Casimir.
 \end{theorem}
 
-The area law $\langle W(C) \rangle \sim e^{-\sigma \cdot \mathrm{Area}(C)}$ is a signature of confinement: the potential between a quark and antiquark grows linearly with the distance between them. In two dimensions, this is proved rigorously.
+The area law $\langle W(C) \rangle \sim e^{-\sigma \cdot \mathrm{Area}(C)}$ is a signature of confinement\index{confinement (QCD)}: the potential between a quark and antiquark grows linearly with the distance between them. In two dimensions, this is proved rigorously.
 
-The mass gap in 2D Yang--Mills theory equals $\frac{g^2 N}{2\pi}$ for $\mathrm{SU}(N)$ gauge theory on $\mathbb{R}^2$ with area $A$. The spectrum is discrete and can be computed exactly using the representation theory of the gauge group.
+The mass gap\index{mass gap} in 2D Yang-Mills theory \cite{yangmills} equals $\frac{g^2 N}{2\pi}$ for $\mathrm{SU}(N)$ gauge theory\index{gauge theory} on $\mathbb{R}^2$ with area $A$. The spectrum is discrete and can be computed exactly using the representation theory of the gauge group.
 
 \subsection{Three-Dimensional Yang--Mills Theory}
 
 In three dimensions, the situation is harder but still tractable. The key results are due to Thomas Balaban and David Gross.
 
-Balaban (1983) developed rigorous methods for controlling the infrared divergences that plague three-dimensional Yang--Mills theory. He used a multiscale decomposition of the gauge field (the ``block spin'' renormalization group), iteratively integrating out high-momentum modes and tracking the resulting effective actions.
+Balaban (1983) developed rigorous methods for controlling the infrared divergences that plague three-dimensional Yang-Mills theory \cite{yangmills}. He used a multiscale decomposition of the gauge field (the ``block spin'' renormalization group), iteratively integrating out high-momentum modes and tracking the resulting effective actions.
 
-Gross (1990) completed the construction, proving the existence of a continuum Yang--Mills theory in three dimensions with a mass gap. The proof uses:
+Gross (1990) completed the construction, proving the existence of a continuum Yang-Mills theory \cite{yangmills} in three dimensions with a mass gap\index{mass gap}. The proof uses:
 \begin{itemize}
   \item A lattice regularization with spacing $a$.
   \item Block-spin renormalization group transformations to integrate out modes one momentum scale at a time.
@@ -820,7 +820,7 @@ Gross (1990) completed the construction, proving the existence of a continuum Ya
   \item A rigorous limit $a \to 0$.
 \end{itemize}
 
-The mass gap in three dimensions has been computed rigorously:
+The mass gap\index{mass gap} in three dimensions has been computed rigorously:
 \[
 \Delta \approx c \cdot g^2
 \]
@@ -828,7 +828,7 @@ for a constant $c > 0$ depending on the gauge group. This is the closest analogu
 
 \subsection{Lattice Gauge Theory}
 
-Wilson's lattice gauge theory (1974) provides the most concrete framework for non-perturbative Yang--Mills theory.
+Wilson's lattice gauge theory\index{gauge theory} (1974) provides the most concrete framework for non-perturbative Yang-Mills theory \cite{yangmills}.
 
 The basic idea: replace $\mathbb{R}^4$ by a lattice $\Lambda = (a\mathbb{Z})^4$ with spacing $a$. The gauge field is represented by \textit{link variables} $U_{x,\mu} \in \mathrm{SU}(N)$ on each directed edge from $x$ to $x + a\hat{\mu}$. The Wilson action is:
 \[
@@ -844,14 +844,14 @@ where the string tension is:
 \[
 \sigma = -\frac{1}{a^2} \ln\left(\frac{1}{2N^2 - 2}\right) + O(g^2)
 \]
-This proves confinement in the strong coupling limit---the Wilson loop obeys an area law, and the mass gap is $\Delta = a\sqrt{\sigma} > 0$.
+This proves confinement\index{confinement (QCD)} in the strong coupling limit---the Wilson loop obeys an area law, and the mass gap\index{mass gap} is $\Delta = a\sqrt{\sigma} > 0$.
 
 The challenge is the \textit{continuum limit}: taking $a \to 0$ while keeping physical quantities (masses, coupling constants) fixed. Numerical simulations strongly suggest that this limit exists, but a rigorous proof is lacking.
 
 Lattice QCD has achieved remarkable numerical success:
 \begin{itemize}
   \item The hadron spectrum is reproduced to within a few percent.
-  \item The QCD phase diagram has been explored (deconfinement transition at high temperature).
+  \item The QCD phase diagram has been explored (deconfinement\index{confinement (QCD)} transition at high temperature).
   \item Form factors, decay constants, and other non-perturbative quantities have been computed.
   \item The running of the strong coupling has been confirmed from high to low energies.
 \end{itemize}
@@ -860,10 +860,10 @@ Lattice QCD has achieved remarkable numerical success:
 
 A completely different avenue of progress comes from \textit{supersymmetric} Yang--Mills theories, where additional symmetry constraints make the theory exactly solvable.
 
-Seiberg and Witten (1994) solved $\mathcal{N} = 2$ supersymmetric Yang--Mills theory with gauge group $\mathrm{SU}(2)$, providing a complete, exact description of the low-energy effective theory.
+Seiberg and Witten (1994) solved $\mathcal{N} = 2$ supersymmetric Yang-Mills theory \cite{yangmills} with gauge group $\mathrm{SU}(2)$, providing a complete, exact description of the low-energy effective theory.
 
 \begin{theorem}[Seiberg--Witten]
-In $\mathcal{N} = 2$ supersymmetric $\mathrm{SU}(2)$ Yang--Mills theory, the low-energy effective action is determined by a single holomorphic function $a_D(a)$ of the scalar field expectation value $a$, which satisfies a modular differential equation related to the elliptic curve:
+In $\mathcal{N} = 2$ supersymmetric $\mathrm{SU}(2)$ Yang-Mills theory \cite{yangmills}, the low-energy effective action is determined by a single holomorphic function $a_D(a)$ of the scalar field expectation value $a$, which satisfies a modular differential equation related to the elliptic curve:
 \[
 y^2 = (x - u)(x + 2u)
 \]
@@ -877,20 +877,20 @@ The Seiberg--Witten solution demonstrates several important phenomena:
   \item \textit{Duality}: electric and magnetic descriptions are exchanged under certain transformations.
 \end{itemize}
 
-While $\mathcal{N} = 2$ is not the physical case (real QCD has $\mathcal{N} = 0$ supersymmetry), the Seiberg--Witten solution provides a concrete, rigorous example of many phenomena believed to occur in real QCD. It shows that confinement and mass gap are not mysterious in principle---they can emerge from a well-defined mathematical framework.
+While $\mathcal{N} = 2$ is not the physical case (real QCD has $\mathcal{N} = 0$ supersymmetry), the Seiberg--Witten solution provides a concrete, rigorous example of many phenomena believed to occur in real QCD. It shows that confinement\index{confinement (QCD)} and mass gap\index{mass gap} are not mysterious in principle---they can emerge from a well-defined mathematical framework.
 
 \section{The Yang--Mills Millennium Problem in Context}
 
 \subsection{Why It Is the Hardest Problem}
 
-The Yang--Mills mass gap is widely regarded as the most difficult of the seven Millennium Prize Problems. Several features distinguish it:
+The Yang--Mills mass gap\index{mass gap} is widely regarded as the most difficult of the seven Millennium Prize Problems. Several features distinguish it:
 
 \begin{enumerate}
-  \item \textbf{It requires new mathematics.} Unlike the Poincar\'{e} conjecture (which used existing topological tools) or the Riemann hypothesis (which connects to analytic number theory), the Yang--Mills problem requires constructing a new mathematical object---a rigorous four-dimensional quantum field theory. No existing mathematical framework is adequate.
+  \item \textbf{It requires new mathematics.} Unlike the Poincar\'{e} conjecture (which used existing topological tools) or the Riemann hypothesis (which connects to analytic number theory), the Yang--Mills problem requires constructing a new mathematical object---a rigorous four-dimensional quantum field theory\index{quantum field theory}. No existing mathematical framework is adequate.
 
-  \item \textbf{It involves the continuum limit.} The problem asks for a theory on $\mathbb{R}^4$, not on a lattice. Taking the continuum limit is the central unsolved problem of quantum field theory.
+  \item \textbf{It involves the continuum limit.} The problem asks for a theory on $\mathbb{R}^4$, not on a lattice. Taking the continuum limit is the central unsolved problem of quantum field theory\index{quantum field theory}.
 
-  \item \textbf{It is inherently non-perturbative.} Perturbation theory works beautifully for Yang--Mills theory, but the mass gap is a non-perturbative phenomenon. The perturbative expansion cannot see it.
+  \item \textbf{It is inherently non-perturbative.} Perturbation theory works beautifully for Yang-Mills theory \cite{yangmills}, but the mass gap\index{mass gap} is a non-perturbative phenomenon. The perturbative expansion cannot see it.
 
   \item \textbf{Gauge invariance is fundamental.} The theory is defined only modulo gauge transformations, and this redundancy must be handled correctly. No known method achieves this rigorously in four dimensions.
 \end{enumerate}
@@ -900,28 +900,28 @@ The Yang--Mills mass gap is widely regarded as the most difficult of the seven M
 Although the Yang--Mills problem is independent of the others, there are deep connections:
 
 \begin{itemize}
-  \item \textbf{Riemann hypothesis.} The Riemann zeta function appears in the computation of one-loop diagrams in quantum field theory. The distribution of zeros of the zeta function is related to random matrix theory, which also appears in the study of quantum chaos and certain random gauge theories.
+  \item \textbf{Riemann hypothesis.} The Riemann zeta function appears in the computation of one-loop diagrams in quantum field theory\index{quantum field theory}. The distribution of zeros of the zeta function is related to random matrix theory, which also appears in the study of quantum chaos and certain random gauge theories.
 
-  \item \textbf{P versus NP.} Lattice QCD computations are believed to be in the class of problems solvable in polynomial time (for fixed lattice size), but the continuum limit is not known to be in P. More speculatively, understanding the computational complexity of quantum field theory is an active research area.
+  \item \textbf{P versus NP.} Lattice QCD computations are believed to be in the class of problems solvable in polynomial time (for fixed lattice size), but the continuum limit is not known to be in P. More speculatively, understanding the computational complexity of quantum field theory\index{quantum field theory} is an active research area.
 
   \item \textbf{Navier--Stokes.} Both the Navier--Stokes and Yang--Mills problems involve nonlinear partial differential equations in four dimensions. The techniques for controlling nonlinear PDEs (energy estimates, compactness arguments) may transfer between the two problems.
 
-  \item \textbf{Hodge conjecture.} The mathematical framework of Yang--Mills theory involves differential forms on manifolds---the same objects studied in algebraic geometry. Instanton moduli spaces (solutions to the self-dual Yang--Mills equations) have deep connections to algebraic geometry and the Hodge conjecture.
+  \item \textbf{Hodge conjecture.} The mathematical framework of Yang-Mills theory \cite{yangmills} involves differential forms on manifolds---the same objects studied in algebraic geometry. Instanton moduli spaces (solutions to the self-dual Yang--Mills equations) have deep connections to algebraic geometry and the Hodge conjecture.
 \end{itemize}
 
 \subsection{What Progress Would Mean}
 
-A solution to the Yang--Mills mass gap problem would be one of the greatest achievements in mathematical physics. It would:
+A solution to the Yang--Mills mass gap\index{mass gap} problem would be one of the greatest achievements in mathematical physics. It would:
 
 \begin{enumerate}
-  \item Put quantum field theory on a rigorous mathematical foundation, finally justifying the formalism that physicists have used successfully for decades.
-  \item Provide a mathematical proof of confinement, one of the most important qualitative features of the strong interaction.
+  \item Put quantum field theory\index{quantum field theory} on a rigorous mathematical foundation, finally justifying the formalism that physicists have used successfully for decades.
+  \item Provide a mathematical proof of confinement\index{confinement (QCD)}, one of the most important qualitative features of the strong interaction.
   \item Establish the mathematical consistency of the Standard Model of particle physics.
   \item Open new avenues for mathematical research, particularly in infinite-dimensional analysis, functional integrals, and the geometry of gauge fields.
-  \item Bridge the gap between physics and mathematics that has persisted since the development of quantum field theory in the 1940s.
+  \item Bridge the gap between physics and mathematics that has persisted since the development of quantum field theory\index{quantum field theory} in the 1940s.
 \end{enumerate}
 
-The Yang--Mills mass gap problem represents a unique challenge: it requires the creation of entirely new mathematical tools to solve a problem that nature has already solved experimentally. We know the answer exists---QCD works. The challenge is to prove it.
+The Yang--Mills mass gap\index{mass gap} problem represents a unique challenge: it requires the creation of entirely new mathematical tools to solve a problem that nature has already solved experimentally. We know the answer exists---QCD works. The challenge is to prove it.
 
 \section{Exercises}
 
@@ -950,16 +950,16 @@ Show that the field strength can be expressed as a commutator of covariant deriv
 
 \begin{exercise}
 \label{ex:ym-action-su3}
-Write the Yang--Mills action for $\mathrm{SU}(3)$ gauge theory in component form, using the Gell-Mann matrices. How many independent field-strength components $F_{\mu\nu}^a$ are there?
+Write the Yang--Mills action for $\mathrm{SU}(3)$ gauge theory\index{gauge theory} in component form, using the Gell-Mann matrices. How many independent field-strength components $F_{\mu\nu}^a$ are there?
 \end{exercise}
 
 \begin{exercise}
 \label{ex:nonabelian-selfint}
-The three-gluon vertex in Yang--Mills theory has the Feynman rule:
+The three-gluon vertex in Yang-Mills theory \cite{yangmills} has the Feynman rule:
 \[
 V^{\mu\nu\rho}(k_1, k_2, k_3) = -ig f^{abc}\bigl[\eta^{\mu\nu}(k_1 - k_2)^\rho + \eta^{\nu\rho}(k_2 - k_3)^\mu + \eta^{\rho\mu}(k_3 - k_1)^\nu\bigr].
 \]
-Explain why this vertex vanishes for $\mathrm{U}(1)$ gauge theory. What physical process does this vertex describe for $\mathrm{SU}(3)$?
+Explain why this vertex vanishes for $\mathrm{U}(1)$ gauge theory\index{gauge theory}. What physical process does this vertex describe for $\mathrm{SU}(3)$?
 \end{exercise}
 
 \begin{exercise}
@@ -977,12 +977,12 @@ If the potential between a quark and antiquark at distance $R$ is $V(R)$, show t
 \[
 \langle W(C) \rangle \sim e^{-V(R) \cdot T}.
 \]
-Deduce that an area law $\langle W(C) \rangle \sim e^{-\sigma \cdot RT}$ corresponds to a linear potential $V(R) = \sigma R$, and explain why this implies confinement.
+Deduce that an area law $\langle W(C) \rangle \sim e^{-\sigma \cdot RT}$ corresponds to a linear potential $V(R) = \sigma R$, and explain why this implies confinement\index{confinement (QCD)}.
 \end{exercise}
 
 \begin{exercise}
 \label{ex:asymptotic-freedom}
-The one-loop beta function for $\mathrm{SU}(N)$ gauge theory with $n_f$ flavors of quarks is:
+The one-loop beta function for $\mathrm{SU}(N)$ gauge theory\index{gauge theory} with $n_f$ flavors of quarks is:
 \[
 \beta(g) = -\frac{g^3}{16\pi^2}\left(\frac{11N}{3} - \frac{2n_f}{3}\right).
 \]
@@ -1017,7 +1017,7 @@ For an infinitesimal gauge transformation $g(x) = e^{i\epsilon^a(x)T^a} \approx 
 
 \begin{exercise}
 \label{ex:seiberg-witten}
-In the Seiberg--Witten solution for $\mathcal{N} = 2$ $\mathrm{SU}(2)$ Yang--Mills theory, the prepotential determines the low-energy physics. The curve is $y^2 = (x - u)(x + 2u)$. For $u \ne 0$, show that this curve is smooth (nonsingular). What happens at $u = 0$? How does this relate to the confining phase?
+In the Seiberg--Witten solution for $\mathcal{N} = 2$ $\mathrm{SU}(2)$ Yang-Mills theory \cite{yangmills}, the prepotential determines the low-energy physics. The curve is $y^2 = (x - u)(x + 2u)$. For $u \ne 0$, show that this curve is smooth (nonsingular). What happens at $u = 0$? How does this relate to the confining phase?
 \end{exercise}
 
 \begin{exercise}
@@ -1032,29 +1032,29 @@ Using the classical equations of motion $D_\mu F^{\mu\nu} = 0$, verify that $T^{
 \section{Further Reading}
 
 \begin{itemize}
-  \item A.~Jaffe and E.~Witten, ``Quantum Yang--Mills theory,'' official Clay Mathematics Institute problem description, available at \url{https://www.claymath.org/millennium-problems/quantum-yang-mills-theory}.
-  \item M.~Peskin and D.~Schroeder, \textit{An Introduction to Quantum Field Theory}, Westview Press, 1995. Chapters 15--16 cover Yang--Mills theory and renormalization.
-  \item E.~Witten, ``Dynamics of quantum field theory,'' in \textit{Quantum Fields and Strings: A Course for Mathematicians}, AMS, 1999. An accessible survey from the mathematical perspective.
-  \item J.~Glimm and A.~Jaffe, \textit{Quantum Physics: A Functional Integral Point of View}, Springer, 1987. The definitive reference for constructive quantum field theory.
-  \item R.~Federbush and K.~Jansen, ``The Yang--Mills mass gap,'' \textit{Surveys in Differential Geometry}, 2004. A mathematical survey of the problem.
+  \item A.~Jaffe and E.~Witten, ``Quantum Yang-Mills theory \cite{yangmills},'' official Clay Mathematics Institute problem description, available at \url{https://www.claymath.org/millennium-problems/quantum-yang-mills-theory}.
+  \item M.~Peskin and D.~Schroeder, \textit{An Introduction to Quantum Field Theory}, Westview Press, 1995. Chapters 15--16 cover Yang-Mills theory \cite{yangmills} and renormalization.
+  \item E.~Witten, ``Dynamics of quantum field theory\index{quantum field theory},'' in \textit{Quantum Fields and Strings: A Course for Mathematicians}, AMS, 1999. An accessible survey from the mathematical perspective.
+  \item J.~Glimm and A.~Jaffe, \textit{Quantum Physics: A Functional Integral Point of View}, Springer, 1987. The definitive reference for constructive quantum field theory\index{quantum field theory}.
+  \item R.~Federbush and K.~Jansen, ``The Yang--Mills mass gap\index{mass gap},'' \textit{Surveys in Differential Geometry}, 2004. A mathematical survey of the problem.
   \item T.~Balaban, ``The problem of renormalization of gauge fields on the lattice,'' in \textit{Constructive Quantum Field Theory}, Springer, 1986.
-  \item K.~Wilson, ``Confinement of quarks,'' \textit{Physical Review D} \textbf{10} (1974), 2445--2459. The original paper on lattice gauge theory.
-  \item G.~'t~Hooft and M.~Veltman, ``Regularization and renormalization of gauge fields,'' \textit{Nuclear Physics B} \textbf{44} (1972), 189--213. The proof of renormalizability of Yang--Mills theory.
-  \item E.~Witten and N.~Seiberg, ``Monopole condensation, and confinement in $\mathcal{N}=2$ supersymmetric Yang--Mills theory,'' \textit{Nuclear Physics B} \textbf{426} (1994), 19--52. The exact solution of supersymmetric Yang--Mills theory.
-  \item J.~Baez, ``Mass gap in Yang--Mills theory,'' lecture notes available online. An accessible introduction for mathematicians.
+  \item K.~Wilson, ``Confinement of quarks,'' \textit{Physical Review D} \textbf{10} (1974), 2445--2459. The original paper on lattice gauge theory\index{gauge theory}.
+  \item G.~'t~Hooft and M.~Veltman, ``Regularization and renormalization of gauge fields,'' \textit{Nuclear Physics B} \textbf{44} (1972), 189--213. The proof of renormalizability of Yang-Mills theory \cite{yangmills}.
+  \item E.~Witten and N.~Seiberg, ``Monopole condensation, and confinement\index{confinement (QCD)} in $\mathcal{N}=2$ supersymmetric Yang-Mills theory \cite{yangmills},'' \textit{Nuclear Physics B} \textbf{426} (1994), 19--52. The exact solution of supersymmetric Yang-Mills theory \cite{yangmills}.
+  \item J.~Baez, ``Mass gap in Yang-Mills theory \cite{yangmills},'' lecture notes available online. An accessible introduction for mathematicians.
 \end{itemize}
 
 \section*{Chapter Summary}
 
 \noindent\textbf{What we learned:}
 \begin{itemize}
-  \item \textbf{Yang--Mills theory} generalizes Maxwell's electromagnetism to non-abelian gauge groups (SU(2), SU(3)), describing the strong and weak nuclear forces.
+  \item \textbf{Yang-Mills theory \cite{yangmills}} generalizes Maxwell's electromagnetism to non-abelian gauge groups (SU(2), SU(3)), describing the strong and weak nuclear forces.
   \item The \textbf{Yang--Mills action} $S = -\frac{1}{4}\int \operatorname{Tr}(F \wedge *F)$ is invariant under gauge transformations.
-  \item The \textbf{mass gap} problem asks for a rigorous quantum theory with a positive energy gap above the vacuum---explaining why the strong force is short-range.
-  \item \textbf{Lattice gauge theory} (Wilson) provides a non-perturbative formulation, but taking the continuum limit ($a \to 0$) while maintaining the mass gap is the key unsolved step.
-  \item In lower dimensions (2D), the mass gap can be computed exactly. In 4D, this remains open.
+  \item The \textbf{mass gap\index{mass gap}} problem asks for a rigorous quantum theory with a positive energy gap above the vacuum---explaining why the strong force is short-range.
+  \item \textbf{Lattice gauge theory\index{gauge theory}} (Wilson) provides a non-perturbative formulation, but taking the continuum limit ($a \to 0$) while maintaining the mass gap\index{mass gap} is the key unsolved step.
+  \item In lower dimensions (2D), the mass gap\index{mass gap} can be computed exactly. In 4D, this remains open.
 \end{itemize}
 
-\noindent\textbf{Key technique:} Gauge invariance and the path integral formulation of quantum field theory. The connection between classical field equations and quantum observables via functional integrals.
+\noindent\textbf{Key technique:} Gauge invariance and the path integral formulation of quantum field theory\index{quantum field theory}. The connection between classical field equations and quantum observables via functional integrals.
 
-\noindent\textbf{Connections to other chapters:} Yang--Mills theory is a nonlinear PDE system (like Navier--Stokes, Chapter~4). The mass gap is related to spectral theory and the distribution of eigenvalues (connecting to the Riemann hypothesis, Chapter~2).
+\noindent\textbf{Connections to other chapters:} Yang-Mills theory \cite{yangmills} is a nonlinear PDE system (like Navier--Stokes, Chapter~4). The mass gap\index{mass gap} is related to spectral theory and the distribution of eigenvalues (connecting to the Riemann hypothesis, Chapter~2).
