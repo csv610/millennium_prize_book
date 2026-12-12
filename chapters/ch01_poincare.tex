@@ -77,8 +77,8 @@ We show that every loop on $S^2$ can be contracted to a point, proving $\pi_1(S^
 
 \textbf{Setup.} Let $\gamma: [0,1] \to S^2$ be an arbitrary loop based at $p \in S^2$, so $\gamma(0) = \gamma(1) = p$.
 
-\textbf{Step 1: Reduce to a contractible case via stereographic projection.}
-Since $S^2 \subset \mathbb{R}^3$, the image $\gamma([0,1])$ is a compact subset of $S^2$. By a dimension argument, $\gamma$ cannot be surjective: a continuous image of a 1-dimensional domain cannot cover a 2-dimensional manifold. Choose a point $q \in S^2$ not in the image of $\gamma$. The stereographic projection from $q$ is a homeomorphism:
+\textbf{Step 1: Approximate the loop by a smooth loop and choose a missing point.}
+After a standard smoothing approximation, every continuous loop in the smooth manifold $S^2$ is homotopic to a smooth loop. Replace $\gamma$ by such a smooth representative; the smoothing homotopy can be concatenated with the contraction below. The image of a smooth map from a 1-manifold into a 2-manifold has empty interior by the rank theorem, so the smoothed loop cannot fill $S^2$. Choose a point $q \in S^2$ outside its image. The stereographic projection from $q$ is a homeomorphism:
 \[
 \sigma_q: S^2 \setminus \{q\} \;\xrightarrow{\;\sim\;}\; \mathbb{R}^2
 \]
@@ -173,10 +173,6 @@ $\pi_1(\mathbb{R}^n) = 0$ for all $n$, since $\mathbb{R}^n$ is contractible---an
 \begin{checkyou}
 Why is the fundamental group of a figure-eight (two circles joined at a point) the free group on two generators, while the fundamental group of a circle is $\mathbb{Z}$?
 \end{checkyou}
-
-\begin{definition}
-A space $X$ is \textit{simply connected} if it is path-connected and $\pi_1(X)$ is the trivial group.
-\end{definition}
 
 \begin{checkyou}
 Is $\mathbb{R}^n$ simply connected? What about $\mathbb{R}^n \setminus \{0\}$? Why or why not?
@@ -327,7 +323,7 @@ The 3-sphere is the set $\{(x_1, x_2, x_3, x_4) \in \mathbb{R}^4 : x_1^2 + x_2^2
 \end{figure}
 
 \begin{remark}
-The analogue holds in all dimensions $\ge 5$ (proved by Stephen Smale in 1961, Fields Medal 1966) and in dimension 4 (proved by Michael Freedman in 1982, Fields Medal 1986). Dimension 3 was the hardest case.
+The generalized Poincar\'{e} conjecture has different answers in different categories. Smale proved the topological high-dimensional result in dimensions $n\ge 5$, while Freedman proved the topological four-dimensional result. The smooth four-dimensional Poincar\'{e} conjecture remains open, and exotic smooth spheres show that homotopy spheres need not be diffeomorphic to the standard sphere in every high dimension. Dimension 3 required a different geometric-analytic method.
 \end{remark}
 
 \subsection{The Poincar\'{e} Conjecture in Higher Dimensions}
@@ -338,7 +334,7 @@ It is worth understanding why dimensions $\ge 5$ were easier. The key technique 
 Let $W$ be a compact $(n+1)$-manifold with boundary $\partial W = M_0 \cup M_1$, where $M_0$ and $M_1$ are $n$-manifolds. If $n \ge 5$ and $W$, $M_0$, $M_1$ are simply connected, and the inclusion $M_0 \hookrightarrow W$ is a homotopy equivalence\index{homotopy equivalence}, then $W$ is diffeomorphic to $M_0 \times [0,1]$.
 \end{theorem}
 
-This theorem allows one to build a cobordism between a homotopy sphere and the standard sphere, and then conclude they are diffeomorphic. The proof requires the \textit{Whitney trick} to eliminate intersections of disks, which works in dimensions $\ge 5$ but fails in dimensions 3 and 4.
+This theorem identifies an $h$-cobordism with a product under its stated hypotheses. Combined with surgery theory and additional category-dependent arguments, it yields the generalized Poincar\'{e} theorem in the appropriate high-dimensional categories. It does not by itself imply that every homotopy sphere is diffeomorphic to the standard sphere.
 
 In dimension 4, Freedman's proof used topological (not smooth) methods and the \textit{Casson handle} construction, which is an infinite tower of disks that substitutes for the Whitney trick.
 
@@ -359,7 +355,7 @@ He later modified the question to ask whether every closed 3-manifold with trivi
 The key to proving the Poincar\'{e} conjecture was the \textit{Ricci flow}, introduced by Richard Hamilton\index{Hamilton} in 1982.
 
 \begin{quote}
-\textbf{Intuition.} The Ricci flow is the ``heat equation for geometry.'' Just as heat spreads out from hot spots to make temperature uniform, the Ricci flow smooths out the curvature of a manifold to make it round. If you start with any 3-manifold and flow, the geometry should eventually look like a sphere.
+\textbf{Intuition.} The Ricci flow is often compared with the ``heat equation for geometry.'' It smooths curvature, but an arbitrary 3-manifold need not become round: singularities can form, and after surgery the long-time behavior records several possible geometric pieces. Round convergence occurs only under additional curvature hypotheses.
 \end{quote}
 
 \begin{definition}
@@ -380,7 +376,7 @@ Think of the Ricci flow as the geometric analogue of the heat equation. Just as 
 
 \subsection{The Heat Analogy}
 
-The ordinary heat equation $\partial_t u = \Delta u$ describes how temperature diffuses. A hot object eventually reaches uniform temperature. Similarly, under the Ricci flow, a manifold with positive Ricci curvature should evolve toward a round sphere---the 3-sphere.
+The ordinary heat equation $\partial_t u = \Delta u$ describes how temperature diffuses. A hot object eventually reaches uniform temperature. Similarly, under the Ricci flow, a closed manifold with suitable positive curvature can evolve toward a round metric after normalization. This is not the behavior of an arbitrary 3-manifold.
 
 Hamilton showed that in dimension 2, the Ricci flow does indeed deform any metric on a closed surface to a constant-curvature metric, providing a new proof of the uniformization theorem. He also showed that in dimension 3, if the Ricci flow can be continued indefinitely without developing singularities, it would prove the Poincar\'{e} conjecture.
 
@@ -442,7 +438,7 @@ Hamilton identified several possible singularity types and developed a program f
   \item Understand the possible singularity models
   \item Show that certain bad singularities do not occur
   \item When singularities occur, perform ``surgery'' to remove them
-  \item Show that after finitely many surgeries, the manifold decomposes into pieces with uniform geometry
+  \item Show that, on each compact time interval, only finitely many surgeries occur and that the resulting pieces admit the geometric structures predicted by geometrization
 \end{enumerate}
 
 He was unable to complete steps 1--3.
@@ -495,10 +491,10 @@ The proof uses the $\mathcal{W}$ entropy and a clever scaling argument.
 In his second paper (March 2003), Perelman described an explicit surgical procedure. When a singularity begins to form (the curvature becomes large in a small region), he showed how to cut out the singular region and replace it with a smooth cap. The surgery can be performed at a precise curvature threshold, and the procedure can be repeated.
 
 \begin{theorem}[Perelman, 2003]
-For any initial metric on a closed 3-manifold, the Ricci flow with surgery can be continued for all time, with only finitely many surgeries occurring.
+For any initial metric on a closed 3-manifold, the Ricci flow with surgery can be continued for all time; on every compact time interval only finitely many surgeries occur.
 \end{theorem}
 
-The third paper (July 2003) proved that after finitely many surgeries, all remaining components are diffeomorphic to spherical space forms or $S^2 \times S^1$, and for a simply connected manifold, only a single $S^3$ remains.
+The third paper, together with the subsequent verification literature, gives the long-time geometric decomposition. In the simply connected case, finite extinction and the topology of the surgery pieces imply that the original manifold is $S^3$; arbitrary manifolds may also have hyperbolic and other Thurston-geometric pieces.
 
 \subsection{The Canonical Neighborhood Theorem}
 
@@ -513,7 +509,7 @@ This classification makes surgery possible: one cuts along the necks and caps th
 
 \subsection{Finite Extinction Time}
 
-Perelman also proved that for any initial metric on a simply connected 3-manifold, the Ricci flow with surgery becomes extinct in finite time---meaning the manifold disappears entirely, having been completely decomposed into spherical space forms. This is a stronger result than just proving the Poincar\'{e} conjecture.
+Perelman also proved finite extinction for the Ricci flow with surgery on a simply connected closed 3-manifold. In that special case the extinction analysis forces the original manifold to be $S^3$. This is the step that yields the Poincar\'{e} conjecture; it should not be generalized to arbitrary closed 3-manifolds.
 
 \begin{checkyou}
 Why does finite extinction time imply the Poincar\'{e} conjecture for simply connected manifolds?
@@ -546,10 +542,10 @@ All three teams confirmed the correctness of Perelman's arguments. The mathemati
 
 \section{The Thurston Geometrization Conjecture}
 
-Perelman's proof actually accomplished far more than the Poincar\'{e} conjecture. He proved the \textit{Thurston geometrization conjecture}\index{Thurston's geometrization}, which classifies \textit{all} 3-manifolds.
+Perelman's proof accomplished far more than the Poincar\'{e} conjecture. It supplied the Ricci-flow part of the proof of the \textit{Thurston geometrization conjecture}\index{Thurston's geometrization}, which gives a structural decomposition of closed, orientable 3-manifolds.
 
 \begin{theorem}[Thurston geometrization, proved by Perelman]
-Every closed 3-manifold can be decomposed along spheres and tori into pieces that admit one of eight geometric structures (the eight Thurston geometries): $S^3$, $\mathbb{E}^3$, $\mathbb{H}^3$, $S^2 \times \mathbb{R}$, $\mathbb{H}^2 \times \mathbb{R}$, $\widetilde{SL_2(\mathbb{R})}$, $\mathrm{Nil}$, and $\mathrm{Sol}$.
+Every closed, orientable 3-manifold admits a prime decomposition and a canonical JSJ decomposition along incompressible tori. After these decompositions, each geometric piece admits one of eight geometric structures: $S^3$, $\mathbb{E}^3$, $\mathbb{H}^3$, $S^2 \times \mathbb{R}$, $\mathbb{H}^2 \times \mathbb{R}$, $\widetilde{SL_2(\mathbb{R})}$, $\mathrm{Nil}$, and $\mathrm{Sol}$.
 \end{theorem}
 
 This is analogous to the classification of surfaces, but vastly richer and more complex.
@@ -568,7 +564,7 @@ The eight model geometries for 3-manifolds are:
   \item \textbf{Sol}: Solvable Lie group.
 \end{enumerate}
 
-Every closed 3-manifold admits a unique decomposition (the \textit{geometric decomposition}) into pieces that have one of these geometries.
+The prime and JSJ decompositions are unique up to the standard equivalences; the resulting geometric pieces are likewise determined up to the corresponding equivalence. This is a structural theorem, not a short list of all homeomorphism types.
 
 \subsection{The Poincar\'{e} Conjecture as a Special Case}
 
@@ -618,7 +614,7 @@ The resolution of the Poincar\'{e} conjecture has had far-reaching consequences:
 
 \subsection{Geometric Topology}
 \begin{itemize}
-  \item Complete classification of 3-manifolds (geometrization)
+  \item Structural decomposition of closed, orientable 3-manifolds (geometrization)
   \item Solution to the homeomorphism problem for 3-manifolds
   \item Understanding of the mapping class groups of 3-manifolds
 \end{itemize}

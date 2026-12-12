@@ -172,12 +172,12 @@ Thus the viscous term simplifies to the Laplacian of velocity.
 
 \subsection{The Full Navier--Stokes System}
 
-Dividing through by $\rho$ and defining the kinematic viscosity\index{viscosity} $\nu = \mu/\rho$, we arrive at the \textbf{incompressible Navier-Stokes equations\index{Navier-Stokes equations}}:
+Dividing through by the constant density $\rho$ and defining the kinematic viscosity\index{viscosity} $\nu = \mu/\rho$ and the force per unit mass $\mathbf{a}=\mathbf{f}/\rho$, we arrive at the \textbf{incompressible Navier-Stokes equations\index{Navier-Stokes equations}}:
 \begin{equation}
 \label{eq:NS}
 \boxed{
 \begin{aligned}
-\frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla)\mathbf{v} &= -\nabla p + \nu \Delta \mathbf{v} + \mathbf{f}, \\[4pt]
+\frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla)\mathbf{v} &= -\nabla p + \nu \Delta \mathbf{v} + \mathbf{a}, \\[4pt]
 \nabla \cdot \mathbf{v} &= 0.
 \end{aligned}}
 \end{equation}
@@ -187,7 +187,7 @@ These are $d + 1$ equations (the vector momentum equation plus the scalar incomp
 \begin{remark}
 The pressure $p$ in the incompressible equations does not have an equation of state; it plays the role of a \emph{Lagrange multiplier} that enforces the incompressibility constraint. Given a divergence-free velocity field, $p$ is determined (up to a constant) by taking the divergence of the momentum equation:
 \[
--\Delta p = \nabla \cdot \left( (\mathbf{v} \cdot \nabla)\mathbf{v} \right) + \nabla \cdot \mathbf{f}.
+-\Delta p = \nabla \cdot \left( (\mathbf{v} \cdot \nabla)\mathbf{v} \right) - \nabla \cdot \mathbf{a}.
 \]
 This is a Poisson equation that can be solved to find $p$ at each instant.
 \end{remark}
@@ -443,7 +443,7 @@ A pair $(\mathbf{v}, p)$ is a \textit{weak solution} on $\Omega \times (0, T)$ i
 \item $\mathbf{v} \in L^\infty(0, T; L^2(\Omega)) \cap L^2(0, T; H^1_0(\Omega))$ and $p \in L^2(0, T; L^2(\Omega))$;
 \item For every divergence-free test function $\boldsymbol{\phi} \in C_c^\infty(\Omega)^d$:
 \[
-\int_0^T \int_\Omega \left( -\mathbf{v} \cdot \partial_t \boldsymbol{\phi} - (\mathbf{v} \otimes \mathbf{v}) : \nabla \boldsymbol{\phi} + p \, \nabla \cdot \boldsymbol{\phi} - \nu \nabla \mathbf{v} : \nabla \boldsymbol{\phi} \right) d\mathbf{x} \, dt = \int_\Omega \mathbf{v}_0 \cdot \boldsymbol{\phi}(\cdot, 0) \, d\mathbf{x};
+\int_0^T \int_\Omega \left( -\mathbf{v} \cdot \partial_t \boldsymbol{\phi} - (\mathbf{v} \otimes \mathbf{v}) : \nabla \boldsymbol{\phi} + \nu \nabla \mathbf{v} : \nabla \boldsymbol{\phi} \right) d\mathbf{x} \, dt = \int_\Omega \mathbf{v}_0 \cdot \boldsymbol{\phi}(\cdot, 0) \, d\mathbf{x};
 \]
 \item $\nabla \cdot \mathbf{v} = 0$ in the sense of distributions;
 \item The \textbf{energy inequality} holds: for a.e.\ $t \in [0, T]$,
@@ -470,7 +470,7 @@ Let $\mathbf{v}_0 \in L^2(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{v}_0 = 0$. T
 Leray's proof uses a beautiful approximation scheme:
 \begin{enumerate}
 \item \textbf{Spatial cutoff:} Approximate $\mathbb{R}^3$ by a large ball $B_R$, with $\mathbf{v} = 0$ on $\partial B_R$.
-\item \textbf{Galerkin approximation:} Project the equations onto a finite-dimensional subspace of divergence-free vector fields (eigenfunctions of the Stokes operator). This yields a finite-dimensional ODE system, which has a solution by the Cauchy--Kowalevski theorem.
+\item \textbf{Galerkin approximation:} Project the equations onto a finite-dimensional subspace of divergence-free vector fields (eigenfunctions of the Stokes operator). This yields a finite-dimensional ODE system, which has a local solution by the Picard--Lindel\"of theorem; the energy estimate prevents finite-time escape of the Galerkin coefficients.
 \item \textbf{A priori estimates:} The energy inequality provides uniform bounds on the Galerkin approximations in $L^\infty(0, T; L^2) \cap L^2(0, T; H^1)$.
 \item \textbf{Compactness and passage to the limit:} Use weak compactness arguments (Banach--Alaoglu, Aubin--Lions) to extract a subsequence converging to a weak solution.
 \end{enumerate}
@@ -478,7 +478,7 @@ Leray's proof uses a beautiful approximation scheme:
 The deep difficulty is that the nonlinear term $(\mathbf{v} \cdot \nabla)\mathbf{v}$ is only weakly continuous, so passing to the limit in this term requires care. Leray's energy inequality compensates for this difficulty but introduces non-uniqueness as a possibility.
 
 \begin{remark}
-The question of whether Leray's weak solutions are unique remains open. In 2017, Buckmaster and Vicol showed that \emph{wild solutions} exist for the Navier-Stokes equations\index{Navier-Stokes equations}---weak solutions that do not satisfy the energy inequality and are non-unique. See Section~\ref{sec:NS-progress} for details.
+The question of whether Leray--Hopf weak solutions are unique remains open. Buckmaster and Vicol constructed non-unique \emph{wild solutions} in a weaker class; these solutions do not satisfy the Leray--Hopf energy inequality and therefore do not settle uniqueness for Leray--Hopf solutions. See Section~\ref{sec:NS-progress} for details.
 \end{remark}
 
 \section{The Millennium Problem Statement}
@@ -490,16 +490,12 @@ The Clay Mathematics Institute formulated the Navier--Stokes problem \cite{feffe
 
 \begin{problem}[Millennium Prize (full space version)]
 \label{prob:NS-R3}
-Let $\mathbf{v}_0: \mathbb{R}^3 \to \mathbb{R}^3$ be a smooth, divergence-free vector field satisfying suitable decay conditions at infinity. Prove that there exists a smooth vector field $\mathbf{v}: \mathbb{R}^3 \times [0, \infty) \to \mathbb{R}^3$ and a smooth scalar field $p: \mathbb{R}^3 \times [0, \infty) \to \mathbb{R}$ such that:
+Let $\mathbf{v}_0: \mathbb{R}^3 \to \mathbb{R}^3$ be smooth, divergence-free, and have the standard decay/boundedness assumptions in the Clay formulation (for example, all derivatives bounded and the data decaying sufficiently at infinity). Prove global existence and smoothness for the incompressible equations, or exhibit smooth data for which a finite-time singularity occurs. In the global case, the solution should remain smooth with bounded derivatives on every finite time interval; uniqueness is understood in the corresponding regularity class.
 \begin{enumerate}
 \item $(\mathbf{v}, p)$ solves the Navier-Stokes equations\index{Navier-Stokes equations}~\eqref{eq:NS};
 \item $\mathbf{v}(\cdot, t) \in C^\infty(\mathbb{R}^3)$ for all $t \ge 0$;
-\item $\mathbf{v}$ and $p$ satisfy the decay conditions
-\[
-\sup_{\mathbf{x} \in \mathbb{R}^3} (1 + |\mathbf{x}|)^k |\partial^\alpha \mathbf{v}(\mathbf{x}, t)| < \infty
-\]
-for all $t \ge 0$, all multi-indices $\alpha$, and all integers $k \ge 0$;
-\item the solution is unique among such smooth solutions.
+\item all spatial derivatives of $\mathbf{v}$ and $p$ remain bounded on $\mathbb{R}^3\times[0,T]$ for each finite $T$;
+\item the solution is unique among solutions in the stated regularity class.
 \end{enumerate}
 \end{problem}
 
@@ -590,7 +586,7 @@ The first local existence result for the Navier-Stokes equations\index{Navier-St
 
 \begin{theorem}[Kato--Fujita, 1964]
 \label{thm:kato-fujita}
-Let $d = 3$. Given $\mathbf{v}_0 \in H^s(\mathbb{R}^3)$ with $s \ge 0$ and $\nabla \cdot \mathbf{v}_0 = 0$, there exists $T_{\max} > 0$ and a unique mild solution
+Let $d = 3$. Given $\mathbf{v}_0 \in H^s(\mathbb{R}^3)$ with $s > 5/2$ and $\nabla \cdot \mathbf{v}_0 = 0$, there exists $T_{\max} > 0$ and a unique mild solution
 \[
 \mathbf{v} \in C([0, T_{\max}); H^s) \cap C^1((0, T_{\max}); H^{s-2})
 \]
@@ -605,11 +601,11 @@ The maximal time of existence $T_{\max}$ satisfies a fundamental blowup criterio
 
 \begin{theorem}[Blowup criterion]
 \label{thm:blowup}
-If $T_{\max} < \infty$, then
+For a solution constructed with fixed $s>5/2$, if $T_{\max} < \infty$, then
 \[
-\lim_{t \nearrow T_{\max}} \|\mathbf{v}(\cdot, t)\|_{H^s} = \infty
+\limsup_{t \nearrow T_{\max}} \|\mathbf{v}(\cdot, t)\|_{H^s} = \infty
 \]
-for any $s \ge 0$.
+.
 \end{theorem}
 
 This says that the only way the solution can fail to exist globally is if it becomes singular (its norm blows up). In particular, the solution cannot simply ``stop'' at finite time without the velocity becoming unbounded.
@@ -677,18 +673,18 @@ The deepest regularity result for weak solutions is the Caffarelli--Kohn--Nirenb
 
 \begin{theorem}[Caffarelli--Kohn--Nirenberg, 1982]
 \label{thm:CKN}
-Let $(\mathbf{v}, p)$ be a suitable weak solution to the Navier-Stokes equations\index{Navier-Stokes equations}. Then the set of \textit{singular points}---points where $\mathbf{v}$ is not locally bounded---has one-dimensional Hausdorff measure zero.
+Let $(\mathbf{v}, p)$ be a suitable weak solution to the Navier-Stokes equations\index{Navier-Stokes equations}. Then the singular set has zero one-dimensional \emph{parabolic} Hausdorff measure (equivalently, parabolic Hausdorff dimension at most one). This is a statement in space--time, not the ordinary Euclidean Hausdorff measure of the spatial singular set.
 \end{theorem}
 
 \begin{definition}
-A weak solution $(\mathbf{v}, p)$ is \textit{suitable} if it satisfies the local energy inequality: for every ball $B(x_0, r)$ and a.e.\ $t$,
+A weak solution $(\mathbf{v}, p)$ is \textit{suitable} if it satisfies the local energy inequality: for every nonnegative $\phi\in C_c^\infty(\Omega\times(0,T))$,
 \[
-\int_{B(x_0, r)} |\mathbf{v}(t)|^2 \phi \, d\mathbf{x} + 2\nu \int_0^t \int_{B(x_0, r)} |\nabla \mathbf{v}|^2 \phi \, d\mathbf{x} \, ds
+\int_\Omega |\mathbf{v}(t)|^2 \phi(t) \, d\mathbf{x} + 2\nu \int_0^t \int_\Omega |\nabla \mathbf{v}|^2 \phi \, d\mathbf{x} \, ds
 \]
 \[
-\le \int_0^t \int_{B(x_0, r)} \left( |\mathbf{v}|^2 (\partial_t \phi + \Delta \phi) + \mathbf{v} \cdot \nabla \phi \left( \frac{|\mathbf{v}|^2}{2} + p \right) \right) d\mathbf{x} \, ds,
+\le \int_0^t \int_\Omega \left( |\mathbf{v}|^2 (\partial_t \phi + \nu\Delta \phi) + (|\mathbf{v}|^2+2p)\mathbf{v}\cdot\nabla\phi \right) d\mathbf{x} \, ds,
 \]
-for all non-negative cutoff functions $\phi \in C_c^\infty(B(x_0, r))$.
+in the distributional/local sense.
 \end{definition}
 
 The Caffarelli--Kohn--Nirenberg theorem implies that singularities, if they exist, can only occur on a set that is ``thin'' in a measure-theoretic sense. This is the best possible result short of proving that no singularities exist.
@@ -933,7 +929,7 @@ There exist initial data $\mathbf{v}_0 \in L^2(\mathbb{T}^3)$ for which the Navi
 
 This result builds on earlier work by De Lellis and Sz\'{e}kelyhidi on \emph{wild solutions} for the Euler equations. The non-uniqueness is related to the concept of \emph{dissipative solutions}: solutions that satisfy an energy inequality but are not uniquely determined by initial data.
 
-The Buckmaster--Vicol result is particularly striking because it shows that the Leray weak solutions (Theorem~\ref{thm:leray}) do not form a well-posed initial value problem in the classical sense. Different weak solutions can branch off from the same initial data, making the question of what ``the'' solution is physically meaningful more subtle.
+The Buckmaster--Vicol result is particularly striking, but it does not establish nonuniqueness within the Leray--Hopf class used in the Clay problem. The constructed solutions lie in a weaker class, so the uniqueness of Leray--Hopf solutions remains open.
 
 \subsection{Numerical Evidence}
 
@@ -1017,7 +1013,7 @@ Show that in 2D, if $\boldsymbol{\omega} = \omega \mathbf{e}_3$ with $\omega = \
 
 \begin{exercise}
 \label{ex:NS-2D-enstrophy}
-Prove that the 2D enstrophy $\mathcal{E}(t) = \frac{1}{2}\|\omega(t)\|_{L^2}^2$ satisfies $\mathcal{E}(t) \le \mathcal{E}(0)$ for all $t \ge 0$. Use this to give an alternative proof that $\|\omega(t)\|_{L^\infty}$ is bounded in 2D.
+Prove that the 2D enstrophy $\mathcal{E}(t) = \frac{1}{2}\|\omega(t)\|_{L^2}^2$ satisfies $\mathcal{E}(t) \le \mathcal{E}(0)$ for all $t \ge 0$. Explain why this $L^2$ estimate alone does not imply an $L^\infty$ bound, and then use the maximum principle for the transport--diffusion equation to obtain $\|\omega(t)\|_{L^\infty} \le \|\omega_0\|_{L^\infty}$.
 \end{exercise}
 
 \begin{exercise}
@@ -1095,7 +1091,7 @@ Prove that if $\mathbf{v}_0 \in L^1(\mathbb{R}^3) \cap L^2(\mathbb{R}^3)$ and $\
 
 \noindent\textbf{What we learned:}
 \begin{itemize}
-  \item The \emph{Navier-Stokes equations\index{Navier-Stokes equations}} model viscous fluid flow: $\partial_t u + (u \cdot \nabla)u = \nu \Delta u - \nabla p + f$ with $\nabla \cdot u = 0$.
+  \item The \emph{Navier-Stokes equations\index{Navier-Stokes equations}} model viscous fluid flow: $\partial_t u + (u \cdot \nabla)u = \nu \Delta u - \nabla p + a$ with $\nabla \cdot u = 0$, where $a$ is force per unit mass.
   \item \textbf{Weak solutions} (Leray--Hopf) exist globally in 3D and satisfy the energy inequality, but may not be smooth or unique.
   \item In \textbf{2D}, solutions are always smooth and unique---the vorticity equation prevents blowup.
   \item In \textbf{3D}, the nonlinear convective term can concentrate energy, potentially causing finite-time blowup. This is the core of the Millennium Prize problem.

@@ -59,7 +59,7 @@ This appendix provides a systematic collection of exercises and problems organiz
 \subsection{Chapter~4: Navier--Stokes Equations}
 
 \begin{enumerate}[label=\textbf{4.\arabic*.},leftmargin=2.5em]
-\item Derive the incompressible Navier--Stokes equations from the compressible Euler equations by taking the incompressibility limit $\rho = \text{const}$.
+\item Explain why incompressible Navier--Stokes is not obtained from compressible Euler merely by setting $\rho=\text{const}$. Identify the constraint $\nabla\cdot u=0$ and describe, at a formal level, the low-Mach-number scaling in which the pressure decomposes into a large thermodynamic part and a finite incompressible pressure.
 
 \item Show that the Burgers equation $\frac{\partial}{\partial t} u + u\, \frac{\partial}{\partial x} u = 0$ develops shocks in finite time by the method of characteristics. Give an explicit example.
 
@@ -100,7 +100,7 @@ is invariant under gauge transformations.
 
 \item Explain what it means for a cohomology class $[\omega] \in H^{2k}(X, \mathbb{Q})$ to be Hodge. Give an example of a Hodge class on an abelian surface.
 
-\item Prove that every class in $H^{2}(X, \mathbb{Q})$ of a smooth projective surface is Hodge (i.e., the Hodge conjecture holds for codimension 1).
+\item Let $X$ be a smooth projective surface. Explain why the Hodge classes in $H^2(X,\mathbb{Q})$ are precisely $H^2(X,\mathbb{Q})\cap H^{1,1}(X)$, and use the Lefschetz $(1,1)$ theorem to show that these classes are algebraic. Why does this not say that every class in $H^2(X,\mathbb{Q})$ is Hodge?
 
 \item Define the Lefschetz $(1,1)$-theorem and explain its relationship to the Hodge conjecture.
 
@@ -134,7 +134,7 @@ is invariant under gauge transformations.
 Describe the key steps of the Ricci flow program for proving the Poincar\'{e} conjecture: (a) short-time existence and uniqueness of the Ricci flow, (b) formation and resolution of singularities via surgery, (c) the use of $\mathcal{W}$-entropy to show convergence, and (d) Perelman's no-local-collapsing theorem. Explain how these pieces combine to give the full proof.
 
 \item \textbf{Three-manifold topology.}
-Prove that the connected sum $S^2 \times S^1 \# M$ is never a counterexample to the Poincar\'{e} conjecture. More precisely, show that any 3-manifold with fundamental group $\mathbb{Z}$ is homeomorphic to $S^2 \times S^1$ (not $S^3$). How does this relate to the statement of the Poincar\'{e} conjecture?
+Assume $M$ is a closed, orientable, irreducible 3-manifold with $\pi_1(M)\cong\mathbb{Z}$. Using the sphere theorem and the prime decomposition theorem, show that the irreducibility hypothesis is incompatible with this fundamental group unless $M\cong S^3$; then compare with the separate classification statement $S^2\times S^1$ has fundamental group $\mathbb{Z}$. Explain why the hypothesis cannot be omitted.
 \end{enumerate}
 
 %------------------------------------------------------------
@@ -157,7 +157,7 @@ Explain the Montgomery--Odlyzko law: the pair correlation of zeros of $\zeta(s)$
 
 \begin{enumerate}[label=\textbf{A3.\arabic*.},leftmargin=2.5em]
 \item \textbf{Circuit complexity lower bounds.}
-Prove that the function $\text{PARITY}$ requires ex\-po\-nen\-tial-size Boolean circuits. Use this to explain why the $P$ vs $NP$ problem cannot be resolved by simple diagonalization. How does the Aaronson--Wigderson ``algebrization'' barrier extend this argument?
+Prove that the function $\text{PARITY}$ requires exponential-size circuits in the restricted class $\mathrm{AC}^0$ (constant-depth, unbounded-fan-in AND/OR/NOT circuits), using the switching lemma. Contrast this with unrestricted Boolean circuits, where only superpolynomial lower bounds for explicit functions are known. Explain why this restricted lower bound does not by itself resolve $P$ versus $NP$.
 
 \item \textbf{NP-completeness of constraint satisfaction.}
 Prove the Schaefer dichotomy theorem: every 0--1 constraint satisfaction problem is either in P or NP-complete. Characterize exactly which constraint languages yield problems in P.

@@ -6,7 +6,7 @@
 \noindent\textbf{Key Ideas.}
 \begin{itemize}
   \item \textbf{Yang-Mills theory \cite{yangmills}} is the mathematical framework for the strong nuclear force (QCD).
-  \item The \emph{mass gap\index{mass gap}} means the lightest particle has positive mass---explaining why the strong force is short-range.
+  \item The \emph{mass gap\index{mass gap}} is a positive lower bound on the energy of non-vacuum excitations in the gauge-invariant spectrum.
   \item The Millennium Prize asks for a rigorous construction of quantum Yang-Mills theory \cite{yangmills} in 4D with a proof of the mass gap\index{mass gap}.
   \item Lattice gauge theory\index{gauge theory} provides a computational approach, but the continuum limit remains uncontrolled.
 \end{itemize}
@@ -17,7 +17,7 @@
 
 Of the seven Millennium Prize Problems, the Yang--Mills existence and mass gap\index{mass gap} is the most deeply rooted in fundamental physics. It asks for two things: first, a rigorous mathematical construction of a quantum Yang-Mills theory \cite{yangmills} on four-dimensional spacetime $\mathbb{R}^4$; second, a proof that the resulting theory exhibits a \textit{mass gap\index{mass gap}}---a strict positive lower bound on the energy of all excitations above the vacuum.
 
-The physical motivation comes from quantum chromodynamics (QCD), the theory of the strong nuclear force. QCD is a Yang-Mills theory \cite{yangmills} with gauge group $\mathrm{SU}(3)$, and it describes how quarks and gluons interact. Experimentally, quarks and gluons have never been observed as free particles: they are permanently bound inside protons, neutrons, and other hadrons. This phenomenon, called \textit{confinement\index{confinement (QCD)}}, implies that the lightest observable particle (the pion) has a mass of approximately $140~\mathrm{MeV}$, strictly above zero. The mass gap\index{mass gap} is the mathematical expression of this physical fact.
+The physical motivation comes from quantum chromodynamics (QCD), the theory of the strong nuclear force. QCD is a Yang-Mills theory with gauge group $\mathrm{SU}(3)$ coupled to quark fields. The Clay problem, however, concerns pure Yang--Mills theory: the gauge field without matter. In pure theory the relevant lowest states are gauge-invariant glueballs, not pions. Pions are composite quark--antiquark states and their mass also depends on explicit and spontaneous chiral-symmetry breaking, so they should not be used as the definition of the pure Yang--Mills mass gap.
 
 Unlike the other Millennium Problems, the Yang--Mills mass gap\index{mass gap} is stated in the language of physics. The mathematical challenge is to put the physical concepts on rigorous footing. Gauge invariance, path integrals, renormalization, and confinement\index{confinement (QCD)} are all well-understood physically and experimentally, but they resist precise mathematical definition. The problem calls for the same level of rigor that, say, the axiomatic approach to quantum mechanics brought to the Schr\"{o}dinger equation.
 
@@ -124,7 +124,7 @@ The special unitary group $\mathrm{SU}(2)$ consists of $2 \times 2$ unitary matr
 \[
 \mathrm{SU}(2) = \left\{ U \in M_2(\mathbb{C}) : U^\dagger U = I,\; \det U = 1 \right\}.
 \]
-As a manifold, $\mathrm{SU}(2) \cong S^3$, the 3-sphere. Its Lie algebra $\mathfrak{su}(2)$ consists of $2 \times 2$ skew-Hermitian traceless matrices, and has a basis given by $T^a = \frac{1}{2}\sigma^a$ where $\sigma^a$ are the Pauli matrices:
+As a manifold, $\mathrm{SU}(2) \cong S^3$, the 3-sphere. Its Lie algebra consists of skew-Hermitian traceless matrices. In physics it is convenient to use the Hermitian basis $T^a=\frac12\sigma^a$ and write the Lie-algebra element as $iT^a$; then $[T^a,T^b]=i\epsilon^{abc}T^c$:
 \[
 \sigma^1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
 \sigma^2 = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
@@ -263,7 +263,7 @@ This confirms that a pure gauge configuration has \textbf{vanishing field streng
 
 The classical dynamics of the gauge field are determined by the Yang--Mills action:
 \[
-S_{\mathrm{YM}}[A] = -\frac{1}{4} \int_{\mathbb{R}^4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) \, d^4x
+S_{\mathrm{YM}}[A] = -\frac{1}{2} \int_{\mathbb{R}^4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) \, d^4x
 \]
 where the trace is taken in the fundamental representation and $F^{\mu\nu} = \eta^{\mu\alpha}\eta^{\nu\beta}F_{\alpha\beta}$ with the Minkowski metric $\eta = \mathrm{diag}(+1, -1, -1, -1)$.
 
@@ -459,7 +459,7 @@ The Jacobian determinant $\det(\delta G/\delta \alpha)$ is the \textit{Faddeev--
 \det\left(\frac{\delta G}{\delta \alpha}\right) = \int \mathcal{D}\bar{c}\,\mathcal{D}c \; \exp\left(i\int \bar{c}^a \frac{\delta G^a}{\delta \alpha^b} c^b \, d^4x\right).
 \]
 
-The ghosts are not physical particles---they violate the spin-statistics theorem (they are scalar fermions). They appear only as internal lines in Feynman diagrams and are a consequence of the gauge-fixing procedure.
+The ghosts are not physical particles; they are anticommuting scalar fields introduced to represent the gauge-fixing determinant. Their unusual statistics are consistent because they occur only in the gauge-fixed auxiliary sector and do not appear as asymptotic physical states. BRST symmetry ensures that gauge-invariant observables are independent of this auxiliary description.
 
 After gauge fixing, the effective action becomes:
 \[
@@ -550,7 +550,7 @@ The spectral density $\rho(\mu^2)$ is a sum of delta functions (for a theory wit
 A quantum field theory\index{quantum field theory} has a \textit{mass gap\index{mass gap}} $\Delta > 0$ if the spectral density satisfies $\rho(\mu^2) = 0$ for $0 < \mu^2 < \Delta^2$. Equivalently, the Hamiltonian $H$ has spectrum $\operatorname{Spec}(H) \subseteq \{0\} \cup [\Delta, \infty)$, where $0$ is the vacuum energy.
 \end{definition}
 
-A mass gap\index{mass gap} means that there is a finite energy cost to create the lightest excitation above the vacuum. This is the case in QCD: the lightest hadron (the pion) has mass $\approx 140~\mathrm{MeV}$, and no massless particles exist (gluons are confined).
+A mass gap\index{mass gap} means that there is a finite energy cost to create the lightest gauge-invariant excitation above the vacuum. In pure Yang--Mills theory this would be a glueball state. The observed pion mass is evidence about QCD with quarks, not a proof of the pure-theory mass gap.
 
 \begin{figure}[htbp]
 \centering
@@ -568,10 +568,10 @@ A mass gap\index{mass gap} means that there is a finite energy cost to create th
     (0.15,0) rectangle (3,2.5);
   \node[font=\footnotesize, red!70!black, rotate=90] at (1.5,1.25) {mass gap\index{mass gap} $\Delta$};
 
-  % First particle (glueball / pion)
+  % First particle (glueball)
   \draw[thick, blue!70!black, fill=blue!15] (3,0) rectangle (3.4,2.2);
   \node[font=\footnotesize, blue!70!black, above] at (3.2,2.2) {lightest};
-  \node[font=\footnotesize, blue!70!black, above] at (3.2,2.5) {hadron};
+  \node[font=\footnotesize, blue!70!black, above] at (3.2,2.5) {glueball};
 
   % Continuum
   \fill[gray!15] (3.4,0) rectangle (7,1.8);
@@ -714,15 +714,15 @@ The Schwinger functions $S_n(x_1, \ldots, x_n)$ satisfy:
 
   \item \textbf{Symmetry:} $S_n$ is symmetric under permutations of its arguments.
 
-  \item \textbf{Locality (extended):} $S_n$ is a tempered distribution, and $S_n = 0$ if the points can be separated into two groups with all pairwise spacelike separations.
+  \item \textbf{Temperedness and regularity:} each $S_n$ is a tempered distribution and the family satisfies the standard continuity/cluster conditions.
 
-  \item \textbf{Euclidean invariance:} $S_n$ is invariant under the Euclidean group.
-
-  \item \textbf{Reflection positivity:} For functions $f$ supported at times $t_1, \ldots, t_n$ with $0 \le t_i \le T$:
+  \item \textbf{Reflection positivity:} if $\Theta$ reflects Euclidean time and $F$ is a polynomial functional supported in positive Euclidean time, then
   \[
-  \sum_{n,m} \int S_{n+m}(\mathbf{x}, iT; \mathbf{y}, 0) \bar{f}_n(\mathbf{x}) f_m(\mathbf{y}) \ge 0.
+  \langle \Theta F\,F\rangle_S \ge 0.
   \]
   This axiom ensures the reconstruction of a Hilbert space with positive-definite inner product.
+
+  \item \textbf{Cluster property:} correlations factorize when groups of arguments are separated by a large Euclidean translation.
 \end{enumerate}
 \end{definition}
 
@@ -804,27 +804,27 @@ where the sum is over irreducible representations $R$ of $\mathrm{SU}(N)$, $d_R$
 
 The area law $\langle W(C) \rangle \sim e^{-\sigma \cdot \mathrm{Area}(C)}$ is a signature of confinement\index{confinement (QCD)}: the potential between a quark and antiquark grows linearly with the distance between them. In two dimensions, this is proved rigorously.
 
-The mass gap\index{mass gap} in 2D Yang-Mills theory \cite{yangmills} equals $\frac{g^2 N}{2\pi}$ for $\mathrm{SU}(N)$ gauge theory\index{gauge theory} on $\mathbb{R}^2$ with area $A$. The spectrum is discrete and can be computed exactly using the representation theory of the gauge group.
+There is no universal formula $\Delta=g^2N/(2\pi)$ for “the” two-dimensional mass gap on $\mathbb{R}^2$. Exact representation-theoretic formulas depend on the spacetime, boundary conditions, and the observable sector. The reliable conclusion here is that two-dimensional Yang--Mills is exactly solvable and its Wilson-loop area law can be derived explicitly.
 
 \subsection{Three-Dimensional Yang--Mills Theory}
 
-In three dimensions, the situation is harder but still tractable. The key results are due to Thomas Balaban and David Gross.
+In three dimensions, the theory is superrenormalizable and substantially better controlled than in four dimensions, but a complete constructive mass-gap theorem should not be inferred from perturbative or lattice arguments.
 
-Balaban (1983) developed rigorous methods for controlling the infrared divergences that plague three-dimensional Yang-Mills theory \cite{yangmills}. He used a multiscale decomposition of the gauge field (the ``block spin'' renormalization group), iteratively integrating out high-momentum modes and tracking the resulting effective actions.
+Balaban developed rigorous multiscale renormalization methods for lattice gauge theories, including estimates relevant to continuum limits. These results are important evidence and technical infrastructure, but they do not by themselves supply the four-dimensional Clay construction.
 
-Gross (1990) completed the construction, proving the existence of a continuum Yang-Mills theory \cite{yangmills} in three dimensions with a mass gap\index{mass gap}. The proof uses:
+Lower-dimensional and superrenormalizable models admit stronger constructive results. A careful account must specify the model, gauge group, volume, and limiting procedure; the following ingredients are typical:
 \begin{itemize}
   \item A lattice regularization with spacing $a$.
   \item Block-spin renormalization group transformations to integrate out modes one momentum scale at a time.
   \item Control of the effective actions at each scale, using gauge invariance and the three-dimensional power counting.
-  \item A rigorous limit $a \to 0$.
+  \item In a proved constructive model, a rigorous limit $a \to 0$; for the four-dimensional theory this is precisely an outstanding step.
 \end{itemize}
 
-The mass gap\index{mass gap} in three dimensions has been computed rigorously:
+In three dimensions one expects a mass scale of the form
 \[
-\Delta \approx c \cdot g^2
+\Delta \approx c_G g^2
 \]
-for a constant $c > 0$ depending on the gauge group. This is the closest analogue of the four-dimensional problem that has been solved.
+with a dimensionless constant depending on the gauge group and the precise theory. This is a scaling expectation, not a general rigorous computation of the four-dimensional mass gap.
 
 \subsection{Lattice Gauge Theory}
 
@@ -840,11 +840,7 @@ The strong coupling expansion (expansion in $1/\beta = g^2/(2N)$) gives:
 \[
 \langle W(C) \rangle = e^{-\sigma \cdot \mathrm{Area}(C) + O(a)}
 \]
-where the string tension is:
-\[
-\sigma = -\frac{1}{a^2} \ln\left(\frac{1}{2N^2 - 2}\right) + O(g^2)
-\]
-This proves confinement\index{confinement (QCD)} in the strong coupling limit---the Wilson loop obeys an area law, and the mass gap\index{mass gap} is $\Delta = a\sqrt{\sigma} > 0$.
+In the strong-coupling expansion one obtains an area law with a lattice-dependent string tension $\sigma(a,g)>0$ in its domain of convergence. Its detailed coefficient depends on the action and representation, and the expansion is not a continuum result.
 
 The challenge is the \textit{continuum limit}: taking $a \to 0$ while keeping physical quantities (masses, coupling constants) fixed. Numerical simulations strongly suggest that this limit exists, but a rigorous proof is lacking.
 
@@ -865,19 +861,19 @@ Seiberg and Witten (1994) solved $\mathcal{N} = 2$ supersymmetric Yang-Mills the
 \begin{theorem}[Seiberg--Witten]
 In $\mathcal{N} = 2$ supersymmetric $\mathrm{SU}(2)$ Yang-Mills theory \cite{yangmills}, the low-energy effective action is determined by a single holomorphic function $a_D(a)$ of the scalar field expectation value $a$, which satisfies a modular differential equation related to the elliptic curve:
 \[
-y^2 = (x - u)(x + 2u)
+y^2=(x-u)(x-\Lambda_{\!\mathrm{SW}}^2)(x+\Lambda_{\!\mathrm{SW}}^2),
 \]
-where $u = \langle \operatorname{Tr} \phi^2 \rangle$ is the vacuum expectation value.
+where $u=\langle\operatorname{Tr}\phi^2\rangle$ and $\Lambda_{\!\mathrm{SW}}$ is the strong-coupling scale. The curve degenerates at the singular values $u=\pm\Lambda_{\!\mathrm{SW}}^2$.
 \end{theorem}
 
 The Seiberg--Witten solution demonstrates several important phenomena:
 \begin{itemize}
-  \item \textit{Confinement} for certain values of the parameters: monopoles condense, leading to a dual Meissner effect that confines electric charges.
+  \item In suitable softly broken versions, monopoles can condense, leading to a dual Meissner effect and confinement of electric charges.
   \item \textit{Mass generation}: the gauge bosons acquire mass through a non-perturbative mechanism (monopole condensation).
   \item \textit{Duality}: electric and magnetic descriptions are exchanged under certain transformations.
 \end{itemize}
 
-While $\mathcal{N} = 2$ is not the physical case (real QCD has $\mathcal{N} = 0$ supersymmetry), the Seiberg--Witten solution provides a concrete, rigorous example of many phenomena believed to occur in real QCD. It shows that confinement\index{confinement (QCD)} and mass gap\index{mass gap} are not mysterious in principle---they can emerge from a well-defined mathematical framework.
+While $\mathcal{N} = 2$ is not the physical case (real QCD has no supersymmetry), the Seiberg--Witten solution is a controlled example of non-perturbative phenomena. It does not prove confinement or a mass gap in ordinary, non-supersymmetric QCD.
 
 \section{The Yang--Mills Millennium Problem in Context}
 
@@ -1049,7 +1045,7 @@ Using the classical equations of motion $D_\mu F^{\mu\nu} = 0$, verify that $T^{
 \noindent\textbf{What we learned:}
 \begin{itemize}
   \item \textbf{Yang-Mills theory \cite{yangmills}} generalizes Maxwell's electromagnetism to non-abelian gauge groups (SU(2), SU(3)), describing the strong and weak nuclear forces.
-  \item The \textbf{Yang--Mills action} $S = -\frac{1}{4}\int \operatorname{Tr}(F \wedge *F)$ is invariant under gauge transformations.
+  \item The \textbf{Yang--Mills action} $S = -\frac{1}{2}\int \operatorname{Tr}(F \wedge *F)$, with the stated trace normalization, is invariant under gauge transformations.
   \item The \textbf{mass gap\index{mass gap}} problem asks for a rigorous quantum theory with a positive energy gap above the vacuum---explaining why the strong force is short-range.
   \item \textbf{Lattice gauge theory\index{gauge theory}} (Wilson) provides a non-perturbative formulation, but taking the continuum limit ($a \to 0$) while maintaining the mass gap\index{mass gap} is the key unsolved step.
   \item In lower dimensions (2D), the mass gap\index{mass gap} can be computed exactly. In 4D, this remains open.

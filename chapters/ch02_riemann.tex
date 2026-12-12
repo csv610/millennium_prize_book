@@ -102,7 +102,7 @@ The conjecture stood for over a century before it was proved in 1896, independen
 \]
 \end{theorem}
 
-Both proofs used complex analysis---specifically, properties of the Riemann zeta function and the fact that $\zeta(s) \neq 0$ on the line $\mathbb{R}e(s) = 1$. This was the first indication of the profound connection between prime distribution and complex analysis \cite{edwards}. between the zeros of $\zeta(s)$ and the distribution of primes.
+Both proofs used complex analysis---specifically, properties of the Riemann zeta function and the fact that $\zeta(s) \neq 0$ on the line $\mathbb{R}e(s) = 1$. This was an early indication of the profound connection between the zeros of $\zeta(s)$ and the distribution of primes \cite{edwards}.
 
 A weaker form was proved earlier by Chebyshev (1852), who showed that there exist constants $0 < c < C$ such that:
 \[
@@ -335,15 +335,19 @@ Key properties we will need:
 Riemann's great insight was to extend $\zeta(s)$ to the entire complex plane and to discover a functional equation relating $\zeta(s)$ to $\zeta(1-s)$. There are several ways to derive this; the most classical uses the theta function and the Poisson summation formula.
 
 \begin{definition}
-The \textit{completed zeta function} (or \textit{xi function}) is:
+The \textit{completed zeta function} is:
 \[
-\xi(s) = \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s)
+\Lambda(s) = \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s).
+\]
+It has simple poles at $s=0$ and $s=1$. The entire Riemann $\xi$-function is
+\[
+\xi(s)=\frac12s(s-1)\Lambda(s).
 \]
 \end{definition}
 
 \begin{theorem}[Functional equation of $\zeta(s)$]
 \label{thm:func}
-The completed zeta function satisfies:
+The entire function $\xi$ satisfies:
 \[
 \xi(s) = \xi(1-s)
 \]
@@ -365,7 +369,7 @@ The derivation proceeds in three steps.
 
 \textbf{Step 1.} Start with the integral representation for $\mathbb{R}e(s) > 1$:
 \[
-\Gamma\left(\frac{s}{2}\right) \zeta(s) = \int_0^{\infty} \left(\sum_{n=1}^{\infty} e^{-\pi n^2 t}\right) t^{s/2} \frac{dt}{t}
+\pi^{-s/2}\Gamma\left(\frac{s}{2}\right) \zeta(s) = \int_0^{\infty} \left(\sum_{n=1}^{\infty} e^{-\pi n^2 t}\right) t^{s/2} \frac{dt}{t}
 \]
 
 \textbf{Step 2.} Apply the Poisson summation formula to the theta function $\theta(t) = \sum_{n=-\infty}^{\infty} e^{-\pi n^2 t}$ to obtain:
@@ -376,9 +380,9 @@ This is the modularity of the theta function. Decompose $\theta(t) = 1 + 2\sum_{
 
 \textbf{Step 3.} After substitution $t \mapsto 1/t$ in the integral from $1$ to $\infty$, one obtains:
 \[
-\pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \frac{1}{s(s-1)} + \int_1^{\infty} \left(t^{s/2} + t^{(1-s)/2}\right) \psi(t) \, dt
+\pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \frac{1}{s(s-1)} + \int_1^{\infty} \left(t^{s/2} + t^{(1-s)/2}\right) \psi(t) \, \frac{dt}{t}
 \]
-where $\psi(t) = \sum_{n=1}^{\infty} e^{-\pi n^2 t}$. The right-hand side is manifestly invariant under $s \mapsto 1-s$.
+where $\psi(t) = \sum_{n=1}^{\infty} e^{-\pi n^2 t}$. The right-hand side is manifestly invariant under $s \mapsto 1-s$ (away from the poles at $0$ and $1$).
 \end{proof}
 
 \begin{remark}
@@ -391,11 +395,11 @@ The Riemann zeta function extends to a meromorphic function on all of $\mathbb{C
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-For $\mathbb{R}e(s) > 1$, the series $\sum n^{-s}$ converges. For $\mathbb{R}e(s) \le 1$, the functional equation (Theorem~\ref{thm:func}) expresses $\zeta(s)$ in terms of $\zeta(1-s)$, where $1-s$ has $\mathbb{R}e(1-s) > 1$ when $\mathbb{R}e(s) < 0$. The case $0 \le \mathbb{R}e(s) \le 1$ (the critical strip) requires a more careful argument, typically using a contour integral representation:
+For $\mathbb{R}e(s)>1$, the series $\sum n^{-s}$ converges. A convenient continuation to $\mathbb{R}e(s)>0$, $s\ne1$, follows from Euler--Maclaurin summation:
 \[
-\zeta(s) = \frac{\Gamma(1-s)}{2\pi i} \int_C \frac{(-z)^{s-1}}{e^z - 1} \, dz
+\zeta(s)=\frac{1}{s-1}+\frac12+s\int_1^\infty\frac{\{x\}-1/2}{x^{s+1}}\,dx.
 \]
-where $C$ is a contour encircling the positive real axis. This representation converges for all $s \neq 1$ and gives a meromorphic continuation. The simple pole at $s = 1$ comes from the residue at $z = 0$.
+Repeated Euler--Maclaurin summation continues the function meromorphically to all of $\mathbb C$, with only a simple pole at $s=1$. The functional equation then gives the same continuation on the left half-plane.
 \end{proof}
 
 \begin{exercise}
@@ -415,7 +419,7 @@ The zeros of $\zeta(s)$ are central to the Riemann hypothesis. The functional eq
 
 \subsection{Trivial Zeros}
 
-The functional equation $\zeta(s) = 2^s \pi^{s-1} \sin(\pi s / 2) \, \Gamma(1-s) \, \zeta(1-s)$ contains the factor $\sin(\pi s / 2)$, which vanishes at $s = -2, -4, -6, \ldots$ At these points, $\Gamma(1-s)$ has poles (at $s = 0, -2, -4, \ldots$), but the poles of $\Gamma(1-s)$ at the negative even integers are canceled by the zeros of $\sin(\pi s / 2)$, and the resulting product yields zeros of $\zeta(s)$:
+The functional equation $\zeta(s) = 2^s \pi^{s-1} \sin(\pi s / 2) \, \Gamma(1-s) \, \zeta(1-s)$ contains the factor $\sin(\pi s / 2)$, which vanishes at $s = -2, -4, -6, \ldots$ At these points, $\Gamma(1-s)$ is finite and nonzero. The sine factor supplies the zeros; the apparent singularities in the functional equation are handled by analytic continuation:
 
 \begin{theorem}
 The \textit{trivial zeros\index{zeros of zeta function!trivial}} of $\zeta(s)$ are exactly the negative even integers $s = -2$, $-4$, $-6, \ldots$ Each is a simple zero.
@@ -595,11 +599,11 @@ The related summatory function is:
 \psi(x) = \sum_{n \le x} \Lambda(n) = \sum_{p^k \le x} \log p
 \]
 
-The key relationship is:
+For the Chebyshev function $\vartheta(x)=\sum_{p\le x}\log p$, partial summation gives:
 \[
-\pi(x) = \sum_{p \le x} 1 = \frac{\psi(x)}{\log x} + \int_2^x \frac{\psi(t)}{t(\log t)^2} \, dt + O(1)
+\pi(x) = \frac{\vartheta(x)}{\log x} + \int_2^x \frac{\vartheta(t)}{t(\log t)^2} \, dt.
 \]
-so understanding $\psi(x)$ gives information about $\pi(x)$.
+The prime-power contribution satisfies $\psi(x)-\vartheta(x)=O(\sqrt{x}\log^2 x)$, so estimates for $\psi$ can be transferred to $\pi$ after this separate error term is controlled.
 
 The proof of the prime number theorem requires showing that $\zeta(s) \neq 0$ on the line $\mathbb{R}e(s) = 1$:
 
@@ -609,14 +613,14 @@ $\zeta(1 + it) \neq 0$ for all $t \in \mathbb{R}$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Suppose $\zeta(1 + it_0) = 0$ for some $t_0 \neq 0$. Then $\zeta(1 - it_0) = 0$ as well (by the functional equation and $\overline{\zeta(s)} = \zeta(\overline{s})$). For $s$ near $1$, the Euler product would give:
+The classical argument is a positivity argument applied to a carefully chosen product of shifted zeta functions, for example
 \[
-\zeta(s) \approx (s - 1)^2 \cdot (\text{nonvanishing factor})
+\zeta(\sigma)^3\,|\zeta(\sigma+it)|^4\,\zeta(\sigma+2it),\qquad \sigma>1.
 \]
-since $\zeta(s)$ has a simple pole at $s = 1$. But $\zeta(s)^3 |\zeta(s + it_0)|^2$ would then behave like $(s-1)^{-1}$ near $s = 1$, which is impossible because $\zeta(s)^3 |\zeta(s+it_0)|^2$ can be expressed as a Dirichlet series with non-negative coefficients, and such a series cannot have a pole of order other than what comes from the simple pole of $\zeta(s)$.
+Its logarithm has a Dirichlet-series expansion whose prime-by-prime terms are nonnegative after taking real parts. Letting $\sigma\downarrow1$ and using the simple pole of $\zeta(s)$ yields a contradiction if $\zeta(1+it)=0$. The full proof requires the precise trigonometric inequality and limiting argument; the informal expression $|\zeta(s+it)|^2$ is not itself a holomorphic Dirichlet series.
 \end{proof}
 
-From the non-vanishing on $\mathbb{R}e(s) = 1$, the explicit formula (discussed in Section~\ref{sec:explicit}) gives:
+Combining a quantitative zero-free region to the left of $\Re(s)=1$ with the explicit formula gives:
 \[
 \psi(x) = x + O(x \cdot e^{-c\sqrt{\log x}})
 \]
@@ -700,20 +704,20 @@ All computed zeros lie on the critical line\index{critical line}. No counterexam
 
 For computing $\zeta(s)$ on the critical line\index{critical line}, the \textit{Riemann--Siegel formula} provides an asymptotic expansion:
 \[
-\zeta\left(\frac{1}{2} + it\right) = 2 \sum_{n=1}^{N} \frac{1}{n^{1/2 + it}} \cos(\theta(t) - 2t \log n) + R
+Z(t):=e^{i\theta(t)}\zeta\left(\frac{1}{2} + it\right) = 2 \sum_{n\le N} \frac{1}{\sqrt n}\cos\bigl(\theta(t)-t\log n\bigr)+R(t)
 \]
-where $N = \lfloor \sqrt{t/(2\pi)} \rfloor$, $\theta(t)$ is the Riemann--Siegel theta function, and $R$ is a remainder term that can be estimated to any desired accuracy.
+where $N = \lfloor \sqrt{t/(2\pi)} \rfloor$, $\theta(t)$ is the Riemann--Siegel theta function, and $R(t)$ is an explicitly estimable remainder. The formula is stated for the real Hardy $Z$-function, not directly for the complex value of $\zeta$.
 
 The Riemann--Siegel formula was rediscovered by Siegel in 1932, who found it in Riemann's unpublished notes. It is the most efficient method for computing $\zeta(1/2 + it)$ for large $t$ and is the basis of all modern zero-finding algorithms.
 
 \subsection{The Montgomery Pair Correlation Conjecture}
 \label{sec:montgomery}
 
-In 1972, Hugh Montgomery discovered a remarkable statistical property of the zeros of $\zeta(s)$. Let $\gamma_1 < \gamma_2 < \gamma_3 < \cdots$ be the imaginary parts of the non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} (all positive, by convention). Define the \textit{pair correlation} of the normalized zeros $\hat{\gamma}_n = \frac{\gamma_n}{2\pi} \log\left(\frac{\gamma_n}{2\pi}\right)$ as the distribution function of the ratios $\frac{\hat{\gamma}_{n+1} - \hat{\gamma}_n}{\langle \text{average spacing}\rangle}$.
+In 1972, Hugh Montgomery discovered a remarkable statistical property of the zeros of $\zeta(s)$. Let $\gamma$ and $\gamma'$ denote ordinates of distinct non-trivial zeros. After averaging over ordinates near height $T$ and scaling differences by the local mean density $\frac{1}{2\pi}\log(T/(2\pi))$, the two-point correlation conjecturally has a limiting density described by:
 
 \begin{conjecture}[Montgomery, 1973]
 \label{conj:montgomery}
-The pair correlation of the normalized zeros of $\zeta(s)$ is:
+The limiting two-point correlation density of the normalized zeros of $\zeta(s)$ is conjectured to be:
 \[
 R_2(u) = 1 - \left(\frac{\sin \pi u}{\pi u}\right)^2
 \]
@@ -766,7 +770,7 @@ For $x > 1$ and $x$ not a prime power:
 \[
 \psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log(2\pi) - \frac{1}{2} \log(1 - x^{-2})
 \]
-where the sum is over all non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} $\rho$ of $\zeta(s)$, ordered by increasing imaginary part.
+where the sum is over all non-trivial zeros $\rho$ of $\zeta(s)$ and is interpreted by symmetric limiting in height.
 \end{theorem}
 
 \begin{checkyou}
@@ -877,7 +881,7 @@ The Dedekind zeta function also satisfies a functional equation and has a natura
 All non-trivial zeros\index{zeros of zeta function!trivial}\index{zeros of zeta function!non-trivial} of $\zeta_K(s)$ lie on the critical line\index{critical line} $\mathbb{R}e(s) = 1/2$.
 \end{conjecture}
 
-This is known for certain number fields (e.g., abelian extensions of $\mathbb{Q}$ by the work of Hecke, and for totally real fields by the work of Siegel and others) but is wide open in general.
+This is known in important special cases, including abelian extensions of $\mathbb{Q}$ via their reduction to Dirichlet $L$-functions, but remains open for general number fields, including general totally real fields.
 
 \subsection{The Weil Conjectures}
 
@@ -892,7 +896,7 @@ Z(X, t) = \prod_{i=0}^{2n} P_i(t)^{(-1)^{i+1}}
 where each $P_i(t)$ is a polynomial with integer coefficients, and the roots of $P_i(t)$ have absolute value $q^{-i/2}$.
 \end{theorem}
 
-This ``absolute value $q^{-i/2}$'' condition is the finite-field analogue of the Riemann hypothesis. It was proved by Weil for curves (1940), by Harder and Katz for surfaces, and in full generality by Deligne (1974), for which he received the Fields Medal.
+This ``absolute value $q^{-i/2}$'' condition is the finite-field analogue of the Riemann hypothesis. Weil proved the curve case; subsequent work developed the cohomological framework, and Deligne proved the general theorem in 1974, for which he received the Fields Medal.
 
 Deligne's proof is one of the crowning achievements of 20th-century mathematics. It uses deep tools from algebraic geometry, including the theory of sheaves, perverse sheaves, and the Lefschetz trace formula. The proof does \emph{not} generalize to $\zeta(s)$ over $\mathbb{Q}$, but it shows that a ``Riemann hypothesis'' statement is meaningful and provable in an analogous setting.
 
@@ -969,7 +973,7 @@ The \textit{de Bruijn--Newman constant} $\Lambda$ is defined so that the deforme
 $\Lambda \ge 0$.
 \end{theorem}
 
-This, combined with the earlier result $\Lambda \le 1/2$ (which follows from the existence of the Hardy zero), gives:
+An earlier theorem of de Bruijn gives the unconditional upper bound $\Lambda\le 1/2$; it does not follow merely from the existence of a Hardy zero. Thus:
 \[
 0 \le \Lambda \le \frac{1}{2}
 \]

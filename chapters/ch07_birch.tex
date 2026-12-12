@@ -20,7 +20,7 @@ The Birch and Swinnerton-Dyer \cite{birch} conjecture (BSD) stands as one of the
 
 The story of BSD begins not with a theoretical insight, but with a computer. In the early 1960s, Bryan Birch and Peter Swinnerton-Dyer used the EDSAC machine at the University of Cambridge to compute the number of points on elliptic curve\index{elliptic curve}s over finite fields. They plotted their data on logarithmic scales and observed a striking pattern: the slope of the resulting line appeared to equal the rank of the elliptic curve\index{elliptic curve}. This empirical observation, born from one of the earliest applications of electronic computers to pure mathematics, crystallized into a conjecture that has guided research for over half a century.
 
-The importance of BSD can hardly be overstated. It is one of only two Millennium Prize Problems (along with the Riemann hypothesis) whose resolution would immediately imply deep structural results in number theory. The full BSD conjecture implies the weak BSD conjecture, which in turn implies finiteness of the Tate--Shafarevich group---a statement that would revolutionize our understanding of rational points on algebraic varieties. Moreover, the tools developed in pursuit of BSD---Euler systems, Heegner points, the modularity theorem---have themselves transformed mathematics.
+The importance of BSD can hardly be overstated. It is one of only two Millennium Prize Problems (along with the Riemann hypothesis) whose resolution would immediately imply deep structural results in number theory. The full BSD conjecture implies the weak BSD conjecture. The weak rank statement alone does not imply finiteness of the Tate--Shafarevich group; finiteness of $\Sha(E/\mathbb{Q})$ is an additional arithmetic assertion that appears in the full leading-coefficient formula. Moreover, the tools developed in pursuit of BSD---Euler systems, Heegner points, the modularity theorem---have themselves transformed mathematics.
 
 The Birch and Swinnerton-Dyer \cite{birch} conjecture remains open in full generality. The most we can prove are results for curves of analytic rank 0 and 1, thanks to the monumental work of Coates and Wiles, Gross and Zagier, and Kolyvagin. But the full conjecture, relating the order of vanishing of $L(E,s)$ at $s=1$ to the algebraic rank of $E(\mathbb{Q})$, and giving an exact formula for the leading coefficient, remains one of the great challenges of twenty-first-century mathematics.
 
@@ -49,12 +49,12 @@ The condition $\Delta \neq 0$ is equivalent to the curve being smooth, meaning t
 \begin{definition}
 The \textit{$j$-invariant} of an elliptic curve\index{elliptic curve} $E: y^2 = x^3 + ax + b$ is
 \[
-j(E) = -1728 \cdot \frac{(4a)^3}{\Delta} = \frac{-6912\, a^3}{\Delta}.
+j(E) = -1728 \cdot \frac{(4a)^3}{\Delta} = \frac{6912\,a^3}{4a^3+27b^2}.
 \]
 Two elliptic curve\index{elliptic curve}s over an algebraically closed field are isomorphic if and only if they have the same $j$-invariant.
 \end{definition}
 
-The $j$-invariant classifies elliptic curve\index{elliptic curve}s up to isomorphism over algebraically closed fields. Over a general field $K$, curves with the same $j$-invariant may not be isomorphic over $K$; they belong to the same \emph{isogeny class}.
+The $j$-invariant classifies elliptic curve\index{elliptic curve}s up to isomorphism over an algebraically closed field. Over a general field $K$, curves with the same $j$-invariant may be twists and need not be isomorphic over $K$; equality of $j$-invariants does not in general imply that they are isogenous over $K$.
 
 \subsection{The General Weierstrass Equation}
 
@@ -73,7 +73,7 @@ The \emph{discriminant} $\Delta$ and $j$-invariant are defined using the standar
 b_2 &= a_1^2 + 4a_2, \\
 b_4 &= a_1 a_3 + 2a_4, \\
 b_6 &= a_3^2 + 4a_6, \\
-b_8 &= a_1^2 a_6 - a_1 a_3 a_4 + a_2 a_6 + a_2 a_3^2/4 - a_4^2.
+b_8 &= a_1^2 a_6 + 4a_2 a_6 - a_1 a_3 a_4 + a_2 a_3^2 - a_4^2.
 \end{align}
 Then $\Delta = -b_2^2 b_8 - 8b_4^3 - 27b_6^2 + 9b_2 b_4 b_6$ and $c_4 = b_2^2 - 24b_4$, with $j = c_4^3/\Delta$.
 
@@ -251,7 +251,7 @@ So $2P = (0, 1)$, which we can verify: $1^2 = 0^3 + 1$. $\checkmark$ Doubling ag
 
 The cleanest proof of associativity uses the \emph{divisor} formulation. A \emph{divisor} on $E$ is a formal sum $D = \sum n_i (P_i)$ with $n_i \in \mathbb{Z}$ and only finitely many $n_i \neq 0$. The degree of $D$ is $\deg D = \sum n_i$.
 
-For a rational function $f$ on $E$, define $\operatorname{div}(f) = \sum \operatorname{ord}_P(f) \cdot (P)$, the \emph{principal divisor} of $f$. Every divisor of degree 0 is principal. The key theorem is:
+For a rational function $f$ on $E$, define $\operatorname{div}(f) = \sum \operatorname{ord}_P(f) \cdot (P)$, the \emph{principal divisor} of $f$. Not every divisor of degree 0 is principal. The quotient of degree-zero divisors by principal divisors is the group $\operatorname{Pic}^0(E)$, canonically isomorphic to $E(K)$ after choosing $\mathcal{O}$ as origin. The key theorem is:
 
 \begin{theorem}[Riemann--Roch for genus 1]
 For an elliptic curve\index{elliptic curve} $E$, the map
@@ -340,7 +340,7 @@ For $P = \mathcal{O}$, define $h(\mathcal{O}) = 0$.
 The height function has several key properties:
 \begin{enumerate}
 \item $h(nP) \approx n^2 h(P)$ for large $n$ (quadratic growth).
-\item $h(P) \ge 0$, and $h(P) = 0$ if and only if $P = \mathcal{O}$.
+\item $h(P) \ge 0$, but the naïve height can vanish at non-identity points (for example $(0,0)$ on $y^2=x^3-x$). The canonical height $\hat h$ satisfies $\hat h(P)=0$ exactly for torsion points.
 \item For any constant $C$, the set $\{P \in E(\mathbb{Q}) : h(P) \le C\}$ is finite.
 \item The height is ``almost'' a quadratic form: $h(P + Q) + h(P - Q) \approx 2h(P) + 2h(Q)$.
 \end{enumerate}
@@ -376,11 +376,11 @@ Once the weak Mordell-Weil theorem\index{Mordell-Weil theorem} is established, t
 Computing the rank of an elliptic curve\index{elliptic curve} is one of the central challenges of computational number theory. Several methods are available:
 
 \begin{itemize}
-\item \textbf{2-descent:} Compute the Selmer group $\operatorname{Sel}_2(E/{\allowbreak}\mathbb{Q})$ and the Shafarevich-Tate group\index{Shafarevich-Tate group} $\Sha(E/{\allowbreak}\mathbb{Q})[2]$. The rank satisfies
+\item \textbf{2-descent:} Compute the Selmer group $\operatorname{Sel}_2(E/{\allowbreak}\mathbb{Q})$. The standard exact sequence is
 \[
-r = \dim_{\mathbb{F}_2} E(\mathbb{Q})/{\allowbreak}2E(\mathbb{Q}) = \dim_{\mathbb{F}_2} \operatorname{Sel}_2(E/\mathbb{Q}) - \dim_{\mathbb{F}_2} \Sha(E/\mathbb{Q})[2].
+0 \to E(\mathbb{Q})/2E(\mathbb{Q}) \to \operatorname{Sel}_2(E/\mathbb{Q}) \to \Sha(E/\mathbb{Q})[2] \to 0,
 \]
-The Selmer group is computable; the Shafarevich-Tate group\index{Shafarevich-Tate group} is harder, but its 2-part can sometimes be determined.
+so $\dim_{\mathbb{F}_2} E(\mathbb{Q})/2E(\mathbb{Q})=r+\dim_{\mathbb{F}_2}E(\mathbb{Q})_{\mathrm{tors}}/2E(\mathbb{Q})_{\mathrm{tors}}$. The Selmer group is computable; the Shafarevich--Tate group is harder, but its 2-part can sometimes be bounded or determined.
 \item \textbf{$m$-descent for $m = 3, 5, \ldots$:} Higher descents can resolve cases where 2-descent is insufficient.
 \item \textbf{Analytic methods:} Under the modularity theorem, the order of vanishing of $L(E, s)$ at $s = 1$ equals the rank (by BSD, which is a conjecture, but can be used heuristically). The analytic rank is computable by evaluating $L(E, s)$ and its derivatives numerically.
 \item \textbf{Bhargava's average results:} The average rank of elliptic curve\index{elliptic curve}s over $\mathbb{Q}$, ordered by height, is known to be bounded (see Section~\ref{sec:evidence}).
@@ -391,7 +391,7 @@ For $E: y^2 = x^3 - x$, the 2-descent gives $E(\mathbb{Q})/{\allowbreak}2E(\math
 \end{example}
 
 \begin{remark}
-There is no known algorithm that provably computes the rank of every elliptic curve\index{elliptic curve} over $\mathbb{Q}$. The rank identification problem is, in general, algorithmically unsolvable (in the sense that no Turing machine can correctly compute the rank for all curves). However, in practice, descent methods work for the vast majority of curves encountered.
+There is no known algorithm that provably computes the rank of every elliptic curve\index{elliptic curve} over $\mathbb{Q}$. It is not known that the problem is Turing-undecidable; the correct unconditional statement is that no general terminating rank algorithm is currently known. In practice, descent methods work for many curves encountered.
 \end{remark}
 
 \section{\texorpdfstring{Reduction Modulo $p$}{Reduction Modulo p}}
@@ -653,11 +653,12 @@ We now explain each term in this remarkable formula.
 
 \subsection{\texorpdfstring{The Period $\Omega_E$}{The Period Omega\_E}}
 
-The real period $\Omega_E$ is the integral of the invariant differential $\omega = dx/(2y + a_1 x + a_3)$ over a generator of $E(\mathbb{R})/E(\mathbb{R})_0$ (the connected component of the identity). For a curve in short Weierstrass form $y^2 = x^3 + ax + b$:
+The real period $\Omega_E$ is, with the convention used in the BSD formula, the integral of the absolute value of the invariant differential $\omega = dx/(2y + a_1 x + a_3)$ over the real Lie group $E(\mathbb{R})$. For a short Weierstrass model this is a sum of real integrals over all real components; if $e_1<e_2<e_3$ are the three real roots, one common normalization is
 \[
-\Omega_E = \int_{e}^{\infty} \frac{dx}{\sqrt{x^3 + ax + b}},
+\Omega_E = 2\int_{e_3}^{\infty} \frac{dx}{\sqrt{x^3 + ax + b}}
+\quad\text{(with an additional component-dependent factor when applicable)},
 \]
-where $e$ is the largest real root of $x^3 + ax + b$ (or $-\infty$ if there is only one real root). This is an elliptic integral, the same type that arises in the arc length of an ellipse---hence the name ``elliptic curve\index{elliptic curve}.''
+where the displayed expression is one standard normalization for the unbounded real component. Exact factors depend on the chosen minimal model and period convention.
 
 The period measures the ``size'' of the real locus of the curve. It is a transcendental number in general, and it appears naturally in the BSD formula as a normalization factor.
 
@@ -673,15 +674,11 @@ If $r = 0$, we set $\operatorname{Reg}(E) = 1$. If $r = 1$ with generator $P$, t
 
 \subsection{\texorpdfstring{Tamagawa Numbers $c_p$}{Tamagawa Numbers c\_p}}
 
-For each prime $p$ of bad reduction, the Tamagawa number $c_p$ is a local invariant. It measures the size of a certain group of components:
+For each prime $p$ of bad reduction, the Tamagawa number $c_p$ is the order of the component group of the N\'eron model at $p$:
 \[
-c_p = [E(\mathbb{Q}_p) : E_0(\mathbb{Q}_p)],
+c_p = \#\Phi_p(\mathbb{F}_p),
 \]
-where $E(\mathbb{Q}_p)$ is the group of $p$-adic points and $E_0(\mathbb{Q}_p)$ is the connected component of the identity in the N\'eron model of $E$ over $\mathbb{Z}_p$. Concretely:
-\begin{itemize}
-\item If $E$ has multiplicative reduction at $p$: $c_p = \operatorname{ord}_p(\Delta) - \operatorname{ord}_p(c_4) + \delta_p$, where $\delta_p$ depends on whether the reduction is split.
-\item If $E$ has additive reduction at $p$: $c_p \in \{1, 2, 3, 4\}$, depending on the specific form of the reduction.
-\end{itemize}
+where $\Phi_p$ is the component group. Its value is determined from the reduction type by Tate's algorithm; there is no single formula in terms of $\operatorname{ord}_p(\Delta)$ that covers all reduction types.
 
 The product $\prod_p c_p$ is always finite, as only finitely many primes divide $\Delta$.
 
@@ -703,7 +700,7 @@ In more elementary terms, $\Sha$ classifies \emph{principal homogeneous spaces} 
 For any elliptic curve\index{elliptic curve} $E/\mathbb{Q}$, the group $\Sha(E/\mathbb{Q})$ is finite.
 \end{conjecture}
 
-The full BSD conjecture implies finiteness of $\Sha$. Conversely, finiteness of $\Sha$ is needed to make sense of the BSD formula (since $|\Sha|$ appears as a factor). Currently, finiteness of $\Sha$ is known only when the analytic rank is 0 or 1 (by Kolyvagin's theorem).
+The full BSD conjecture includes finiteness of $\Sha$. The leading-coefficient formula is therefore normally stated conditional on that finiteness. Finiteness is known in important cases, including the analytic-rank $0$ and $1$ cases covered by Kolyvagin's work, but is open in general.
 
 \begin{example}
 For $E: y^2 = x^3 - x$, numerical evidence strongly suggests $\Sha(E/\mathbb{Q}) = 0$, but this has not been proven unconditionally.
@@ -735,15 +732,7 @@ where $r$ is the rank and $C$ is a constant. This means
 \]
 so the product $\prod_p (\#\widetilde{E}(\mathbb{F}_p)/p)$ ``wants'' to converge to 0 when $r > 0$ (because $\#\widetilde{E}(\mathbb{F}_p) \approx p$ on average, but the product tilts slightly downward for positive rank).
 
-This empirical relationship is the genesis of the conjecture. The connection to $L(E, s)$ comes from the Euler product: at $s = 1$,
-\[
-L(E, 1) = \prod_p \left(1 - \frac{a_p}{p} + \frac{1}{p}\right)^{-1}.
-\]
-The precise relationship is
-\[
-L(E, 1) = \prod_p \left(1 - a_p p^{-1} + p^{-1}\right)^{-1}
-\]
-and the vanishing of $L(E, 1)$ corresponds to the product diverging to zero, which matches the empirical observation that the product drops faster when the rank is positive.
+This empirical relationship is the genesis of the conjecture. The Euler product for $L(E,s)$ is initially justified in a half-plane of absolute convergence, while $L(E,s)$ is then continued analytically to $s=1$ by modularity. Thus one must not substitute $s=1$ into the Euler product: if $L(E,1)=0$, the zero is a property of the analytically continued function, not a literal convergent product of nonzero local factors. The BSD conjecture explains why the observed prime-counting product has rank-dependent asymptotic behavior.
 
 Birch recalls: ``We plotted these quantities on the EDSAC and found, to our amazement, that they lay very nearly on straight lines, and the slopes of these lines were integers---the rank of the curve.'' This moment of discovery, using one of the first electronic computers for pure mathematical research, marks the birth of experimental number theory.
 
@@ -776,11 +765,11 @@ The Coates--Wiles theorem uses Iwasawa theory: it compares the $L$-value $L(E, 1
 The Gross--Zagier theorem (1986) connects the derivative $L'(E, 1)$ to a specific rational point.
 
 \begin{theorem}[Gross--Zagier, 1986]
-Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$ of conductor $N$. Suppose $L(E, 1) = 0$ and $L'(E, 1)$ is defined (which it is, by modularity). Then there exists a Heegner point $P \in E(\mathbb{Q})$ such that
+Let $E$ be a modular elliptic curve\index{elliptic curve} over $\mathbb{Q}$ of conductor $N$, and suppose an appropriate imaginary quadratic field satisfies the Heegner hypothesis for the chosen modular parametrization. If $L(E,1)=0$ and $L'(E,1)\ne0$, the Gross--Zagier formula identifies $L'(E,1)$, up to an explicit nonzero normalization constant, with the N\'eron--Tate height of a Heegner point $P\in E(\mathbb{Q})$:
 \[
-\hat{h}(P) = \frac{|L'(E, 1)|}{\Omega_E},
+\hat{h}(P) = C_{E,K}\,|L'(E,1)|,
 \]
-where $\hat{h}$ is the canonical height and $\Omega_E$ is the real period.
+where $C_{E,K}>0$ depends on the normalization, the field, and the modular parametrization.
 \end{theorem}
 
 In particular, if $L'(E, 1) \neq 0$, then $\hat{h}(P) > 0$, so $P$ has infinite order, and $\rank(E(\mathbb{Q})) \ge 1$.
@@ -794,7 +783,7 @@ Kolyvagin's work (1989--1990) completed the picture for analytic rank 0 and 1.
 \begin{theorem}[Kolyvagin]
 Let $E$ be an elliptic curve\index{elliptic curve} over $\mathbb{Q}$. If $\operatorname{ord}_{s=1} L(E, s) \le 1$ (analytic rank 0 or 1), then:
 \begin{enumerate}
-\item $\rank(E(\mathbb{Q})) = \operatorname{ord}_{s=1} L(E, s)$ (BSD holds for $E$).
+\item $\rank(E(\mathbb{Q})) = \operatorname{ord}_{s=1} L(E, s)$ in the analytic-rank $0$ and $1$ cases covered by the theorem.
 \item $\Sha(E/\mathbb{Q})$ is finite.
 \item The $\ell$-primary part of $\Sha(E/\mathbb{Q})$ is finite for all primes $\ell$.
 \end{enumerate}
@@ -805,7 +794,7 @@ Kolyvagin's proof introduces the method of \emph{Euler systems}: a sequence of c
 Combining Coates--Wiles, Gross--Zagier, and Kolyvagin:
 
 \begin{corollary}
-BSD is known for all elliptic curve\index{elliptic curve}s $E/\mathbb{Q}$ with analytic rank 0 or 1.
+The rank part of BSD, together with finiteness of $\Sha$, is known for elliptic curve\index{elliptic curve}s $E/\mathbb{Q}$ of analytic rank 0 or 1. The full leading-coefficient formula requires additional normalization statements and should not be attributed to this theorem without those hypotheses.
 \end{corollary}
 
 This is the current frontier of provable results. For analytic rank $\ge 2$, the conjecture remains entirely open.

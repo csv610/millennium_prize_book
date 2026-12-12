@@ -93,7 +93,7 @@ For our purposes, the stronger \textit{extended Church--Turing thesis} is releva
 Any function computable by any physical device in polynomial time\index{polynomial time} is computable by a deterministic Turing machine\index{Turing machine} in polynomial time\index{polynomial time} (up to a polynomial overhead).
 \end{thesis}
 
-This thesis is more controversial. Quantum computing, if scalable, would violate it, since quantum computers can solve certain problems (such as integer factorization) in polynomial time\index{polynomial time} while no efficient classical algorithm is known. For classical computation, however, the extended thesis is widely accepted and justifies the use of Turing machine\index{Turing machine}s as the benchmark for efficiency.
+This thesis is more controversial. Quantum computing challenges its strongest form, since quantum computers can solve certain problems (such as integer factorization) in polynomial time\index{polynomial time} while no efficient classical algorithm is known. This does not prove that no classical polynomial-time algorithm exists for factoring. For classical computation, the thesis remains a useful benchmark for efficiency.
 
 \subsection{The RAM Model}
 
@@ -314,7 +314,7 @@ The two definitions of NP (verifier and NTM) are equivalent.
 \begin{example}[Boolean satisfiability (SAT)]
 \textbf{Problem:} Given a Boolean formula $\phi$ over variables $x_1, \ldots, x_n$, is there an assignment of truth values making $\phi$ true?
 \par\textbf{Certificate:} A satisfying assignment $(b_1, \ldots, b_n) \in \{0,1\}^n$.
-\par\textbf{Verification:} Substitute the values and evaluate the formula. This takes $O(n)$ time.
+\par\textbf{Verification:} Substitute the values and evaluate the encoded formula. This takes time polynomial in the formula length $|\phi|$.
 \end{example}
 
 \begin{example}[3-SAT]
@@ -325,13 +325,13 @@ The two definitions of NP (verifier and NTM) are equivalent.
 \begin{example}[Hamiltonian cycle]
 \textbf{Problem:} Given a graph $G = (V, E)$, does $G$ contain a cycle that visits every vertex exactly once?
 \par\textbf{Certificate:} An ordering $v_1, v_2, \ldots, v_n$ of the vertices.
-\par\textbf{Verification:} Check that each consecutive pair $(v_i, v_{i+1})$ is connected by an edge, and that $(v_n, v_1)$ is connected. This takes $O(n)$ time.
+\par\textbf{Verification:} Check the permutation and each required edge. With a standard adjacency representation this takes time polynomial in $|V|+|E|$.
 \end{example}
 
 \begin{example}[Traveling salesman problem (TSP)]
 \textbf{Problem:} Given $n$ cities with pairwise distances and a bound $B$, is there a tour (Hamiltonian cycle) of total length at most $B$?
 \par\textbf{Certificate:} A permutation of the cities.
-\par\textbf{Verification:} Sum the distances and compare to $B$. This takes $O(n)$ time.
+\par\textbf{Verification:} Sum the encoded distances and compare to $B$. The running time is polynomial in the complete input length, including the bit-lengths of the distances.
 \end{example}
 
 \begin{example}[$k$-coloring]
@@ -478,7 +478,7 @@ Therefore, $\phi_x$ has $O(p(n)^2)$ variables and $O(p(n)^2)$ clauses, and can b
 \end{proof}
 
 \begin{remark}
-The Cook--Levin theorem\index{Cook-Levin theorem} shows that the abstract computational process of a Turing machine\index{Turing machine} can be ``compiled'' into a Boolean formula. The satisfiability of this formula precisely captures whether the computation accepts. This reduction is \emph{parsimonious}: the number of satisfying assignments equals the number of accepting computation paths.
+The Cook--Levin theorem\index{Cook-Levin theorem} shows that the abstract computational process of a Turing machine\index{Turing machine} can be ``compiled'' into a Boolean formula. The satisfiability of this formula captures whether the computation accepts. The construction above establishes satisfiability equivalence; a parsimonious reduction would require additional bookkeeping and is not claimed here.
 \end{remark}
 
 \begin{figure}[htbp]
@@ -660,17 +660,17 @@ The widely expected outcome P $\neq$ NP would also have profound consequences.
 
 \subsection{Hardness Assumptions Confirmed}
 
-A proof that P $\neq$ NP would confirm that computational hardness is a fundamental feature of the mathematical universe, not merely a failure of human ingenuity. Problems like SAT, TSP, and graph coloring are \emph{provably} intractable in the worst case.
+A proof that P $\neq$ NP would show that at least some NP problems have no polynomial-time algorithm. It would not by itself prove exponential lower bounds; the precise worst-case lower bound could be any superpolynomial function.
 
 \subsection{Cryptographic Foundations}
 
-If P $\neq$ NP, then one-way functions exist: functions that are easy to compute but hard to invert. This is the foundation of modern cryptography. A proof that P $\neq$ NP would put cryptography on a rigorous theoretical footing, replacing heuristic assumptions with mathematical certainty.
+One-way functions imply P $\neq$ NP, but the converse is not known. Thus a proof that P $\neq$ NP would not by itself establish the existence of cryptographic one-way functions.
 
 \subsection{Limits of Computation}
 
 P $\neq$ NP would delineate the boundary between tractable and intractable problems. It would tell us:
 \begin{itemize}
-  \item Exact solutions for NP-complete\index{NP-complete} problems require exponential time (in the worst case).
+  \item Exact solutions for NP-complete\index{NP-complete} problems cannot all be polynomial-time; P $\neq$ NP alone does not determine an exponential lower bound.
   \item Approximation algorithms are necessary: for many problems, we must be satisfied with near-optimal solutions.
   \item Randomized and heuristic methods (simulated annealing, genetic algorithms, SAT solvers) work well in practice but lack worst-case guarantees.
 \end{itemize}
@@ -717,7 +717,7 @@ The complexity classes with oracle access are denoted $\text{P}^A$ and $\text{NP
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-For (1), let $A$ be a \emph{tautology oracle} that answers whether a given Boolean formula is a tautology. Then $\text{P}^A = \text{NP}^A = \text{coNP}^A$ because $\text{SAT}$ and its complement can both be decided in polynomial time\index{polynomial time} using $A$ (SAT is the complement of TAUT up to negation).
+For (1), the theorem constructs an oracle by a diagonalization that balances the polynomial-time deterministic and nondeterministic machines. A tautology oracle is not, by itself, a proof of $\text{P}^A=\text{NP}^A$ for all oracle computations, because machines with oracle access can make adaptive queries to languages not reducible to TAUT.
 
 For (2), let $B$ be a \emph{generic oracle} (constructed by diagonalization). Then $\text{P}^B$ contains exactly the languages decidable with polynomial-time queries to $B$, while $\text{NP}^B$ is strictly larger.
 \end{proof}
@@ -741,7 +741,7 @@ In circuit complexity, one measures the difficulty of a language by the size of 
 \end{enumerate}
 
 \begin{theorem}[Razborov--Rudich, 1997]
-If one-way functions exist (which is implied by the existence of secure cryptographic systems), then no natural proof can prove super-polynomial circuit lower bounds for NP.
+Under the existence of suitable pseudorandom functions, no proof method satisfying the formal constructivity, largeness, and usefulness conditions of a natural proof can establish superpolynomial circuit lower bounds for the relevant circuit classes. The theorem is not a blanket statement about all lower bounds for NP.
 \end{theorem}
 
 The intuition is: if a property $\mathcal{R}$ is ``large'' (holds for most functions), then a pseudorandom generator can produce functions that have $\mathcal{R}$ but are computable by small circuits. This would allow one to break the pseudorandom generator---contradicting the existence of one-way functions.
@@ -757,11 +757,7 @@ The algebrization barrier extends relativization to a broader class of technique
 An \emph{algebraizing} proof is one that, when augmented with access to an oracle and its ``algebraic extension'' (a related oracle for polynomial identity testing), still resolves the question.
 
 \begin{theorem}[Aaronson--Wigderson, 2009]
-There exist oracles $A$ and $B$ such that:
-\begin{itemize}
-  \item $\text{P}^{A} = \text{NP}^{A}$ but $\text{P}^{A}[A] \neq \text{NP}^{A}[A]$ (the algebraic extensions differ).
-  \item $\text{P}^{B} \neq \text{NP}^{B}$ but $\text{P}^{B}[B] = \text{NP}^{B}[B]$.
-\end{itemize}
+There are relativized algebraic-oracle worlds in which $\text{P}=\text{NP}$ and others in which $\text{P}\ne\text{NP}$, even after the machines are given access to the corresponding algebraic extensions of the oracle. The notation and construction are technical; the result is an informal barrier statement here, not a definition of classes such as $\text{P}^{A}[A]$.
 \end{theorem}
 
 The algebrization barrier encompasses many proof techniques beyond pure relativization, including:
@@ -879,7 +875,7 @@ BPP (bounded-error probabilistic polynomial time\index{polynomial time}) is the 
 BPP captures problems solvable by randomized algorithms with a small error probability. The error can be made exponentially small by repetition and majority vote.
 
 \begin{conjecture}[BPP = P]
-It is widely believed that $\text{BPP} = \text{P}$, i.e., randomness does not add computational power beyond polynomial-time deterministic computation. This was largely confirmed by the work of Impagliazzo and Wigderson (1997) and subsequent results on pseudorandomness.
+It is widely believed that $\text{BPP} = \text{P}$, but this remains open. Impagliazzo--Wigderson and subsequent work prove conditional derandomization results under suitable hardness assumptions; they do not establish the equality unconditionally.
 \end{conjecture}
 
 \subsection{BQP: Quantum Computation}
@@ -952,7 +948,7 @@ $\text{P/poly}$ is the class of languages decidable by polynomial-size circuits 
 Circuit complexity provides an alternative characterization of some classes:
 \begin{itemize}
   \item $\text{P} \subseteq \text{P/poly}$ (a DTM can be simulated by a polynomial-size circuit).
-  \item $\text{NP} \subseteq \text{P/poly}$ iff $\text{PH}$ collapses to $\Sigma_2^P$ (Karp--Lipton theorem).
+  \item $\text{NP} \subseteq \text{P/poly}$ implies that $\text{PH}$ collapses to $\Sigma_2^P$ (Karp--Lipton theorem).
 \end{itemize}
 
 Lower bounds on circuit size for specific languages are extremely difficult to prove. The best known lower bound for an explicit language is $5n - o(n)$ (by Nechiporuk), far from the $n^k$ needed to separate P from NP.
@@ -962,7 +958,7 @@ Lower bounds on circuit size for specific languages are extremely difficult to p
 The relationships among the major complexity classes form a rich diagram:
 
 \begin{proposition}
-The following inclusions hold (all believed to be strict):
+The following inclusions hold; their strictness is not known in general:
 \[
 \text{P} \subseteq \text{BPP} \subseteq \text{PSPACE} \subseteq \text{EXP}
 \]
